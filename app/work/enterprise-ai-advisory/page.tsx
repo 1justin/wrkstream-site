@@ -3,16 +3,16 @@ import styles from './project.module.css';
 
 export const metadata: Metadata = {
   title: 'Enterprise AI Advisory | WRKSTREAM',
-  description: 'Executive-sponsored advisory that reframed a multi-year, seven-figure AI program as a focused MVP that could prove value in weeks.',
+  description: 'Executive-sponsored advisory that reframed a multi-year AI program as a focused MVP that could prove value in weeks.',
   openGraph: {
     title: 'Enterprise AI Advisory | WRKSTREAM',
-    description: 'From a multi-year transformation program to a focused, five-figure AI MVP.',
+    description: 'From a multi-year transformation program to a focused AI MVP.',
     images: [{ url: '/work/ai-working-session.jpg', width: 1672, height: 941, alt: 'Collaborative AI strategy working session' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Enterprise AI Advisory | WRKSTREAM',
-    description: 'From a multi-year transformation program to a focused, five-figure AI MVP.',
+    description: 'From a multi-year transformation program to a focused AI MVP.',
     images: ['/work/ai-working-session.jpg'],
   },
 };
@@ -24,7 +24,7 @@ const bookProps = { href: BOOK, target: '_blank', rel: 'noopener noreferrer' };
 const contributions = [
   ['01', 'Pressure-test the diagnosis', 'Validate the patterns emerging across functions and separate individual productivity wins from enterprise capability.'],
   ['02', 'Clarify the leadership gap', 'Make ownership explicit. Tools could not solve the absence of a dedicated champion, governance, and coordinated execution.'],
-  ['03', 'Right-size the investment', 'Challenge the multi-year, seven-figure assumption and reframe the opportunity as a five-figure MVP that could prove value in weeks.'],
+  ['03', 'Right-size the investment', 'Challenge the multi-year assumption and reframe the opportunity as a focused MVP that could prove value in weeks.'],
   ['04', 'Frame secure adoption', 'Address privacy, approved platforms, unstructured knowledge, and sensitive use cases as design constraints from the start.'],
 ];
 
@@ -64,8 +64,6 @@ export default function EnterpriseAIAdvisoryProject() {
       <p className={styles.caption}>Representative working-session visual</p>
 
       <div className={styles.metrics}>
-        <div><b>7 fig.</b><span>Initial program assumption</span></div>
-        <div><b>5 fig.</b><span>Practical MVP investment</span></div>
         <div><b>Years</b><span>Original horizon</span></div>
         <div><b>Weeks</b><span>Path to first value</span></div>
       </div>
@@ -113,7 +111,7 @@ export default function EnterpriseAIAdvisoryProject() {
 
     <section className={styles.section}>
       <div className={styles.label}>05 / The right-sized path</div>
-      <div className={styles.pathIntro}><h2>Start with proof.<br/><em>Not a transformation program.</em></h2><p>The core advisory move was to cut through the assumed scale of the solution. A useful first version did not require a couple million dollars or years. A tightly scoped MVP could be built for tens of thousands and put to work in weeks.</p></div>
+      <div className={styles.pathIntro}><h2>Start with proof.<br/><em>Not a transformation program.</em></h2><p>The core advisory move was to cut through the assumed scale of the solution. A useful first version did not require years. A tightly scoped MVP could be built and put to work in weeks.</p></div>
       <div className={styles.phases}>
         {phases.map(([n,t,time,p]) => <article key={n}><div><span>{n}</span><small>{time}</small></div><h3>{t}</h3><p>{p}</p></article>)}
       </div>
@@ -122,7 +120,7 @@ export default function EnterpriseAIAdvisoryProject() {
     <section className={styles.result}>
       <div className={styles.label}>06 / The result</div>
       <div className={styles.resultGrid}>
-        <h2>Millions became thousands. Years became weeks.</h2>
+        <h2>Years became weeks.</h2>
         <div><p>The advice changed the shape of the decision. Instead of committing to a broad transformation program upfront, Clarke could choose one important use case, prove value quickly, and let evidence determine the next investment.</p><p>The tangible output was a smaller, faster, more credible path into implementation, supported by cross-functional research, governance thinking, and executive sponsorship.</p></div>
       </div>
       <div className={styles.credit}><span>PROJECT CONTEXT</span><p>Clarke enterprise AI initiative, supported by the Chief Customer Experience Officer. The initiative included a DePaul capstone workstream that contributed cross-functional research and supporting deliverables. Justin Mayer advised on business integration, implementation scope, cost, timeline, governance, and the path to an MVP.</p></div>
