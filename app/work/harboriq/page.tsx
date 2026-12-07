@@ -4,8 +4,17 @@ import styles from './project.module.css';
 export const metadata: Metadata = {
   title: 'HarborIQ — WRKSTREAM',
   description: 'An AI-native operating platform for independent insurance agencies, built and operated by WRKSTREAM.',
-  openGraph: { images: [] },
-  twitter: { images: [] },
+  openGraph: {
+    title: 'HarborIQ — WRKSTREAM',
+    description: 'An AI-native operating platform for independent insurance agencies, built and operated by WRKSTREAM.',
+    images: [{ url: '/work/harboriq-dashboard.jpg', width: 1920, height: 1080, alt: 'HarborIQ agency command center interface' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'HarborIQ — WRKSTREAM',
+    description: 'An AI-native operating platform for independent insurance agencies, built and operated by WRKSTREAM.',
+    images: ['/work/harboriq-dashboard.jpg'],
+  },
 };
 
 const Arrow = () => <span aria-hidden="true">↗</span>;

@@ -4,8 +4,17 @@ import styles from './project.module.css';
 export const metadata: Metadata = {
   title: 'Sertler & Associates — WRKSTREAM',
   description: 'A multilingual website and connected lead system for a respected independent insurance agency.',
-  openGraph: { images: [] },
-  twitter: { images: [] },
+  openGraph: {
+    title: 'Sertler & Associates — WRKSTREAM',
+    description: 'A multilingual website and connected lead system for a respected independent insurance agency.',
+    images: [{ url: '/work/sertler-website.jpg', width: 2752, height: 1536, alt: 'Sertler & Associates website displayed on a laptop' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sertler & Associates — WRKSTREAM',
+    description: 'A multilingual website and connected lead system for a respected independent insurance agency.',
+    images: ['/work/sertler-website.jpg'],
+  },
 };
 
 const Arrow = () => <span aria-hidden="true">↗</span>;

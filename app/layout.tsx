@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import StructuredData from './structured-data';
+import Tracking from './tracking';
 import './globals.css';
 import './sections.css';
 import './refinements.css';
@@ -18,6 +20,8 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.wrkstream.com'),
   title: 'WRKSTREAM — Product + Venture Studio',
   description: 'We build businesses. Sometimes they’re ours. Sometimes they’re yours.',
+  // './' resolves to each page's own address
+  alternates: { canonical: './' },
   openGraph: {
     title: 'WRKSTREAM — Product + Venture Studio',
     description: 'We build businesses. Sometimes they’re ours. Sometimes they’re yours.',
@@ -42,6 +46,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <StructuredData />
+        <Tracking />
       </body>
     </html>
   );
