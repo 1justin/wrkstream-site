@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://wrkstream.com'),
+  metadataBase: new URL('https://www.wrkstream.com'),
   title: 'WRKSTREAM — Product + Venture Studio',
   description: 'We build businesses. Sometimes they’re ours. Sometimes they’re yours.',
   openGraph: {
