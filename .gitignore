@@ -39,3 +39,7 @@ next-env.d.ts
 /preview.html
 /*-preview.html
 tsconfig.tsbuildinfo
+
+# explainer video project (source is tracked; installs and renders are not)
+/video/node_modules
+/video/out
