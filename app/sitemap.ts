@@ -3,6 +3,11 @@ import type { MetadataRoute } from 'next';
 // Add new public pages here. www is canonical: the apex redirects to it.
 const paths = [
   '/',
+  '/solutions',
+  '/solutions/insurance',
+  '/solutions/insurance/partners',
+  '/solutions/business-assessment',
+  '/solutions/strategy-innovation-workshops',
   '/work/enterprise-ai-advisory',
   '/work/harboriq',
   '/work/life-fitness',
