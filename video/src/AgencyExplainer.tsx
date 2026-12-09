@@ -18,36 +18,36 @@ const MUTED = '#5b6270';
 const LINE = '#dfe3ea';
 
 /*
- * One scene per line of the script. `words` sets each scene's share of the
- * voiceover; a new recording re-times everything in proportion.
+ * One scene per line of the script. `at` is the second in voiceover.mp3
+ * where that line begins (just before the voice starts), cut on the pauses
+ * in the Derek recording. To re-time for a new recording, list its pauses:
+ *   ffmpeg -i public/voiceover.mp3 -af silencedetect=noise=-38dB:d=0.35 -f null -
+ * and set each `at` to that line's silence_end minus ~0.15s.
  */
-const SCENES: { words: number; C: () => ReactNode }[] = [
-  { words: 27, C: Problem },
-  { words: 7, C: Enter },
-  { words: 31, C: Triangulate },
-  { words: 6, C: NotStop },
-  { words: 17, C: Capabilities },
-  { words: 14, C: Funnel },
-  { words: 12, C: NoNewSystem },
-  { words: 17, C: HandOff },
-  { words: 18, C: Team },
-  { words: 17, C: Programs },
-  { words: 10, C: EndCard },
+const SCENES: { at: number; C: () => ReactNode }[] = [
+  { at: 0, C: Problem },
+  { at: 9.46, C: Enter },
+  { at: 11.62, C: Triangulate },
+  { at: 24.53, C: NotStop },
+  { at: 26.01, C: Capabilities },
+  { at: 39.26, C: Funnel },
+  { at: 44.45, C: NoNewSystem },
+  { at: 48.31, C: HandOff },
+  { at: 53.59, C: Team },
+  { at: 58.83, C: Programs },
+  { at: 64.05, C: EndCard },
 ];
 
 export const AgencyExplainer = ({ audioSeconds }: { audioSeconds: number }) => {
-  const total = Math.round(audioSeconds * FPS);
-  const words = SCENES.reduce((n, s) => n + s.words, 0);
-  let from = 0;
+  const end = Math.round((audioSeconds + 1.5) * FPS);
   return (
     <AbsoluteFill style={{ background: '#fff', fontFamily: SANS, color: INK }}>
       <Paper />
       <Audio src={staticFile('voiceover.mp3')} />
-      {SCENES.map(({ words: w, C }, i) => {
-        const last = i === SCENES.length - 1;
-        const len = last ? total - from + Math.round(1.5 * FPS) : Math.round((w / words) * total);
-        const start = from;
-        from += len;
+      {SCENES.map(({ at, C }, i) => {
+        const start = Math.round(at * FPS);
+        const next = SCENES[i + 1];
+        const len = (next ? Math.round(next.at * FPS) : end) - start;
         return (
           <Sequence key={i} from={start} durationInFrames={len}>
             <SceneFrame len={len}><C /></SceneFrame>
@@ -233,7 +233,8 @@ function Capabilities() {
         <Kicker n="03">What you get</Kicker>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
           {items.map((t, i) => (
-            <Rise key={t} delay={20 + i * 28}>
+            // Frames (from scene start) where Derek says each item.
+            <Rise key={t} delay={[2, 48, 106, 210, 278, 316][i]}>
               <Card style={{ fontSize: 30, fontWeight: 650, minHeight: 130, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <span style={{ fontFamily: MONO, fontSize: 18, color: BLUE }}>0{i + 1}</span>{t}
               </Card>
