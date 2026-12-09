@@ -17,7 +17,6 @@ type Card = {
   /** An internal page, or 'book' for an intro call where no page exists yet. */
   href: string;
   action: string;
-  featured?: boolean;
 };
 
 const BUSINESS: Card[] = [
@@ -46,7 +45,6 @@ const INDUSTRY: (Card & { id: string })[] = [
     points: ['Curated prospects', 'Cross-sell insight', 'Digital presence', 'AI enablement'],
     href: '/solutions/insurance',
     action: 'Explore agency growth',
-    featured: true,
   },
   {
     id: 'environmental',
@@ -75,16 +73,19 @@ function HubCard({ c, cta }: { c: Card; cta: string }) {
       <span className={s.num}>{c.kicker}</span>
       <h3>{c.title}</h3>
       <p>{c.body}</p>
-      {c.points && <ul className={s.hubPoints}>{c.points.map((p) => <li key={p}>{p}</li>)}</ul>}
-      <span className={s.hubAction}>{c.action} {external ? '↗' : '→'}</span>
+      {/* Always rendered, even empty, so every card has the same rows. */}
+      <ul className={s.hubPoints}>{c.points?.map((p) => <li key={p}>{p}</li>)}</ul>
+      <span className={s.hubAction}>
+        {c.action} {external ? '↗' : '→'}
+        {external && <span className={s.srOnly}> (opens TidyCal in a new tab)</span>}
+      </span>
     </>
   );
-  const cls = `${s.hubCard} ${c.featured ? s.hubFeatured : ''}`;
+  const cls = s.hubCard;
   if (external) {
     return (
       <a className={cls} href={BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta={cta}>
         {inner}
-        <span className={s.srOnly}> (opens TidyCal in a new tab)</span>
       </a>
     );
   }

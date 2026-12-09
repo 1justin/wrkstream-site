@@ -554,33 +554,34 @@
 
 /* ---------- hub ---------- */
 .positioning { font: 720 clamp(22px, 2.2vw, 28px)/1.2 var(--sans); letter-spacing: -0.03em; margin: 0 0 18px; }
-.hubGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.hubGrid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+/* Cards share their section's rows (subgrid), so kicker, title, body, tags
+   and call to action line up across a row whatever each card's text length. */
+.hubGrid, .hubGrid3 { display: grid; grid-template-rows: repeat(5, auto); column-gap: 16px; row-gap: 16px; }
+.hubGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hubGrid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hubCard {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   border: 1px solid #cfd5df;
   border-radius: 7px;
   padding: 34px;
-  min-height: 300px;
   background: #fff;
-  display: flex;
-  flex-direction: column;
   transition: border-color 0.2s, transform 0.25s;
 }
 .hubCard:hover { border-color: var(--ink); transform: translateY(-3px); }
 .hubCard h3 { font-size: clamp(26px, 2.6vw, 36px) !important; margin: 48px 0 14px !important; }
 .hubGrid3 .hubCard h3 { font-size: clamp(24px, 2.2vw, 30px) !important; }
-.hubCard p { font: 500 16px/1.55 var(--sans); color: var(--muted); margin: 0 0 22px; }
-.hubPoints { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hubCard p { font: 500 16px/1.55 var(--sans); color: var(--muted); margin: 0 0 24px; }
+.hubPoints { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-content: start; gap: 6px; }
+.hubPoints:not(:empty) { margin-bottom: 30px; }
 .hubPoints li { font: 700 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 7px 9px; border-radius: 3px; background: var(--soft); color: var(--ink); }
-.hubAction { margin-top: auto; font: 700 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
-.hubFeatured { background: var(--ink); color: #fff; border-color: var(--ink); }
-.hubFeatured p { color: #b4bac4; }
-.hubFeatured .hubPoints li { background: #ffffff17; color: #fff; }
-.hubFeatured .hubAction { color: var(--green); }
+.hubAction { align-self: end; font: 700 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
 .hubAside { margin: 28px 0 0; font: 500 16px/1.5 var(--sans); color: var(--muted); }
 .hubAside a { color: var(--blue); font-weight: 650; }
 .hubAside a:hover { text-decoration: underline; }
-@media (max-width: 1000px) { .hubGrid3 { grid-template-columns: minmax(0, 1fr); } .hubCard { min-height: 0; } }
+@media (max-width: 1000px) { .hubGrid3 { grid-template-columns: minmax(0, 1fr); } }
 
 /* "Email us" button with a copy-fallback message under it */
 .emailWrap { display: inline-flex; flex-direction: column; gap: 8px; }
