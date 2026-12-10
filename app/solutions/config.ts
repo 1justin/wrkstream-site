@@ -12,7 +12,7 @@ export const BOOKING_URL = 'https://tidycal.com/cjmayer/15-minute-intro';
 export const BOOKING = {
   carrier: 'https://tidycal.com/cjmayer/carrier-partnership-conversation' as string | null,
   agency: 'https://tidycal.com/cjmayer/agency-growth-conversation' as string | null,
-  environmental: null as string | null,
+  environmental: 'https://tidycal.com/cjmayer/tech-partner-discovery-call' as string | null,
   seniorLiving: 'https://tidycal.com/cjmayer/project-move-in-discovery' as string | null,
 };
 export const CONTACT_EMAIL = 'justin@wrkstream.com';
