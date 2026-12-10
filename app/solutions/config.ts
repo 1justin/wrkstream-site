@@ -134,6 +134,14 @@ export const AGENCY_VIDEO: { src: string | null; poster: string | null; captions
   length: 'About 1 minute',
 };
 
+/** Project Move In explainer (rendered from video/, MoveInExplainer). */
+export const MOVE_IN_VIDEO: { src: string | null; poster: string | null; captions: string | null; length: string } = {
+  src: '/video/project-move-in.mp4',
+  poster: '/video/project-move-in-poster.jpg',
+  captions: '/video/project-move-in.vtt',
+  length: 'About 1.5 minutes',
+};
+
 export const WORKSHOP_FORMATS = [
   { id: 'half', name: 'Half-day workshop', from: 6000, line: 'One focused decision or opportunity, explored and resolved.' },
   { id: 'full', name: 'Full-day workshop', from: 10000, line: 'Deeper cross-functional alignment, ending in an action plan.' },

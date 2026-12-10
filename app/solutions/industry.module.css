@@ -280,6 +280,145 @@
 .compare thead .us { color: var(--blue); border-radius: 8px 8px 0 0; }
 .compareWrap { overflow-x: auto; }
 
+
+/* ---------- differentiation: manual vs intelligent (senior living) ---------- */
+.diff {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.diffHead {
+  padding: 18px 26px;
+  font: 700 11px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  border-bottom: 1px solid var(--line);
+}
+.diffHead.diffUs { background: var(--blue); color: #fff; border-color: var(--blue); }
+.diffCell {
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--line);
+  font: 500 16px/1.5 var(--sans);
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.diffCell:nth-last-child(-n + 2) { border-bottom: 0; }
+.diffCell::before {
+  font: 700 15px/1.5 var(--mono);
+}
+.diffOld { color: var(--muted); background: #fbfbfc; }
+.diffOld::before { content: '✕'; color: var(--red); }
+.diffNew { color: var(--ink); font-weight: 600; background: #f5f8ff; border-left: 1px solid #dbe5ff; }
+.diffNew::before { content: '✓'; color: var(--green); }
+.diffNote {
+  margin: 28px 0 0;
+  font: 700 12px/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---------- portfolio hub-and-spoke (senior living) ---------- */
+.portfolio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.hub { width: 100%; height: auto; display: block; max-width: 620px; margin: 0 auto; }
+.hub text { font-family: var(--sans); }
+.hubSpoke { stroke: #7fa0ff; stroke-width: 2; stroke-dasharray: 6 7; animation: hubFlow 1.6s linear infinite; }
+.hubTrunk { stroke: #fff; stroke-width: 2.5; }
+.hubCommunity rect { fill: #1b1d22; stroke: #ffffff33; }
+.hubCommunity text { fill: #e8ebf0; font-weight: 650; font-size: 15px; }
+.hubCommunity .hubIdx { fill: var(--green); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; }
+.hubMore { fill: #8e95a0; font-family: var(--mono) !important; font-size: 12px; letter-spacing: 0.12em; }
+.hubTag { fill: #8e95a0; font-family: var(--mono) !important; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; }
+@keyframes hubFlow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .hubSpoke { animation: none; } }
+
+.portfolioList { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.portfolioList li { padding: 20px 0; border-top: 1px solid #ffffff22; }
+.portfolioList li:last-child { border-bottom: 1px solid #ffffff22; }
+.portfolioList b { display: block; font: 700 18px/1.3 var(--sans); letter-spacing: -0.015em; color: #fff; margin-bottom: 6px; }
+.portfolioList span { font: 500 15px/1.55 var(--sans); color: #b4bac4; }
+
+/* ---------- implementation roadmap ---------- */
+.roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+.roadmap::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: calc(20% - 34px);
+  top: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  opacity: 0.4;
+}
+.roadmap li { position: relative; }
+.roadStep {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2px solid var(--blue);
+  color: var(--blue);
+  font: 700 12px/1 var(--mono);
+  position: relative;
+  z-index: 1;
+}
+.roadmap li:nth-child(3) .roadStep { background: var(--blue); color: #fff; }
+.roadmap li:last-child .roadStep { border-color: var(--green); background: var(--green); color: #fff; }
+.roadmap h3 { margin: 22px 0 8px !important; font-size: 22px !important; }
+.roadmap p { font: 500 15px/1.55 var(--sans); color: var(--muted); margin: 0; }
+.roadWhen {
+  display: block;
+  margin-top: 14px;
+  font: 700 10px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+/* ---------- broader conversation ---------- */
+.beyond {
+  margin-top: 56px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 30px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: center;
+  background: var(--soft);
+}
+.beyond h3 { margin: 0 0 8px !important; font-size: 22px !important; }
+.beyond p { font: 500 15px/1.55 var(--sans); color: var(--muted); margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li {
+  font: 600 13px/1 var(--sans);
+  padding: 10px 14px;
+  border-radius: 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
 @media (max-width: 1100px) {
   .flowSteps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .flowSteps li:nth-child(3)::after { display: none; }
@@ -290,10 +429,22 @@
   .flowWrap { grid-template-columns: minmax(0, 1fr); }
   .flowArrow { padding: 10px 0; }
   .flowArrow > span { display: inline-block; transform: rotate(90deg); }
+  .portfolio, .beyond { grid-template-columns: minmax(0, 1fr); }
+  .roadmap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .roadmap::before { display: none; }
+  .roadmap li:not(:last-child)::before { content: ''; position: absolute; left: 20px; top: 42px; bottom: 0; width: 2px; background: #326bff55; }
+  .roadmap li { display: grid; grid-template-columns: 42px 1fr; gap: 0 20px; padding-bottom: 28px; }
+  .roadmap li > :not(.roadStep) { grid-column: 2; }
+  .roadmap h3 { margin: 8px 0 6px !important; }
 }
 @media (max-width: 700px) {
   .outcomes, .grid3, .model { grid-template-columns: minmax(0, 1fr); }
   .flowSteps { grid-template-columns: minmax(0, 1fr); }
   .flowSteps li::after { display: none; }
   .compare { min-width: 620px; }
+  .diff { grid-template-columns: minmax(0, 1fr); }
+  .diffHead { display: none; }
+  .diffCell { padding: 16px 20px; }
+  .diffCell:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .diffNew { border-left: 0; border-bottom: 2px solid var(--line); }
 }
