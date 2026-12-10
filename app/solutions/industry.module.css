@@ -552,8 +552,8 @@
   object-fit: cover;
 }
 .avatar.avatarAlt { background: var(--blue); }
-.person h3 { margin: 4px 0 4px !important; font-size: 22px !important; }
-.personRole { display: block; font: 700 10px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+.person h3 { margin: 0 0 10px !important; font-size: 22px !important; }
+.personRole { display: block; font: 700 10px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin: 4px 0 10px; }
 .person p { font: 500 15px/1.55 var(--sans); color: var(--muted); margin: 0; }
 .realities { margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
 .realities div { padding: 22px 22px 0 0; }

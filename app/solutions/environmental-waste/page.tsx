@@ -270,19 +270,19 @@ export default function EnvironmentalWastePage() {
         </div>
         <div className={x.team}>
           <article className={x.person}>
-            <span className={x.avatar} aria-hidden="true">JM</span>
+            <span className={x.avatar} aria-hidden="true"><Icon name="compass" size={32} /></span>
             <div>
-              <h3>Justin Mayer</h3>
-              <span className={x.personRole}>Founder · Technology + product leadership</span>
-              <p>Twenty years building products, from hardware and enterprise programs to AI-enabled software. Leads WRKSTREAM’s strategy, product development and technology work.</p>
+              <span className={x.personRole}>Technology + product leadership</span>
+              <h3>We start with the right problem.</h3>
+              <p>Technology and product leaders who think in systems: how the pieces fit together, and which use cases are actually worth solving. Nothing gets built just because it can be. Every tool has to earn its place in your operation.</p>
             </div>
           </article>
           <article className={x.person}>
-            <span className={`${x.avatar} ${x.avatarAlt}`} aria-hidden="true">JB</span>
+            <span className={`${x.avatar} ${x.avatarAlt}`} aria-hidden="true"><Icon name="truck" size={32} /></span>
             <div>
-              <h3>John Briest</h3>
-              <span className={x.personRole}>Environmental + waste industry</span>
-              <p>Brings firsthand environmental and waste industry experience, so the work starts from how your operation actually runs.</p>
+              <span className={x.personRole}>Operator-side industry expertise</span>
+              <h3>We know how the work gets done.</h3>
+              <p>Expertise from the operating side of environmental and waste businesses, not just an outside view. That keeps the focus on capabilities that actually move the needle for your people, your customers and your bottom line.</p>
             </div>
           </article>
         </div>
