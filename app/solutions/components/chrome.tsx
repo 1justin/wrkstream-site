@@ -37,8 +37,8 @@ export function Label({ n, children }: { n?: string; children: ReactNode }) {
   return <div className={s.label}>{n ? `${n} / ` : ''}{children}</div>;
 }
 
-export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubject, href }: {
-  id?: string; kicker: string; title: ReactNode; body: string; cta: string; ctaLabel: string; emailSubject: string; href?: string | null;
+export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubject, href, note }: {
+  id?: string; kicker: string; title: ReactNode; body: string; cta: string; ctaLabel: string; emailSubject: string; href?: string | null; note?: string;
 }) {
   return (
     <footer className={s.footer} id={id}>
@@ -49,6 +49,7 @@ export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubjec
         <BookLink cta={cta} href={href}>{ctaLabel}</BookLink>
         <EmailButton subject={emailSubject} />
       </div>
+      {note && <p className={s.footerNote}>{note}</p>}
       <div className={s.footerBottom}>
         <b><span>WRK</span>STREAM</b>
         <small>Product + venture studio / Chicago</small>
