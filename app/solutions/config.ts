@@ -3,6 +3,16 @@
 
 export const SITE_URL = 'https://www.wrkstream.com';
 export const BOOKING_URL = 'https://tidycal.com/cjmayer/15-minute-intro';
+
+/**
+ * Audience-specific TidyCal events. Pages fall back to BOOKING_URL when one is
+ * null. Each event should redirect after booking to the matching thank-you
+ * page under /solutions/booked (set in TidyCal, not here).
+ */
+export const BOOKING = {
+  carrier: 'https://tidycal.com/cjmayer/carrier-partnership-conversation' as string | null,
+  agency: null as string | null,
+};
 export const CONTACT_EMAIL = 'justin@wrkstream.com';
 
 /*
