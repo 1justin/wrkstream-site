@@ -12,6 +12,8 @@ export const BOOKING_URL = 'https://tidycal.com/cjmayer/15-minute-intro';
 export const BOOKING = {
   carrier: 'https://tidycal.com/cjmayer/carrier-partnership-conversation' as string | null,
   agency: 'https://tidycal.com/cjmayer/agency-growth-conversation' as string | null,
+  environmental: null as string | null,
+  seniorLiving: 'https://tidycal.com/cjmayer/project-move-in-discovery' as string | null,
 };
 export const CONTACT_EMAIL = 'justin@wrkstream.com';
 
@@ -130,6 +132,14 @@ export const AGENCY_VIDEO: { src: string | null; poster: string | null; captions
   poster: '/video/agency-growth-poster.jpg',
   captions: '/video/agency-growth.vtt',
   length: 'About 1 minute',
+};
+
+/** Project Move In explainer (rendered from video/, MoveInExplainer). */
+export const MOVE_IN_VIDEO: { src: string | null; poster: string | null; captions: string | null; length: string } = {
+  src: '/video/project-move-in.mp4',
+  poster: '/video/project-move-in-poster.jpg',
+  captions: '/video/project-move-in.vtt',
+  length: 'About 1.5 minutes',
 };
 
 export const WORKSHOP_FORMATS = [

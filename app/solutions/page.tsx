@@ -5,7 +5,7 @@ import { BookLink, JsonLd, Label, SolutionsNav, breadcrumbs, pageMeta } from './
 import s from './solutions.module.css';
 
 const DESCRIPTION =
-  'Cross-industry business solutions (business and technology assessments, strategy and innovation workshops) and industry solutions for insurance, environmental and waste, and fitness and wellness.';
+  'Cross-industry business solutions (business and technology assessments, strategy and innovation workshops) and industry solutions for insurance, senior living, environmental and waste, and fitness and wellness.';
 
 export const metadata = pageMeta('/solutions', 'Solutions — WRKSTREAM', DESCRIPTION);
 
@@ -47,13 +47,22 @@ const INDUSTRY: (Card & { id: string })[] = [
     action: 'Explore agency growth',
   },
   {
+    id: 'senior-living',
+    kicker: 'Senior living',
+    title: 'Project Move In',
+    body: 'Intelligent, managed resident relocation for senior living communities and multi-community operators. A better move-in experience, at every community.',
+    points: ['Personal move-in plans', 'Resident choice of providers', 'Portfolio-wide visibility', 'Managed for you'],
+    href: '/solutions/senior-living',
+    action: 'Explore Project Move In',
+  },
+  {
     id: 'environmental',
     kicker: 'Environmental + waste',
     title: 'Fractional technology office',
     body: 'Senior technology leadership without the full-time hire. We set direction, choose the right vendors and see the work through.',
     points: ['Technology strategy', 'Vendor evaluation', 'Modernization + execution', 'Regulatory intelligence', 'Knowledge management', 'AI + automation'],
-    href: 'book',
-    action: 'Talk to us',
+    href: '/solutions/environmental-waste',
+    action: 'Explore the technology office',
   },
   {
     id: 'fitness',
@@ -113,7 +122,7 @@ export default function SolutionsHub() {
         <div className={s.head} style={{ marginBottom: 0 }}>
           <h1>Focused programs for <em>specific problems.</em></h1>
           <div>
-            <p className={s.positioning}>Industry-agnostic by design. <em>Industry-informed by experience.</em></p>
+            <p className={s.positioning}>Industry-agnostic by design.<br /><em>Industry-informed by experience.</em></p>
             <p className={s.body}>How we solve problems works in any business. Where we’ve spent years inside an industry, we bring that knowledge too. Every engagement is led directly by an experienced operator and built around a business outcome, not a software purchase.</p>
             <BookLink cta="solutions-hero">Book an intro call</BookLink>
           </div>
@@ -137,7 +146,7 @@ export default function SolutionsHub() {
           <h2>Industry <em>solutions.</em></h2>
           <p className={s.body}>Programs shaped by direct experience in each industry: its systems, its regulations and how its customers buy.</p>
         </div>
-        <div className={s.hubGrid3}>
+        <div className={s.hubGrid}>
           {INDUSTRY.map((c) => <HubCard key={c.id} c={c} cta={`solutions-${c.id}`} />)}
         </div>
         <p className={s.hubAside}>

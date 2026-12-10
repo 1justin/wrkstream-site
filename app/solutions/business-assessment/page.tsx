@@ -82,7 +82,7 @@ export default function BusinessAssessmentPage() {
         <div className={s.meta}><span>Solutions / Business &amp; technology assessment</span><span>For owners and leadership teams</span></div>
         <div className={s.heroGrid}>
           <div>
-            <h1>Know where to invest. <em>Know what to change.</em></h1>
+            <h1>Know where to invest.<br /><em>Know what to change.</em></h1>
             <p className={s.lead}>An independent assessment of your business, technology and AI opportunities. You get a prioritized roadmap and a private, interactive report your team will actually use.</p>
             <dl className={s.heroFacts}>
               <div>
@@ -145,7 +145,7 @@ export default function BusinessAssessmentPage() {
       <section className={s.section} id="report">
         <Label n="03">Explore the deliverable</Label>
         <div className={s.head}>
-          <h2>One assessment. <em>Several ways to use it.</em></h2>
+          <h2>One assessment.<br /><em>Several ways to use it.</em></h2>
           <p className={s.body}>Your findings live in a private web report with an executive view and an implementation view. Click through a fictional example.</p>
         </div>
         <ReportExplorer />
@@ -172,7 +172,7 @@ export default function BusinessAssessmentPage() {
         <Label n="05">Transparent pricing</Label>
         <div className={s.priceSplit}>
           <div>
-            <h2>Defined outcomes. <em>Fixed investment.</em></h2>
+            <h2>Defined outcomes.<br /><em>Fixed investment.</em></h2>
             <p className={s.body}>The fee depends on how many functions and stakeholders are involved and how complex your technology is. We agree on a fixed fee before work begins, so there are no surprises.</p>
             <p className={s.body}>The roadmap is yours to act on with your own team or with us. Implementation is optional and scoped separately.</p>
           </div>

@@ -8,6 +8,8 @@ const paths = [
   '/solutions/insurance/partners',
   '/solutions/business-assessment',
   '/solutions/strategy-innovation-workshops',
+  '/solutions/environmental-waste',
+  '/solutions/senior-living',
   '/work/enterprise-ai-advisory',
   '/work/harboriq',
   '/work/life-fitness',
