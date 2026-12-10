@@ -208,6 +208,7 @@ export default function SeniorLivingPage() {
             <p className={s.body}>A short overview of how Project Move In supports residents, families and your team, from the first handoff to move-in day.</p>
           </div>
           <VideoSlot
+            event="Senior living video played"
             src={MOVE_IN_VIDEO.src}
             poster={MOVE_IN_VIDEO.poster}
             captions={MOVE_IN_VIDEO.captions}

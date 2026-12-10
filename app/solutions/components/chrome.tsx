@@ -23,7 +23,10 @@ export function SolutionsNav({ cta, ctaLabel = 'Book an intro call', back = ['/s
   return (
     <nav className={s.nav} aria-label="Primary">
       <Link className={s.wordmark} href="/" aria-label="WRKSTREAM home"><span>WRK</span>STREAM</Link>
-      <Link className={s.back} href={back[0]}>{back[1]}</Link>
+      <div className={s.navMid}>
+        <Link className={s.back} href={back[0]}>{back[1]}</Link>
+        {back[0] !== '/work' && <Link className={s.back} href="/work">Our work</Link>}
+      </div>
       {!hideCta && (
         <a className={s.navCta} href={href ?? BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta={cta}>
           {ctaLabel} <Arrow />
@@ -37,8 +40,10 @@ export function Label({ n, children }: { n?: string; children: ReactNode }) {
   return <div className={s.label}>{n ? `${n} / ` : ''}{children}</div>;
 }
 
-export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubject, href, note }: {
+export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubject, href, note, start }: {
   id?: string; kicker: string; title: ReactNode; body: string; cta: string; ctaLabel: string; emailSubject: string; href?: string | null; note?: string;
+  /** Optional on-site primary action (e.g. a project intake); the booking link then becomes secondary. */
+  start?: { href: string; label: string };
 }) {
   return (
     <footer className={s.footer} id={id}>
@@ -46,8 +51,9 @@ export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubjec
       <h2>{title}</h2>
       <p className={s.footerBody}>{body}</p>
       <div className={s.ctaRow}>
-        <BookLink cta={cta} href={href}>{ctaLabel}</BookLink>
-        <EmailButton subject={emailSubject} />
+        {start && <Link className={s.btnPrimary} href={start.href} data-cta={`${cta}-start`}>{start.label} <span aria-hidden="true">→</span></Link>}
+        <BookLink cta={cta} href={href} variant={start ? 'ghost' : 'primary'}>{ctaLabel}</BookLink>
+        {!start && <EmailButton subject={emailSubject} />}
       </div>
       {note && <p className={s.footerNote}>{note}</p>}
       <div className={s.footerBottom}>
@@ -79,12 +85,12 @@ export function JsonLd({ nodes }: { nodes: object[] }) {
 
 // Shared metadata so every page gets a unique title, description, canonical
 // URL and social card without repeating the boilerplate.
-export function pageMeta(path: string, title: string, description: string) {
+export function pageMeta(path: string, title: string, description: string, image = { url: '/og.jpg', width: 1731, height: 909, alt: 'WRKSTREAM' }) {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, images: [{ url: '/og.jpg', width: 1731, height: 909, alt: 'WRKSTREAM' }] },
-    twitter: { card: 'summary_large_image' as const, title, description, images: ['/og.jpg'] },
+    openGraph: { title, description, url: path, images: [image] },
+    twitter: { card: 'summary_large_image' as const, title, description, images: [image.url] },
   };
 }

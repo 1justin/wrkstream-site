@@ -14,6 +14,8 @@ export const BOOKING = {
   agency: 'https://tidycal.com/cjmayer/agency-growth-conversation' as string | null,
   environmental: 'https://tidycal.com/cjmayer/tech-partner-discovery-call' as string | null,
   seniorLiving: 'https://tidycal.com/cjmayer/project-move-in-discovery' as string | null,
+  /** Digital Experiences introductions. null = the general 15-minute intro. */
+  digital: null as string | null,
 };
 export const CONTACT_EMAIL = 'justin@wrkstream.com';
 
