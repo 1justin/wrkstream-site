@@ -38,11 +38,56 @@ const SCENES: { at: number; C: () => ReactNode }[] = [
   { at: 64.05, C: EndCard },
 ];
 
+/**
+ * The video opens on the cover for this many frames before the voice starts,
+ * so any player that shows the first frame (phones, chat previews, file
+ * browsers) shows a real thumbnail instead of blank paper.
+ */
+export const INTRO = FPS;
+
 export const AgencyExplainer = ({ audioSeconds }: { audioSeconds: number }) => {
-  const end = Math.round((audioSeconds + 1.5) * FPS);
+  const frame = useCurrentFrame();
+  const coverOut = interpolate(frame, [INTRO - 2, INTRO + 8], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ background: '#fff', fontFamily: SANS, color: INK }}>
       <Paper />
+      {coverOut > 0 && <AbsoluteFill style={{ opacity: coverOut }}><CoverContent /></AbsoluteFill>}
+      <Sequence from={INTRO}>
+        <Scenes audioSeconds={audioSeconds} />
+      </Sequence>
+      <Chrome />
+    </AbsoluteFill>
+  );
+};
+
+/** Static thumbnail: the site poster and the video's first frame. */
+export const Cover = () => (
+  <AbsoluteFill style={{ background: '#fff', fontFamily: SANS, color: INK }}>
+    <Paper />
+    <CoverContent />
+    <Chrome />
+  </AbsoluteFill>
+);
+
+function CoverContent() {
+  return (
+    <AbsoluteFill style={{ padding: '150px 160px 130px', justifyContent: 'center' }}>
+      <Kicker n="▶">Watch · 1 minute</Kicker>
+      <H size={128}>Grow your agency.<br /><Em>No new software.</Em></H>
+      <div style={{ marginTop: 56, fontSize: 40, fontWeight: 500, color: MUTED, letterSpacing: -0.8, maxWidth: 1050 }}>
+        Your outsourced growth and technology team, without the overhead of building one.
+      </div>
+      <div style={{ position: 'absolute', right: 230, top: '50%', transform: 'translateY(-50%)', width: 260, height: 260, borderRadius: '50%', background: BLUE, display: 'grid', placeItems: 'center', boxShadow: `0 0 0 26px ${BLUE}22, 0 40px 90px rgba(50,107,255,0.35)` }}>
+        <div style={{ width: 0, height: 0, marginLeft: 22, borderTop: '54px solid transparent', borderBottom: '54px solid transparent', borderLeft: `88px solid #fff` }} />
+      </div>
+    </AbsoluteFill>
+  );
+}
+
+function Scenes({ audioSeconds }: { audioSeconds: number }) {
+  const end = Math.round((audioSeconds + 1.5) * FPS);
+  return (
+    <>
       <Audio src={staticFile('voiceover.mp3')} />
       {SCENES.map(({ at, C }, i) => {
         const start = Math.round(at * FPS);
@@ -54,10 +99,9 @@ export const AgencyExplainer = ({ audioSeconds }: { audioSeconds: number }) => {
           </Sequence>
         );
       })}
-      <Chrome />
-    </AbsoluteFill>
+    </>
   );
-};
+}
 
 /* ---------- shared pieces ---------- */
 

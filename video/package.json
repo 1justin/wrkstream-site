@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts AgencyExplainer out/agency-growth.mp4 --codec h264 --crf 20"
+    "render": "remotion render src/index.ts AgencyExplainer out/agency-growth.mp4 --codec h264 --crf 20",
+    "poster": "remotion still src/index.ts Cover out/cover.png"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",
