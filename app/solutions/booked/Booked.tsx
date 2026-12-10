@@ -21,7 +21,7 @@ export function bookedMeta(title: string) {
 export type Step = { when: string; title: string; body: string; checks: string[] };
 
 export default function Booked({ audience, title, titleEm, lead, steps, prepTitle, prep, media, next }: {
-  audience: 'carrier' | 'agency';
+  audience: 'carrier' | 'agency' | 'senior-living';
   title: string;
   titleEm: string;
   lead: string;

@@ -5,7 +5,7 @@ import { BookLink, JsonLd, Label, SolutionsNav, breadcrumbs, pageMeta } from './
 import s from './solutions.module.css';
 
 const DESCRIPTION =
-  'Cross-industry business solutions (business and technology assessments, strategy and innovation workshops) and industry solutions for insurance, environmental and waste, and fitness and wellness.';
+  'Cross-industry business solutions (business and technology assessments, strategy and innovation workshops) and industry solutions for insurance, senior living, environmental and waste, and fitness and wellness.';
 
 export const metadata = pageMeta('/solutions', 'Solutions — WRKSTREAM', DESCRIPTION);
 
@@ -47,13 +47,22 @@ const INDUSTRY: (Card & { id: string })[] = [
     action: 'Explore agency growth',
   },
   {
+    id: 'senior-living',
+    kicker: 'Senior living',
+    title: 'Project Move In',
+    body: 'A managed move-in and relocation service that gives residents a smoother transition and gives your team less to coordinate.',
+    points: ['Resident move-in plans', 'Provider connections', 'Progress visibility', 'No new software'],
+    href: '/solutions/senior-living',
+    action: 'Explore Project Move In',
+  },
+  {
     id: 'environmental',
     kicker: 'Environmental + waste',
     title: 'Fractional technology office',
     body: 'Senior technology leadership without the full-time hire. We set direction, choose the right vendors and see the work through.',
     points: ['Technology strategy', 'Vendor evaluation', 'Modernization + execution', 'Regulatory intelligence', 'Knowledge management', 'AI + automation'],
-    href: 'book',
-    action: 'Talk to us',
+    href: '/solutions/environmental-waste',
+    action: 'Explore the technology office',
   },
   {
     id: 'fitness',
@@ -137,7 +146,7 @@ export default function SolutionsHub() {
           <h2>Industry <em>solutions.</em></h2>
           <p className={s.body}>Programs shaped by direct experience in each industry: its systems, its regulations and how its customers buy.</p>
         </div>
-        <div className={s.hubGrid3}>
+        <div className={s.hubGrid}>
           {INDUSTRY.map((c) => <HubCard key={c.id} c={c} cta={`solutions-${c.id}`} />)}
         </div>
         <p className={s.hubAside}>
