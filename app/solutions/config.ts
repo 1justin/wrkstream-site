@@ -116,10 +116,10 @@ export const AGENCY_PACKAGES: AgencyPackage[] = [
  * `captions` is a WebVTT file; include one, as the video is voiceover-led.
  */
 export const AGENCY_VIDEO: { src: string | null; poster: string | null; captions: string | null; length: string } = {
-  src: null,
-  poster: null,
-  captions: null,
-  length: 'About 2 minutes',
+  src: '/video/agency-growth.mp4',
+  poster: '/video/agency-growth-poster.jpg',
+  captions: '/video/agency-growth.vtt',
+  length: 'About 1 minute',
 };
 
 export const WORKSHOP_FORMATS = [

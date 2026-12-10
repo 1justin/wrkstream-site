@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 import s from '../solutions.module.css';
 
@@ -16,6 +16,8 @@ type Props = {
 
 export default function VideoSlot({ src, poster, captions, length, title, placeholder }: Props) {
   const played = useRef(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
 
   if (!src) {
     if (!placeholder) return null;
@@ -34,16 +36,29 @@ export default function VideoSlot({ src, poster, captions, length, title, placeh
   return (
     <div className={s.videoFrame}>
       <video
-        controls
+        ref={video}
+        controls={started}
         playsInline
         preload="metadata"
         poster={poster ?? undefined}
         aria-label={title}
-        onPlay={() => { if (!played.current) { played.current = true; track('Agency video played'); } }}
+        onPlay={() => {
+          setStarted(true);
+          if (!played.current) { played.current = true; track('Agency video played'); }
+        }}
       >
         <source src={src} />
         {captions && <track kind="captions" src={captions} srcLang="en" label="English" default />}
       </video>
+      {/* Until the first play, the whole cover is one big play button. */}
+      {!started && (
+        <button
+          type="button"
+          className={s.videoStart}
+          aria-label={`Play video: ${title} (${length})`}
+          onClick={() => { setStarted(true); video.current?.play(); }}
+        />
+      )}
     </div>
   );
 }
