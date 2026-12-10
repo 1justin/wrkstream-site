@@ -36,7 +36,7 @@ export default function EnvironmentalBooked() {
           Want to share anything ahead of time? Just reply to your confirmation email.
         </p>
       }
-      next={{ href: '/solutions/environmental-waste#included', label: 'See what’s included' }}
+      next={{ href: '/solutions/environmental-waste#possible', label: 'See what we could solve together' }}
     />
   );
 }

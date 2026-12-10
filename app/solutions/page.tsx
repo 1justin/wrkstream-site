@@ -58,11 +58,11 @@ const INDUSTRY: (Card & { id: string })[] = [
   {
     id: 'environmental',
     kicker: 'Environmental + waste',
-    title: 'Fractional technology office',
-    body: 'Senior technology leadership without the full-time hire. We set direction, choose the right vendors and see the work through.',
-    points: ['Technology strategy', 'Vendor evaluation', 'Modernization + execution', 'Regulatory intelligence', 'Knowledge management', 'AI + automation'],
+    title: 'Your technology partner',
+    body: 'You run the operation. We help make the technology work, from strategy and connected systems to automation, AI and custom software.',
+    points: ['Connected operations', 'Waste acceptance', 'Regulatory readiness', 'Workflow automation', 'Custom software', 'Fractional technology office'],
     href: '/solutions/environmental-waste',
-    action: 'Explore the technology office',
+    action: 'Explore what’s possible',
   },
   {
     id: 'fitness',

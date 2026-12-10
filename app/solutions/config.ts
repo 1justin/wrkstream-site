@@ -142,6 +142,21 @@ export const MOVE_IN_VIDEO: { src: string | null; poster: string | null; caption
   length: 'About 1.5 minutes',
 };
 
+/** Environmental + waste explainer (rendered from video/, EnvironmentalExplainer). */
+export const ENV_VIDEO: { src: string | null; poster: string | null; captions: string | null; length: string } = {
+  src: '/video/environmental-waste.mp4',
+  poster: '/video/environmental-waste-poster.jpg',
+  captions: '/video/environmental-waste.vtt',
+  length: 'About 75 seconds',
+};
+
+/**
+ * Trellis industry-innovation section on the environmental + waste page.
+ * publish: false -> hidden on the live site, shown as a draft locally.
+ * Flip to true when Trellis is ready to be introduced publicly.
+ */
+export const TRELLIS = { publish: false };
+
 export const WORKSHOP_FORMATS = [
   { id: 'half', name: 'Half-day workshop', from: 6000, line: 'One focused decision or opportunity, explored and resolved.' },
   { id: 'full', name: 'Full-day workshop', from: 10000, line: 'Deeper cross-functional alignment, ending in an action plan.' },
