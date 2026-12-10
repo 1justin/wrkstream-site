@@ -135,7 +135,7 @@ export default function DigitalExperiencesPage() {
           <div className={d.collage} aria-label="Recent work: TEMPLE 22, The Paddle House at Goose Hill and Universe Companion" role="img">
             <figure className={`${d.shot} ${d.shotA}`}><div className={d.mockBar}><i /><i /><i /><span>temple22.com</span></div><img src="/work/temple-22/home.jpg" alt="" width={1600} height={1000} fetchPriority="high" /></figure>
             <figure className={`${d.shot} ${d.shotB}`}><div className={d.mockBar}><i /><i /><i /><span>playatgoosehill.com</span></div><img src="/work/goose-hill/home.jpg" alt="" width={1600} height={1000} fetchPriority="high" /></figure>
-            <figure className={`${d.shot} ${d.shotC}`}><div className={`${d.mockBar} ${d.mockBarDark}`}><i /><i /><i /><span>universecompanion.com</span></div><img src="/work/universe-companion/home-dark.jpg" alt="" width={1400} height={1326} /></figure>
+            <figure className={`${d.shot} ${d.shotC}`}><div className={d.mockBar}><i /><i /><i /><span>universecompanion.com</span></div><img src="/work/universe-companion/explore.jpg" alt="" width={1600} height={1000} /></figure>
             <span className={d.collageTag}>Recent work</span>
           </div>
         </div>

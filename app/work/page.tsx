@@ -1,9 +1,8 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
 import { BOOKING, SITE_URL } from '../solutions/config';
 import { MOMENTS } from '../solutions/digital';
 import { ClosingCta, JsonLd, Label, SolutionsNav, breadcrumbs, pageMeta } from '../solutions/components/chrome';
-import { CASES, PROJECTS, type LegacyProject } from './projects';
+import { CASES, PROJECTS, splitHeadline, type LegacyProject } from './projects';
 import s from '../solutions/solutions.module.css';
 import c from './case.module.css';
 
@@ -31,7 +30,7 @@ export default function WorkIndex() {
   ];
 
   return (
-    <main className={`${s.page} ${c.page}`}>
+    <main className={s.page}>
       <SolutionsNav href={BOOKING.digital} cta="work-nav" ctaLabel="Book a call" back={['/', '← WRKSTREAM home']} />
 
       <header className={c.wHero}>
@@ -42,13 +41,10 @@ export default function WorkIndex() {
 
       <div className={c.features}>
         {CASES.map((p) => {
-          const theme = {
-            '--c-bg': p.theme.bg, '--c-ink': p.theme.ink, '--c-muted': p.theme.muted, '--c-accent': p.theme.accent,
-            '--c-display': p.theme.display === 'serif' ? 'Georgia, "Times New Roman", serif' : 'var(--sans)',
-          } as CSSProperties;
+          const [head, accent] = splitHeadline(p);
           const moment = MOMENTS.find((m) => m.id === p.moment)!;
           return (
-            <article key={p.slug} className={`${c.featureRow} ${p.theme.dark ? c.isDarkRow : ''}`} style={theme} aria-labelledby={`w-${p.slug}`}>
+            <article key={p.slug} className={c.featureRow} aria-labelledby={`w-${p.slug}`}>
               <Link className={c.fMedia} href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true">
                 <figure className={c.desktop} style={{ margin: 0 }}>
                   <div className={c.bar}><i /><i /><i /><span>{p.liveUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></div>
@@ -57,7 +53,7 @@ export default function WorkIndex() {
               </Link>
               <div className={c.fCopy}>
                 <span className={c.fTag}>{p.category} · {p.industry} · {moment.name}</span>
-                <h2 id={`w-${p.slug}`}>{p.headline}</h2>
+                <h2 id={`w-${p.slug}`}>{head}{accent && <em>{accent}</em>}</h2>
                 <h3>{p.name}</h3>
                 <p style={{ marginTop: 14 }}>{p.summary}</p>
                 <ul className={c.fCaps} aria-label="Capabilities">{p.capabilities.slice(0, 4).map((x) => <li key={x}>{x}</li>)}</ul>

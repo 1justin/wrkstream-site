@@ -1,11 +1,10 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
 import { BOOKING, SITE_URL } from '../../solutions/config';
 import { MOMENTS, OFFERINGS } from '../../solutions/digital';
 import { ClosingCta, JsonLd, Label, ORG_ID, SolutionsNav, breadcrumbs } from '../../solutions/components/chrome';
 import VideoSlot from '../../solutions/components/VideoSlot';
 import SectionView from '../../solutions/components/SectionView';
-import { CASES, type CaseProject } from '../projects';
+import { CASES, splitHeadline, type CaseProject } from '../projects';
 import MotionClip from './MotionClip';
 import s from '../../solutions/solutions.module.css';
 import c from '../case.module.css';
@@ -13,9 +12,9 @@ import c from '../case.module.css';
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 /**
- * Shared case-study template. Structure is common; each project brings its
- * own personality through `theme` (palette + display face) and optional
- * sections (motion showcase, results, testimonial, disclosure).
+ * Shared case-study template. Always WRKSTREAM-branded: the client's brand
+ * shows only inside the screenshots and motion assets. Optional sections
+ * (motion showcase, results, testimonial, disclosure) hide when empty.
  */
 export default function CaseStudy({ p }: { p: CaseProject }) {
   const path = `/work/${p.slug}`;
@@ -25,13 +24,7 @@ export default function CaseStudy({ p }: { p: CaseProject }) {
   const next = others[(CASES.findIndex((x) => x.slug === p.slug)) % others.length];
   const showVideo = Boolean(p.video && (p.video.src || process.env.NODE_ENV !== 'production'));
 
-  const theme = {
-    '--c-bg': p.theme.bg,
-    '--c-ink': p.theme.ink,
-    '--c-muted': p.theme.muted,
-    '--c-accent': p.theme.accent,
-    '--c-display': p.theme.display === 'serif' ? 'Georgia, "Times New Roman", serif' : 'var(--sans)',
-  } as CSSProperties;
+  const [head, accent] = splitHeadline(p);
 
   const jsonLd = [
     {
@@ -51,14 +44,14 @@ export default function CaseStudy({ p }: { p: CaseProject }) {
   ];
 
   return (
-    <main className={`${s.page} ${c.page} ${p.theme.dark ? c.isDark : ''}`} style={theme}>
+    <main className={s.page}>
       <SolutionsNav href={BOOKING.digital} cta={`case-${p.slug}-nav`} ctaLabel="Book a call" back={['/work', '← All work']} />
 
       {/* ---------- hero ---------- */}
       <header className={c.hero}>
         <div className={c.meta}><span>{p.category} / {p.industry}</span><span>{moment.name} · {p.year}</span></div>
         <p className={c.kicker}>{p.name}</p>
-        <h1 className={c.title}>{p.headline}</h1>
+        <h1 className={c.title}>{head}{accent && <em>{accent}</em>}</h1>
         <div className={c.heroRow}>
           <p className={c.summary}>{p.summary}</p>
           <div className={c.heroCtas}>

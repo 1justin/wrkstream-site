@@ -27,17 +27,6 @@ export type Motion = {
 
 export type Video = { src: string | null; poster: string | null; captions: string | null; transcript?: string; length: string };
 
-export type Theme = {
-  /** Page background behind the project's own sections. */
-  bg: string;
-  ink: string;
-  muted: string;
-  accent: string;
-  /** Headline face: the project's own personality, not WRKSTREAM's. */
-  display: 'serif' | 'sans';
-  dark?: boolean;
-};
-
 export type CaseProject = {
   kind: 'case';
   slug: string;
@@ -48,6 +37,8 @@ export type CaseProject = {
   moment: MomentId;
   offering: OfferingId;
   headline: string;
+  /** Trailing words of the headline set in the blue accent style. Must end the headline. */
+  headlineAccent?: string;
   summary: string;
   challenge: string[];
   opportunity: string;
@@ -68,7 +59,6 @@ export type CaseProject = {
   testimonial?: { quote: string; name: string; title: string };
   disclosure?: string;
   seo: { title: string; description: string; og: string };
-  theme: Theme;
   /** Year shown on the card. */
   year: string;
 };
@@ -100,6 +90,7 @@ export const PROJECTS: Project[] = [
     offering: 'transformation',
     year: '2026',
     headline: 'From vacation rental to destination brand.',
+    headlineAccent: 'to destination brand.',
     summary: 'A heritage farmhouse in Washington, Connecticut, repositioned around hospitality, sport and community, with a direct, inquiry-led way to book.',
     challenge: [
       'The owners of a distinctive heritage property wanted to move beyond a transactional vacation rental model.',
@@ -121,9 +112,11 @@ export const PROJECTS: Project[] = [
     hero: { src: '/work/goose-hill/home.jpg', alt: 'The Paddle House at Goose Hill home page: “Old house. New memories.” over the farmhouse and barn', width: 1600, height: 1000 },
     mobile: { src: '/work/goose-hill/mobile.jpg', alt: 'The Paddle House at Goose Hill home page on a phone', width: 780, height: 1688 },
     gallery: [
-      { src: '/work/goose-hill/experience.jpg', alt: 'The Experience page: “A court, a house, and a week to yourselves.”', width: 1600, height: 1000, caption: 'The Experience' },
-      { src: '/work/goose-hill/accommodations.jpg', alt: 'The Accommodations page introducing the farmhouse, guest house, barn, pond, pool and paddle court', width: 1600, height: 1000, caption: 'Accommodations' },
-      { src: '/work/goose-hill/our-story.jpg', alt: 'The Our Story page: “Two stewards, one old house, a court out back.”', width: 1600, height: 1000, caption: 'Our Story' },
+      { src: '/work/goose-hill/rooms.jpg', alt: 'Accommodations: “Rooms for rallying, rooms for recovering,” with photo cards for the barn and the loft', width: 1600, height: 1000, caption: 'Accommodations: every room has a role' },
+      { src: '/work/goose-hill/court.jpg', alt: 'Home page section: “A court that takes the weather personally,” over a night photo of the lit platform tennis court', width: 1600, height: 1000, caption: 'The court, front and center' },
+      { src: '/work/goose-hill/bracket.jpg', alt: 'The Experience page: “Your bracket, your rules,” with house details and an invitation to ask about a trophy', width: 1600, height: 1000, caption: 'Experiences, not amenities' },
+      { src: '/work/goose-hill/book.jpg', alt: 'The Book page: a short inquiry form beside “A family place, shared on purpose” and rates upon request', width: 1600, height: 1000, caption: 'Inquiry-led booking' },
+      { src: '/work/goose-hill/grounds.jpg', alt: 'Accommodations: “The grounds, one frame at a time,” a scrolling walk around the property', width: 1600, height: 1000, caption: 'The grounds, one frame at a time' },
     ],
     motion: [
       {
@@ -148,7 +141,6 @@ export const PROJECTS: Project[] = [
       description: 'How WRKSTREAM helped a heritage Connecticut farmhouse with a paddle court evolve from vacation rental to destination brand: positioning, storytelling, website design and cinematic motion assets.',
       og: '/work/goose-hill/og.jpg',
     },
-    theme: { bg: '#f1e9dc', ink: '#26231f', muted: '#5f584f', accent: '#3f5a3a', display: 'serif' },
   },
   {
     kind: 'case',
@@ -160,6 +152,7 @@ export const PROJECTS: Project[] = [
     offering: 'launch',
     year: '2026',
     headline: 'Turning expertise into a distinctive digital presence.',
+    headlineAccent: 'a distinctive digital presence.',
     summary: 'A new advisory practice launched with clear positioning, focused messaging and a website built to earn a first conversation.',
     challenge: [
       'An experienced independent consultant was establishing a business without an existing digital presence.',
@@ -191,7 +184,6 @@ export const PROJECTS: Project[] = [
       description: 'How WRKSTREAM launched a new advisory practice with business positioning, professional messaging, creative direction and a distinctive website.',
       og: '/work/temple-22/og.jpg',
     },
-    theme: { bg: '#f6f7f9', ink: '#211d1b', muted: '#5d5853', accent: '#a3222f', display: 'serif' },
   },
   {
     kind: 'case',
@@ -203,6 +195,7 @@ export const PROJECTS: Project[] = [
     offering: 'transformation',
     year: '2026',
     headline: 'Making complex stories easier to explore.',
+    headlineAccent: 'easier to explore.',
     summary: 'An independent, spoiler-safe companion that helps fans explore a sprawling film and series universe at their own pace.',
     challenge: [
       'Large fictional universes are made of interconnected stories, characters, events and histories.',
@@ -221,11 +214,14 @@ export const PROJECTS: Project[] = [
     ],
     capabilities: ['Product strategy', 'Interactive experience design', 'Information architecture', 'User experience design', 'Complex content organization', 'Visual storytelling'],
     role: 'WRKSTREAM contributed to the product and interactive experience design. Universe Companion is independently owned.',
-    hero: { src: '/work/universe-companion/home-dark.jpg', alt: 'Universe Companion home page in dark mode: “Find one detail. Or follow the whole universe.”', width: 1400, height: 1326 },
-    mobile: { src: '/work/universe-companion/mobile.jpg', alt: 'Universe Companion “How it works” page on a phone', width: 780, height: 1688 },
+    hero: { src: '/work/universe-companion/explore.jpg', alt: 'Universe Companion Explore page: “Pick one thread. See where it leads,” with people, objects, ideas and teams to follow', width: 1600, height: 1000 },
+    mobile: { src: '/work/universe-companion/mobile.jpg', alt: 'Universe Companion Explore page on a phone', width: 780, height: 1688 },
     gallery: [
-      { src: '/work/universe-companion/home.jpg', alt: 'Universe Companion home page in light mode with a search field and two ways to start', width: 1400, height: 1326, caption: 'Two ways in: quick find or explore' },
+      { src: '/work/universe-companion/map.jpg', alt: 'The woven map: each line is a person, object or idea, drawn through every title it appears in and arching over the ones it skips', width: 1600, height: 956, caption: 'The woven map: how every thread connects' },
       { src: '/work/universe-companion/how-it-works.jpg', alt: 'How it works: quick find, explore and my universe, with spoiler control and no account required', width: 1600, height: 1000, caption: 'Three speeds, one experience' },
+      { src: '/work/universe-companion/universe.jpg', alt: 'My Universe: continue your last thread, one quick discovery, or a surprise, shaped by what you have watched', width: 1600, height: 1000, caption: 'A personal home base' },
+      { src: '/work/universe-companion/thread.jpg', alt: 'Following a connection: a character’s story opened as a map of moments, only from titles marked watched', width: 1600, height: 1000, caption: 'Follow a thread as a map' },
+      { src: '/work/universe-companion/timeline.jpg', alt: 'The same thread shown as a timeline in story order', width: 1600, height: 1000, caption: '…or as a timeline' },
     ],
     video: NO_VIDEO,
     liveUrl: 'https://universecompanion.com/',
@@ -235,7 +231,16 @@ export const PROJECTS: Project[] = [
       description: 'How WRKSTREAM contributed to the design of Universe Companion, an independent, spoiler-safe interactive guide that makes complex fictional universes easier to explore.',
       og: '/work/universe-companion/og.jpg',
     },
-    theme: { bg: '#0c0f16', ink: '#eef2f8', muted: '#a3adbd', accent: '#2ec4ff', display: 'sans', dark: true },
+  },
+  {
+    kind: 'legacy',
+    slug: 'enterprise-ai-advisory',
+    name: 'Enterprise AI Advisory',
+    industry: 'Enterprise',
+    category: 'Advisory',
+    summary: 'A multi-year AI program reframed as a focused MVP that could prove value in weeks.',
+    image: { src: '/work/ai-working-session.jpg', alt: 'A collaborative AI strategy working session', width: 1672, height: 941 },
+    href: '/work/enterprise-ai-advisory',
   },
   {
     kind: 'legacy',
@@ -259,26 +264,6 @@ export const PROJECTS: Project[] = [
   },
   {
     kind: 'legacy',
-    slug: 'life-fitness',
-    name: 'Life Fitness Portfolio',
-    industry: 'Fitness',
-    category: 'Product leadership',
-    summary: 'Connected cardio and workplace wellness portfolios across a $420M global business.',
-    image: { src: '/work/life-fitness-treadmill-poster.jpg', alt: 'Life Fitness treadmill in motion', width: 1280, height: 720 },
-    href: '/work/life-fitness',
-  },
-  {
-    kind: 'legacy',
-    slug: 'enterprise-ai-advisory',
-    name: 'Enterprise AI Advisory',
-    industry: 'Enterprise',
-    category: 'Advisory',
-    summary: 'A multi-year AI program reframed as a focused MVP that could prove value in weeks.',
-    image: { src: '/work/ai-working-session.jpg', alt: 'A collaborative AI strategy working session', width: 1672, height: 941 },
-    href: '/work/enterprise-ai-advisory',
-  },
-  {
-    kind: 'legacy',
     slug: 'sketch-to-ip',
     name: 'From Sketch to IP',
     industry: 'Hardware',
@@ -287,7 +272,23 @@ export const PROJECTS: Project[] = [
     image: { src: '/work/inmovement/dt20-standing-desk.webp', alt: 'InMovement desktop sit-to-stand workstation', width: 600, height: 600 },
     href: '/work/sketch-to-ip',
   },
+  {
+    kind: 'legacy',
+    slug: 'life-fitness',
+    name: 'Life Fitness Portfolio',
+    industry: 'Fitness',
+    category: 'Product leadership',
+    summary: 'Connected cardio and workplace wellness portfolios across a $420M global business.',
+    image: { src: '/work/life-fitness-treadmill-poster.jpg', alt: 'Life Fitness treadmill in motion', width: 1280, height: 720 },
+    href: '/work/life-fitness',
+  },
 ];
 
 export const CASES = PROJECTS.filter((p): p is CaseProject => p.kind === 'case');
+
+/** Headline split into plain text and its accent phrase, for rendering. */
+export const splitHeadline = (p: CaseProject): [string, string | null] =>
+  p.headlineAccent && p.headline.endsWith(p.headlineAccent)
+    ? [p.headline.slice(0, -p.headlineAccent.length), p.headlineAccent]
+    : [p.headline, null];
 export const getCase = (slug: string) => CASES.find((p) => p.slug === slug);
