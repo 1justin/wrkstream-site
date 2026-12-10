@@ -60,7 +60,7 @@ const PORTFOLIO = [
 const ROADMAP = [
   { t: 'Discover', d: 'Understand your move-in process, systems, goals and the communities in scope.' },
   { t: 'Design', d: 'Map the resident journey, handoffs, provider categories and the visibility leadership needs.' },
-  { t: 'Pilot', d: 'Launch with one or a few communities, learn what works and refine it together.' },
+  { t: 'Launch', d: 'Go live with one or a few communities, learn what works and refine it together.' },
   { t: 'Scale', d: 'Extend a proven playbook to more communities, configured for each one.' },
   { t: 'Optimize', d: 'Improve automation, responsiveness and reporting as we learn across the portfolio.' },
 ];
@@ -427,7 +427,7 @@ export default function SeniorLivingPage() {
           <article className={`${x.modelCard} ${x.modelOngoing}`}>
             <span className={x.modelWho}>Multi-community operators</span>
             <h3>Design it with us</h3>
-            <p>We’re inviting a small number of senior living operators to help shape Project Move In as design partners, starting with a focused pilot.</p>
+            <p>We’re inviting a small number of senior living operators to help shape Project Move In as design partners, starting with one or a few communities.</p>
           </article>
         </div>
         <p className={s.fine}>Commercial terms are agreed in writing with each organization. Paid referral relationships never decide which providers are suggested.</p>
