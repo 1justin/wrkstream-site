@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AGENCY_PACKAGES, AGENCY_VIDEO, PACKAGE_ROWS, PRICING, SITE_URL, priceMode, usd } from '../config';
+import { AGENCY_PACKAGES, BOOKING, AGENCY_VIDEO, PACKAGE_ROWS, PRICING, SITE_URL, priceMode, usd } from '../config';
 import { BookLink, ClosingCta, JsonLd, Label, ORG_ID, SolutionsNav, breadcrumbs, pageMeta } from '../components/chrome';
 import Ecosystem from '../components/Ecosystem';
 import OpportunityExplorer from '../components/OpportunityExplorer';
@@ -68,7 +68,7 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
 
   return (
     <main className={s.page}>
-      <SolutionsNav cta="agency-nav" ctaLabel="Book a call" />
+      <SolutionsNav href={BOOKING.agency} cta="agency-nav" ctaLabel="Book a call" />
 
       <header className={s.hero}>
         <div className={s.meta}><span>Solutions / Independent P&amp;C agencies</span><span>For agency principals</span></div>
@@ -77,7 +77,7 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
             <h1>Your next customer shouldn’t be a <em>guessing game.</em></h1>
             <p className={s.lead}>Find new business, uncover opportunities in your existing book, and modernize the way your agency grows.</p>
             <div className={s.ctaRow}>
-              <BookLink cta="agency-hero">Schedule a growth conversation</BookLink>
+              <BookLink href={BOOKING.agency} cta="agency-hero">Schedule a growth conversation</BookLink>
               <a className={s.btnGhost} href="#how-it-works">See how it works ↓</a>
             </div>
             <p className={s.heroNote}>Curated prospects · Cross-sell insight · Built on the systems you already use</p>
@@ -208,7 +208,7 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
                   <div key={r.key}><dt>{r.label}</dt><dd>{p.rows[r.key]}</dd></div>
                 ))}
               </dl>
-              <BookLink cta={`agency-package-${p.id}`} variant={p.featured ? 'primary' : 'ghost'}>Discuss {p.name.replace('Growth ', '')}</BookLink>
+              <BookLink href={BOOKING.agency} cta={`agency-package-${p.id}`} variant={p.featured ? 'primary' : 'ghost'}>Discuss {p.name.replace('Growth ', '')}</BookLink>
               {showPrices && <a className={s.pkgCalcLink} href={`#roi-${p.id}`}>Run the numbers ↓</a>}
             </article>
           ))}
@@ -266,6 +266,7 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
       </section>
 
       <ClosingCta
+        href={BOOKING.agency}
         kicker="Start with a 15-minute conversation"
         title={<>Let’s find your next <em>growth opportunity.</em></>}
         body="Tell us about your agency, your carriers and where you want to grow. We’ll tell you honestly whether we can help."

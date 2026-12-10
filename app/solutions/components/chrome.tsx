@@ -9,24 +9,26 @@ export const Arrow = () => <span aria-hidden="true">↗</span>;
 // Every booking CTA goes through here. The site-wide listener in
 // app/tracking.tsx counts clicks on TidyCal links and reads data-cta, so each
 // placement can be told apart in analytics without extra wiring.
-export function BookLink({ cta, children, variant = 'primary' }: { cta: string; children: ReactNode; variant?: 'primary' | 'ghost' | 'light' }) {
+export function BookLink({ cta, children, variant = 'primary', href = BOOKING_URL }: { cta: string; children: ReactNode; variant?: 'primary' | 'ghost' | 'light'; href?: string | null }) {
   const cls = variant === 'ghost' ? s.btnGhost : variant === 'light' ? s.btnLight : s.btnPrimary;
   return (
-    <a className={cls} href={BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta={cta}>
+    <a className={cls} href={href ?? BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta={cta}>
       {children} <Arrow />
       <span className={s.srOnly}> (opens TidyCal in a new tab)</span>
     </a>
   );
 }
 
-export function SolutionsNav({ cta, ctaLabel = 'Book an intro call', back = ['/solutions', '← All solutions'] }: { cta: string; ctaLabel?: string; back?: [string, string] }) {
+export function SolutionsNav({ cta, ctaLabel = 'Book an intro call', back = ['/solutions', '← All solutions'], href = BOOKING_URL, hideCta = false }: { cta: string; ctaLabel?: string; back?: [string, string]; href?: string | null; hideCta?: boolean }) {
   return (
     <nav className={s.nav} aria-label="Primary">
       <Link className={s.wordmark} href="/" aria-label="WRKSTREAM home"><span>WRK</span>STREAM</Link>
       <Link className={s.back} href={back[0]}>{back[1]}</Link>
-      <a className={s.navCta} href={BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta={cta}>
-        {ctaLabel} <Arrow />
-      </a>
+      {!hideCta && (
+        <a className={s.navCta} href={href ?? BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta={cta}>
+          {ctaLabel} <Arrow />
+        </a>
+      )}
     </nav>
   );
 }
@@ -35,8 +37,8 @@ export function Label({ n, children }: { n?: string; children: ReactNode }) {
   return <div className={s.label}>{n ? `${n} / ` : ''}{children}</div>;
 }
 
-export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubject }: {
-  id?: string; kicker: string; title: ReactNode; body: string; cta: string; ctaLabel: string; emailSubject: string;
+export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubject, href }: {
+  id?: string; kicker: string; title: ReactNode; body: string; cta: string; ctaLabel: string; emailSubject: string; href?: string | null;
 }) {
   return (
     <footer className={s.footer} id={id}>
@@ -44,7 +46,7 @@ export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubjec
       <h2>{title}</h2>
       <p className={s.footerBody}>{body}</p>
       <div className={s.ctaRow}>
-        <BookLink cta={cta}>{ctaLabel}</BookLink>
+        <BookLink cta={cta} href={href}>{ctaLabel}</BookLink>
         <EmailButton subject={emailSubject} />
       </div>
       <div className={s.footerBottom}>

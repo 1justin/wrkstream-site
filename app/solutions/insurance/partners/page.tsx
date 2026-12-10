@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE_URL } from '../../config';
+import { BOOKING, SITE_URL } from '../../config';
 import { BookLink, ClosingCta, JsonLd, Label, ORG_ID, SolutionsNav, breadcrumbs, pageMeta } from '../../components/chrome';
 import CopyIntro from '../../components/CopyIntro';
 import s from '../../solutions.module.css';
@@ -61,7 +61,7 @@ export default function CarrierPartnersPage() {
 
   return (
     <main className={s.page}>
-      <SolutionsNav cta="carrier-nav" ctaLabel="Book a call" />
+      <SolutionsNav href={BOOKING.carrier} cta="carrier-nav" ctaLabel="Book a call" />
 
       <header className={s.hero}>
         <div className={s.meta}><span>Solutions / Carrier partners</span><span>For territory &amp; agency development teams</span></div>
@@ -70,7 +70,7 @@ export default function CarrierPartnersPage() {
             <h1>Help your agencies write more of the business <em>you want.</em></h1>
             <p className={s.lead}>Give your appointed agencies appetite-aligned prospecting, a stronger digital presence and practical technology support, with a light lift for your team.</p>
             <div className={s.ctaRow}>
-              <BookLink cta="carrier-hero">Discuss a partnership</BookLink>
+              <BookLink href={BOOKING.carrier} cta="carrier-hero">Discuss a partnership</BookLink>
               <a className={s.btnGhost} href="#forward">Get the forwardable intro ↓</a>
             </div>
           </div>
@@ -166,6 +166,7 @@ export default function CarrierPartnersPage() {
       </section>
 
       <ClosingCta
+        href={BOOKING.carrier}
         kicker="Start with a 15-minute conversation"
         title={<>Let’s find the right agencies <em>to introduce.</em></>}
         body="Fifteen minutes is enough to see whether this fits your territory and your agencies. No purchase commitment required."
