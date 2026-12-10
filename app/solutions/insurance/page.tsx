@@ -223,7 +223,7 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
       <section className={`${s.section} ${s.dark}`}>
         <Label n="05">Proof, not promises</Label>
         <div className={s.head}>
-          <h2>Nothing new to learn. <em>We run it for you.</em></h2>
+          <h2>Nothing new to learn.<br /><em>We run it for you.</em></h2>
           <p className={s.body}>Your team keeps the tools it already uses. Behind the scenes, our own technology connects them, finds the opportunities and keeps everything running, so you get the results without logging into another system.</p>
         </div>
         <Ecosystem />

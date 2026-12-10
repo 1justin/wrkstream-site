@@ -112,14 +112,14 @@ export default function SeniorLivingPage() {
 
   return (
     <main className={s.page}>
-      <SolutionsNav href={BOOK} cta="senior-nav" ctaLabel="Schedule an introduction" />
+      <SolutionsNav href={BOOK} cta="senior-nav" ctaLabel="Book a call" />
 
       {/* A. Hero */}
       <header className={s.hero}>
         <div className={s.meta}><span>Project Move In / Resident relocation &amp; move-in management</span><span>For senior living communities</span></div>
         <div className={s.heroGrid}>
           <div>
-            <h1 className={x.heroTitle}>A better move‑in experience. <em>Less work for your team.</em></h1>
+            <h1 className={x.heroTitle}>A better move‑in experience.<br /><em>Less work for your team.</em></h1>
             <p className={s.lead}>Simplify the journey from deposit to move-in with a managed relocation solution that connects incoming residents, families, community staff and service providers.</p>
             <div className={s.ctaRow}>
               <BookLink href={BOOK} cta="senior-hero">Schedule an introduction</BookLink>
@@ -150,7 +150,7 @@ export default function SeniorLivingPage() {
       <section className={s.section}>
         <Label n="02">The problem</Label>
         <div className={s.head}>
-          <h2>Moving should be exciting. <em>Not overwhelming.</em></h2>
+          <h2>Moving should be exciting.<br /><em>Not overwhelming.</em></h2>
           <div>
             <p className={s.body}>Moving into a senior living community is a significant life transition. Between downsizing, organizing, preparing a home for sale, coordinating movers and managing timelines, residents and their families face dozens of decisions.</p>
             <p className={s.body}>Meanwhile, community staff are often left coordinating activities outside their core responsibilities, relying on emails, spreadsheets, phone calls and third parties for updates.</p>
@@ -234,7 +234,7 @@ export default function SeniorLivingPage() {
       <section className={`${s.section} ${s.dark}`} aria-labelledby="systems-title">
         <Label n="05">Your existing systems</Label>
         <div className={s.head}>
-          <h2 id="systems-title">Built around your community. <em>Not the other way around.</em></h2>
+          <h2 id="systems-title">Built around your community.<br /><em>Not the other way around.</em></h2>
           <div>
             <p className={s.body}>Keep the technology you already use. Project Move In is designed to complement your existing CRM, sales process and community operations. Whether you use WelcomeHome, another senior living CRM or a more traditional intake process, we work with your team to set up a resident handoff that fits how you operate.</p>
             <p className={s.body}>WRKSTREAM handles configuration, workflow management and ongoing technology support.</p>
@@ -290,7 +290,7 @@ export default function SeniorLivingPage() {
       <section className={s.section} aria-labelledby="why-title">
         <Label n="07">Why WRKSTREAM</Label>
         <div className={s.head}>
-          <h2 id="why-title">Industry experience. Modern technology. <em>A hands-on partner.</em></h2>
+          <h2 id="why-title">Industry experience. Modern technology.<br /><em>A hands-on partner.</em></h2>
           <div>
             <p className={s.body}>WRKSTREAM combines firsthand experience developing senior relocation technology with expertise in product development, intelligent automation and business operations.</p>
             <p className={s.body}>We understand the complexities of resident transitions, and we believe technology should simplify the experience for everyone involved, not add another layer of administrative work.</p>

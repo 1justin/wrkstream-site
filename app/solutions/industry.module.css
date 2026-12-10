@@ -5,7 +5,6 @@
 /* Longer industry headlines: a step smaller than the default hero size so
    the offer and the booking button stay above the fold on desktop. */
 .heroTitle { font-size: clamp(44px, 5.4vw, 80px) !important; line-height: 0.94 !important; }
-.heroTitle em { display: block; }
 
 /* ---------- hero timeline (senior living) ---------- */
 .timeline {

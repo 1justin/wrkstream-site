@@ -122,7 +122,7 @@ export default function SolutionsHub() {
         <div className={s.head} style={{ marginBottom: 0 }}>
           <h1>Focused programs for <em>specific problems.</em></h1>
           <div>
-            <p className={s.positioning}>Industry-agnostic by design. <em>Industry-informed by experience.</em></p>
+            <p className={s.positioning}>Industry-agnostic by design.<br /><em>Industry-informed by experience.</em></p>
             <p className={s.body}>How we solve problems works in any business. Where we’ve spent years inside an industry, we bring that knowledge too. Every engagement is led directly by an experienced operator and built around a business outcome, not a software purchase.</p>
             <BookLink cta="solutions-hero">Book an intro call</BookLink>
           </div>

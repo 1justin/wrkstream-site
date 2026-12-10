@@ -102,7 +102,7 @@ export default function CarrierPartnersPage() {
       <section className={`${s.section} ${s.dark}`}>
         <Label n="02">What happens after an introduction</Label>
         <div className={s.head}>
-          <h2>Simple for you. <em>Useful</em> for them.</h2>
+          <h2>Simple for you.<br /><em>Useful</em> for them.</h2>
           <p className={s.body}>Introductions take a few minutes. Everything after that happens directly between WRKSTREAM and the agency.</p>
         </div>
         <div className={s.cols4}>

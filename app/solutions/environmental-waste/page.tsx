@@ -104,7 +104,7 @@ export default function EnvironmentalWastePage() {
       <section className={s.section}>
         <Label n="01">The problem</Label>
         <div className={s.head}>
-          <h2>Operations moved forward. <em>The technology didn’t.</em></h2>
+          <h2>Operations moved forward.<br /><em>The technology didn’t.</em></h2>
           <p className={s.body}>Most environmental and waste companies are too complex to run on spreadsheets and too lean to justify a full-time technology executive. So decisions get made by vendors, or not at all.</p>
         </div>
         <div className={s.cols3}>
