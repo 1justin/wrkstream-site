@@ -153,6 +153,7 @@ export default function EnvironmentalWastePage() {
             <p className={s.body}>A short overview of how we help environmental and waste businesses connect systems, cut administrative work and put new technology to practical use.</p>
           </div>
           <VideoSlot
+            event="Environmental video played"
             src={ENV_VIDEO.src}
             poster={ENV_VIDEO.poster}
             captions={ENV_VIDEO.captions}

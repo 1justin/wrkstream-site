@@ -12,9 +12,13 @@ type Props = {
   title: string;
   /** Show a placeholder when there is no video yet (local development only). */
   placeholder: boolean;
+  /** Analytics event sent on first play. */
+  event?: string;
+  /** Plain-text transcript, shown in an expandable panel under the video. */
+  transcript?: string;
 };
 
-export default function VideoSlot({ src, poster, captions, length, title, placeholder }: Props) {
+export default function VideoSlot({ src, poster, captions, length, title, placeholder, event = 'Agency video played', transcript }: Props) {
   const played = useRef(false);
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -34,6 +38,7 @@ export default function VideoSlot({ src, poster, captions, length, title, placeh
   }
 
   return (
+    <>
     <div className={s.videoFrame}>
       <video
         ref={video}
@@ -44,7 +49,7 @@ export default function VideoSlot({ src, poster, captions, length, title, placeh
         aria-label={title}
         onPlay={() => {
           setStarted(true);
-          if (!played.current) { played.current = true; track('Agency video played'); }
+          if (!played.current) { played.current = true; track(event, { page: window.location.pathname }); }
         }}
       >
         <source src={src} />
@@ -60,5 +65,12 @@ export default function VideoSlot({ src, poster, captions, length, title, placeh
         />
       )}
     </div>
+    {transcript && (
+      <details className={s.transcript}>
+        <summary>Read the transcript</summary>
+        <p>{transcript}</p>
+      </details>
+    )}
+    </>
   );
 }

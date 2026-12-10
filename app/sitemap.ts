@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { CASES } from './work/projects';
 
 // Add new public pages here. www is canonical: the apex redirects to it.
 const paths = [
@@ -10,6 +11,9 @@ const paths = [
   '/solutions/strategy-innovation-workshops',
   '/solutions/environmental-waste',
   '/solutions/senior-living',
+  '/solutions/digital-experiences',
+  '/work',
+  ...CASES.map((p) => `/work/${p.slug}`),
   '/work/enterprise-ai-advisory',
   '/work/harboriq',
   '/work/life-fitness',

@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BOOKING_URL, SITE_URL } from './config';
+import { OFFERINGS, PLANS } from './digital';
 import { BookLink, JsonLd, Label, SolutionsNav, breadcrumbs, pageMeta } from './components/chrome';
 import s from './solutions.module.css';
 
 const DESCRIPTION =
-  'Cross-industry business solutions (business and technology assessments, strategy and innovation workshops) and industry solutions for insurance, senior living, environmental and waste, and fitness and wellness.';
+  'Digital experiences (websites, creative production and connected systems), cross-industry business solutions (business and technology assessments, strategy and innovation workshops) and industry solutions for insurance, senior living, environmental and waste, and fitness and wellness.';
 
 export const metadata = pageMeta('/solutions', 'Solutions — WRKSTREAM', DESCRIPTION);
 
@@ -109,7 +110,9 @@ export default function SolutionsHub() {
       name: 'WRKSTREAM solutions',
       itemListElement: [...BUSINESS, ...INDUSTRY]
         .filter((c) => c.href !== 'book')
-        .map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: `${SITE_URL}${c.href}` })),
+        .map((c) => ({ name: c.title, href: c.href }))
+        .concat([{ name: 'Digital Experiences', href: '/solutions/digital-experiences' }])
+        .map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE_URL}${c.href}` })),
     },
   ];
 
@@ -128,6 +131,21 @@ export default function SolutionsHub() {
           </div>
         </div>
       </header>
+
+      <section className={`${s.section} ${s.featureSection}`} aria-labelledby="dx-feature">
+        <Link className={s.hubFeature} href="/solutions/digital-experiences">
+          <div>
+            <span className={s.num}>New · Digital Experiences</span>
+            <h2 id="dx-feature">Good businesses deserve <em>great digital experiences.</em></h2>
+            <p>Websites, creative production, connected business systems and performance intelligence, planned as one. Clearly scoped projects with transparent starting prices.</p>
+            <span className={s.hubAction}>Explore Digital Experiences →</span>
+          </div>
+          <ul className={s.hubFeatureList}>
+            {OFFERINGS.map((o) => <li key={o.id}><b>{o.name}</b><span>From ${o.from.toLocaleString('en-US')}</span></li>)}
+            <li><b>Ongoing intelligence</b><span>From ${PLANS[1].price}/mo</span></li>
+          </ul>
+        </Link>
+      </section>
 
       <section className={s.section}>
         <Label n="01">Cross-industry</Label>
