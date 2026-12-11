@@ -5,3 +5,26 @@
 .footer>a.altCta{background:transparent;color:var(--ink);border:1px solid #c3cbd7;margin-left:12px}
 .footer>a.altCta:hover{border-color:var(--ink)}
 @media(max-width:520px){.footer>a{margin-bottom:0}.footer>a.altCta{margin-left:0;margin-top:12px;margin-bottom:100px}}
+
+/* Evidence belongs in the case study; the sales page carries the short quote. */
+.evidence{background:#f4f6fa;scroll-margin-top:24px}
+.evidenceGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);margin-top:48px;align-items:start}
+.evidenceGrid h2{font:750 clamp(38px,4.5vw,62px)/1 var(--font-sans);letter-spacing:-.055em;margin:0 0 24px}
+.evidenceGrid h2 em{color:var(--blue);font-style:normal}
+.evidenceGrid p{font:450 18px/1.6 var(--font-sans);color:#464c56;margin:0 0 22px}
+.evidenceGrid .evidenceSource{font-size:14px;color:#626b79;max-width:440px}
+.searchFinding{border-left:3px solid var(--blue);padding:8px 0 0 28px}
+.searchFinding>span{font:650 13px/1.5 var(--font-sans);color:#626b79}
+.searchFinding h3{font:700 clamp(27px,3vw,38px)/1.15 var(--font-sans);letter-spacing:-.035em;margin:18px 0}
+.searchFinding h3 em{color:var(--blue);font-style:normal}
+.searchFinding p{font-size:17px}
+.referralFinding{border-top:1px solid #cfd5df;padding-top:20px;margin-top:26px}
+.referralFinding>b{font:650 19px/1.4 var(--font-sans)}
+.referralFinding p{margin-top:9px}
+.nextSteps{border-top:1px solid #cfd5df;padding-top:32px;margin-top:40px}
+.nextSteps>h3{font:650 25px/1.25 var(--font-sans);letter-spacing:-.03em;margin:0 0 24px}
+.nextSteps ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;list-style:none;padding:0;margin:0}
+.nextSteps b{display:block;font:650 17px/1.4 var(--font-sans);margin-bottom:8px}
+.nextSteps span{font:450 16px/1.6 var(--font-sans);color:#464c56}
+@media(max-width:800px){.evidenceGrid{grid-template-columns:minmax(0,1fr);gap:28px}.nextSteps ul{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:520px){.evidence{padding-top:64px;padding-bottom:64px}.evidenceGrid{margin-top:30px}.evidenceGrid p{font-size:17px}.searchFinding{padding-left:20px}.nextSteps>h3{font-size:23px}}

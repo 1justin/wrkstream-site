@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { AGENCY_PACKAGES, BOOKING, AGENCY_VIDEO, PACKAGE_ROWS, PRICING, SITE_URL, priceMode, usd } from '../config';
+import { AGENCY_PACKAGES, BOOKING, AGENCY_VIDEO, PRICING, SITE_URL, SYSTEM_PAYMENT_OPTIONS, priceMode } from '../config';
 import { BookLink, ClosingCta, JsonLd, Label, ORG_ID, SolutionsNav, breadcrumbs, pageMeta } from '../components/chrome';
-import Ecosystem from '../components/Ecosystem';
+import AgencyReviewForm from '../components/AgencyReviewForm';
+import AgencyPricing from '../components/AgencyPricing';
+import a from './agency.module.css';
 import OpportunityExplorer from '../components/OpportunityExplorer';
 import VideoSlot from '../components/VideoSlot';
 import RoiCalculator from '../components/RoiCalculator';
@@ -16,16 +18,9 @@ const DESCRIPTION =
 export const metadata = pageMeta(PATH, TITLE, DESCRIPTION);
 
 const ENGINES = [
-  { n: '01', tag: 'Acquire', title: 'Win new customers', body: 'Curated business prospects in your territory that look like the accounts you already write well and fit your carriers’ appetite.', outcome: 'More of the right new business' },
-  { n: '02', tag: 'Expand', title: 'Grow the accounts you have', body: 'A structured look at your book to find coverage gaps and cross-sell conversations your producers can start this quarter.', outcome: 'More revenue per client' },
-  { n: '03', tag: 'Attract', title: 'Be easier to find', body: 'A modern website, accurate listings and search visibility, so the businesses looking for an agency like yours can find you.', outcome: 'More inbound opportunities' },
-];
-
-const PILLARS = [
-  { n: '01', title: 'Growth intelligence', body: 'Book analysis, carrier-appetite mapping, curated prospects and cross-sell opportunities.', outcome: 'Know where to focus' },
-  { n: '02', title: 'Digital presence', body: 'Website, search and AI-search visibility, business listings and conversion analytics.', outcome: 'Get found and chosen' },
-  { n: '03', title: 'Technology + operations', body: 'Get more from your AMS and CRM, connect the tools you have and automate repetitive work.', outcome: 'Less busywork' },
-  { n: '04', title: 'AI enablement', body: 'Readiness, the right tools, setup, team training and sensible usage guidelines.', outcome: 'Use AI safely and well' },
+  { title: 'Find the right prospects', body: 'Prioritized businesses that fit your territory, experience and carrier appetite.' },
+  { title: 'Grow existing accounts', body: 'Coverage gaps and cross-sell conversations worth your producers’ time.' },
+  { title: 'Get found and chosen', body: 'A stronger website and search presence for the customers you want.' },
 ];
 
 const FAQ = [
@@ -67,20 +62,20 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
   ];
 
   return (
-    <main className={s.page}>
+    <main className={`${s.page} ${a.page}`}>
       <SolutionsNav href={BOOKING.agency} cta="agency-nav" ctaLabel="Book a call" />
 
-      <header className={s.hero}>
+      <header className={`${s.hero} ${a.hero}`}>
         <div className={s.meta}><span>Solutions / Independent P&amp;C agencies</span><span>For agency principals</span></div>
-        <div className={s.heroGrid}>
+        <div className={`${s.heroGrid} ${a.heroGrid}`}>
           <div>
             <h1>Your next customer shouldn’t be a <em>guessing game.</em></h1>
-            <p className={s.lead}>Find new business, uncover opportunities in your existing book, and modernize the way your agency grows.</p>
+            <p className={s.lead}>Give your producers a clearer view of who to contact, uncover opportunities in your book, and make your agency easier to find and choose.</p>
             <div className={s.ctaRow}>
-              <BookLink href={BOOKING.agency} cta="agency-hero">Schedule a growth conversation</BookLink>
-              <a className={s.btnGhost} href="#how-it-works">See how it works ↓</a>
+              <BookLink href={BOOKING.agency} cta="agency-hero">Talk about agency growth</BookLink>
+              <a className={s.btnGhost} href="#digital-review" data-cta="agency-review-hero">Get a digital opportunity review</a>
             </div>
-            <p className={s.heroNote}>Curated prospects · Cross-sell insight · Built on the systems you already use</p>
+            <p className={s.heroNote}>A managed service, built around the systems you already use. Allow 30 minutes for a growth conversation.</p>
           </div>
           <aside className={s.brief} aria-label="Illustrative opportunity brief">
             <div className={s.briefTop}><span>Opportunity brief</span><b>Illustrative</b></div>
@@ -97,39 +92,42 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
         </div>
       </header>
 
-      {(AGENCY_VIDEO.src || process.env.NODE_ENV !== 'production') && (
-        <section className={`${s.section} ${s.videoSection}`} id="video" aria-labelledby="video-title">
-          <Label>Watch / {AGENCY_VIDEO.length}</Label>
-          <div className={s.head}>
-            <h2 id="video-title">See what the program looks like <em>for your agency.</em></h2>
-            <p className={s.body}>A short walkthrough of how it works, what your team does (very little) and what you get out of it. No technical background needed.</p>
+      <section className={a.relationships} aria-label="Featured agency work and insurance design partners">
+        <div className={a.clientName}><span className={a.eyebrow}>Featured agency work</span><Link href="/work/sertler-associates">Sertler <span>&amp; Associates</span></Link></div>
+        <div className={a.designPartners}>
+          <p className={a.eyebrow}>Insurance design partners</p>
+          <div className={a.marks}>
+            <img className={a.pekin} src="/brands/pekin.svg" alt="Pekin Insurance" width="156" height="48" />
+            <img src="/brands/liberty-mutual.svg" alt="Liberty Mutual" width="172" height="44" />
+            <img src="/brands/geico.webp" alt="GEICO" width="150" height="44" />
           </div>
-          <VideoSlot
-            src={AGENCY_VIDEO.src}
-            poster={AGENCY_VIDEO.poster}
-            captions={AGENCY_VIDEO.captions}
-            length={AGENCY_VIDEO.length}
-            title="How WRKSTREAM helps your agency grow"
-            placeholder={process.env.NODE_ENV !== 'production'}
-          />
-        </section>
-      )}
-
-      <section className={s.section} id="how-it-works">
-        <Label n="01">Three ways to grow</Label>
-        <div className={s.head}>
-          <h2>More than a list of <em>names.</em></h2>
-          <p className={s.body}>Most agencies grow by referral and hope. We give your producers a clear, prioritized view of where the next accounts are coming from, and make sure you’re easy to find when prospects come looking.</p>
         </div>
-        <div className={s.cols3}>
-          {ENGINES.map((e) => (
-            <article key={e.n}>
-              <span className={s.num}>{e.n} / {e.tag.toUpperCase()}</span>
-              <h3>{e.title}</h3>
-              <p>{e.body}</p>
-              <span className={s.outcome}>→ {e.outcome}</span>
-            </article>
-          ))}
+      </section>
+
+      <section className={a.clientProof} id="agency-proof" aria-labelledby="client-proof-title">
+        <div className={a.clientImage}>
+          <img src="/work/sertler-website.jpg" alt="The multilingual Sertler & Associates website on a laptop" width="2752" height="1536" loading="lazy" decoding="async" />
+          <p>Featured work / Multilingual website + digital presence</p>
+        </div>
+        <div className={a.clientStory}>
+          <span className={a.eyebrow}>Sertler &amp; Associates</span>
+          <h2 id="client-proof-title">A stronger presence.<br /><em>Already getting found.</em></h2>
+          <blockquote>
+            <p>“WRKSTREAM gave us more than a new website. They helped us present the agency the way we wanted and connected it to how we actually handle new business across our languages, our people, and our systems.”</p>
+            <cite>Andy Sertler<span>President, Sertler &amp; Associates</span></cite>
+          </blockquote>
+          <Link className={a.caseLink} href="/work/sertler-associates">Read the case study</Link>
+        </div>
+      </section>
+
+      <section className={a.growth} id="how-it-works">
+        <Label>Three ways to grow</Label>
+        <h2>More than a list of <em>names.</em></h2>
+        <div className={a.growthGrid}>
+          {ENGINES.map(engine => <article key={engine.title}>
+            <h3>{engine.title}</h3>
+            <p>{engine.body}</p>
+          </article>)}
         </div>
       </section>
 
@@ -160,58 +158,17 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
         </div>
       </section>
 
-      <section className={`${s.section} ${s.blue}`}>
-        <Label n="03">One connected partner</Label>
-        <div className={s.head}>
-          <h2>Growth is a system, <em>not a campaign.</em></h2>
-          <p className={s.body}>You get a strategist, analyst, web specialist and technology advisor in one partner, without hiring another department. Technology and AI are how we get you there, not what you’re buying.</p>
-        </div>
-        <div className={s.cols4}>
-          {PILLARS.map((p) => (
-            <article key={p.n}>
-              <span className={s.num}>{p.n}</span>
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
-              <span className={s.outcome}>→ {p.outcome}</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className={`${s.section} ${s.soft}`} id="packages">
-        <Label n="04">Choose a starting point</Label>
+        <Label>Choose a starting point</Label>
         <div className={s.head}>
-          <h2>Start where it will <em>pay off</em> first.</h2>
-          <p className={s.body}>Begin with a focused foundation or go straight to an ongoing partnership. Final scope{showPrices ? ' and pricing are' : ' and pricing are set after a short conversation and'} confirmed in writing before any work begins.</p>
+          <h2>Build for the <em>whole year.</em></h2>
+          <p className={s.body}>For agencies ready to build and keep improving, Growth System brings the work into one year-long partnership. Focused projects are available too. Final scope{showPrices ? ' and pricing are' : ' and pricing are set after a short conversation and'} confirmed in writing before any work begins.</p>
         </div>
-        <div className={s.packages}>
-          {AGENCY_PACKAGES.map((p) => (
-            <article key={p.id} className={`${s.pkg} ${p.featured ? s.pkgFeatured : ''}`} aria-labelledby={`pkg-${p.id}`}>
-              {p.badge && <span className={s.pkgBadge}>{p.badge}</span>}
-              <span className={s.pkgTag}>{p.tag}</span>
-              <h3 id={`pkg-${p.id}`}>{p.name}</h3>
-              <p className={s.pkgSummary}>{p.summary}</p>
-              {showPrices ? (
-                <div>
-                  <div className={s.price}>{usd(p.price)}</div>
-                  <p className={s.cadence}>{p.cadence}</p>
-                  {mode === 'draft' && <span className={s.draftBadge}>Draft price · hidden in production</span>}
-                </div>
-              ) : (
-                <div>
-                  <div className={s.priceScoped}>Scoped to your agency</div>
-                  <p className={s.cadence}>{p.cadence}</p>
-                </div>
-              )}
-              <dl className={s.pkgRows}>
-                {PACKAGE_ROWS.map((r) => (
-                  <div key={r.key}><dt>{r.label}</dt><dd>{p.rows[r.key]}</dd></div>
-                ))}
-              </dl>
-              <BookLink href={BOOKING.agency} cta={`agency-package-${p.id}`} variant={p.featured ? 'primary' : 'ghost'}>Discuss {p.name.replace('Growth ', '')}</BookLink>
-              {showPrices && <a className={s.pkgCalcLink} href={`#roi-${p.id}`}>Run the numbers ↓</a>}
-            </article>
-          ))}
+        <AgencyPricing showPrices={showPrices} draft={mode === 'draft'} />
+        <div className={a.scopeNote}>
+          <h3>Before you commit, we put the scope in writing.</h3>
+          <p>You’ll know the deliverables, delivery schedule, what we need from your team and any third-party costs. Your producers own outreach and the sales conversation. We handle the agreed research, digital work and setup.</p>
+          <details><summary>How the work starts</summary><p>We discuss your goals and existing systems, recommend a starting point, then agree the scope, responsibilities, price and timeline. No client records are needed for the initial conversation.</p></details>
         </div>
         <p className={s.fine}>
           Prospect counts, page limits, revision rounds, integration prerequisites, support hours, hosting and data
@@ -220,40 +177,61 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
         </p>
       </section>
 
-      <section className={`${s.section} ${s.dark}`}>
-        <Label n="05">Proof, not promises</Label>
-        <div className={s.head}>
-          <h2>Nothing new to learn.<br /><em>We run it for you.</em></h2>
-          <p className={s.body}>Your team keeps the tools it already uses. Behind the scenes, our own technology connects them, finds the opportunities and keeps everything running, so you get the results without logging into another system.</p>
-        </div>
-        <Ecosystem />
-        <Link className={s.proofWide} href="/work/sertler-associates">
-          <img loading="lazy" decoding="async" src="/work/sertler-website.jpg" alt="Sertler & Associates website displayed on a laptop" />
-          <div>
-            <span className={s.num}>Already running at an independent agency</span>
-            <h3>Sertler &amp; Associates</h3>
-            <p>A dated website became a multilingual digital front door, connected to the agency’s systems so new business is routed to the right producer automatically.</p>
-            <span className={s.proofLink}>Read the case study →</span>
+      <section className={a.review} id="digital-review" aria-labelledby="review-title">
+        <div className={a.reviewIntro}>
+          <span className={a.eyebrow}>Complimentary / Digital opportunity review</span>
+          <h2 id="review-title">What do prospects find<br /><em>when they find you?</em></h2>
+          <p>Your website is one part of the picture. Tell us where your business comes from and where you’re active. We’ll look at how your public presence supports the customers you want to win.</p>
+          <ul className={a.reviewOutputs}>
+            <li><b>What’s working</b><span>The strengths worth building on.</span></li>
+            <li><b>What’s getting in the way</b><span>Three improvements to your website or channels.</span></li>
+            <li><b>Where to start</b><span>A recommended first action, in a concise opportunity brief.</span></li>
+          </ul>
+          <p className={a.reviewBoundary}>We look at audience fit, the quality of your content and how easy it is to inquire. Public follower counts provide context, not a measure of sales performance. No private analytics or client records needed.</p>
+          <div className={a.sampleBrief}>
+            <span className={a.eyebrow}>Inside the brief / Illustrative example</span>
+            <h3>You want more contractors.<br />Your website speaks to everyone.</h3>
+            <p><b>First move:</b> Give contractors a clear page that explains who you help and makes it easy to start a conversation.</p>
+            <small>Fictional example, not a review of a real agency.</small>
           </div>
-        </Link>
+        </div>
+        <AgencyReviewForm preview={process.env.NODE_ENV !== 'production'} />
       </section>
 
       <section className={`${s.section} ${s.soft}`} id="roi">
-        <Label n="06">Explore the economics</Label>
+        <Label>Explore the economics</Label>
         <div className={s.head}>
           <h2>What would growth be <em>worth</em> to you?</h2>
           <p className={s.body}>Pick a package and plug in your own numbers to see how many new accounts it would take to pay for it. It’s a starting point for a conversation, not a forecast.</p>
         </div>
         <RoiCalculator
-          packages={showPrices ? AGENCY_PACKAGES.map(({ id, name, price, cadence }) => ({ id, name, price, cadence })) : []}
+          packages={showPrices ? AGENCY_PACKAGES.map(({ id, name, price, cadence }) => ({ id, name, price, cadence: id === 'system' ? '12-month commitment · paid annually' : cadence, ...(id === 'system' ? { paymentOptions: SYSTEM_PAYMENT_OPTIONS } : {}) })) : []}
           defaultPackage={AGENCY_PACKAGES.find((p) => p.featured)?.id ?? AGENCY_PACKAGES[0].id}
           defaultInvestment={10000}
           shared={shared}
         />
       </section>
 
+      {(AGENCY_VIDEO.src || process.env.NODE_ENV !== 'production') && (
+        <section className={`${s.section} ${s.videoSection}`} id="video" aria-labelledby="video-title">
+          <Label>Watch / {AGENCY_VIDEO.length}</Label>
+          <div className={s.head}>
+            <h2 id="video-title">See what the program looks like <em>for your agency.</em></h2>
+            <p className={s.body}>See what we handle, what your producers do and how the pieces fit together. No technical background needed.</p>
+          </div>
+          <VideoSlot
+            src={AGENCY_VIDEO.src}
+            poster={AGENCY_VIDEO.poster}
+            captions={AGENCY_VIDEO.captions}
+            length={AGENCY_VIDEO.length}
+            title="How WRKSTREAM helps your agency grow"
+            placeholder={process.env.NODE_ENV !== 'production'}
+          />
+        </section>
+      )}
+
       <section className={s.section}>
-        <Label n="07">Questions worth asking</Label>
+        <Label>Questions worth asking</Label>
         <div className={s.head}>
           <h2>Straight <em>answers.</em></h2>
           <p className={s.body}>If your question isn’t here, ask it on a call. We’d rather tell you we’re not the right fit than oversell.</p>
@@ -267,11 +245,11 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
 
       <ClosingCta
         href={BOOKING.agency}
-        kicker="Start with a 15-minute conversation"
+        kicker="Start with a 30-minute conversation"
         title={<>Let’s find your next <em>growth opportunity.</em></>}
         body="Tell us about your agency, your carriers and where you want to grow. We’ll tell you honestly whether we can help."
         cta="agency-footer"
-        ctaLabel="Schedule a growth conversation"
+        ctaLabel="Talk about agency growth"
         emailSubject="Agency growth"
       />
       <JsonLd nodes={jsonLd} />

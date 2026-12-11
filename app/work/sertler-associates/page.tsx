@@ -30,10 +30,10 @@ export default function SertlerProject() {
     </nav>
 
     <header className={styles.hero}>
-      <div className={styles.meta}><span>Client work / Insurance / Digital systems</span><span>Case 02</span></div>
+      <div className={styles.meta}><span>Featured agency work / Insurance / Digital presence</span><span>Case 02</span></div>
       <div className={styles.heroGrid}>
         <div><p className={styles.kicker}>Sertler &amp; Associates</p><h1>A reputation this strong should <em>look the part.</em></h1></div>
-        <div className={styles.intro}><p>A modern, multilingual digital presence connected directly to the operating system behind the agency.</p><a href="https://www.sdabrokers.com/" target="_blank" rel="noreferrer">View the live site <Arrow /></a></div>
+        <div className={styles.intro}><p>A multilingual agency website built around the team’s strengths, connected to its systems and supported by search, analytics and an ongoing content plan.</p><a href="https://www.sdabrokers.com/" target="_blank" rel="noreferrer">View the live site <Arrow /></a></div>
       </div>
 
       <div className={styles.browser}><img fetchPriority="high" style={{display:'block',width:'100%',height:'auto'}} src="/work/sertler-website.jpg" alt="Sertler & Associates multilingual insurance website displayed on a laptop"/></div>
@@ -42,9 +42,9 @@ export default function SertlerProject() {
 
     <section className={styles.section}>
       <div className={styles.label}>01 / The disconnect</div>
-      <div className={styles.split}><h2>The business had earned trust.<br/><em>The website hadn’t.</em></h2><div><p>Sertler &amp; Associates had the reputation, relationships, and producer mindset of a high-performing independent agency. Its website told a different story.</p><p>The experience was dated and static. It did little to reflect the team’s standing in the market—and it stopped at the form instead of connecting new opportunities to the people responsible for them.</p></div></div>
+      <div className={styles.split}><h2>The business had earned trust.<br/><em>The website hadn’t.</em></h2><div><p>Sertler &amp; Associates had the reputation, relationships, and producer mindset of a high-performing independent agency. Its website told a different story.</p><p>The old presentation did little to show the team’s multilingual capabilities, strong reviews or fit for local customers. Inquiries also needed a clearer path into the agency’s workflow.</p></div></div>
       <div className={styles.beforeAfter}>
-        <article><span>BEFORE</span><h3>A digital brochure</h3><ul><li>Dated, static presentation</li><li>No connection to agency systems</li><li>Limited multilingual experience</li><li>Manual lead handling</li></ul></article>
+        <article><span>BEFORE</span><h3>A digital brochure</h3><ul><li>Team strengths underrepresented</li><li>No connection to agency systems</li><li>Multilingual capabilities underused</li><li>Manual lead handling</li></ul></article>
         <div className={styles.transform}>→</div>
         <article className={styles.after}><span>AFTER</span><h3>A connected front door</h3><ul><li>Modern, credible experience</li><li>Multilingual customer journeys</li><li>Structured lead capture</li><li>HarborIQ routing + assignment</li></ul></article>
       </div>
@@ -52,7 +52,7 @@ export default function SertlerProject() {
 
     <section className={`${styles.section} ${styles.dark}`}>
       <div className={styles.label}>02 / The idea</div>
-      <div className={styles.thesis}><h2>Don’t redesign the website.<br/><em>Connect the business.</em></h2><p>The public experience and the operating system were designed as one system. A prospect can understand the agency in their language, ask for the right kind of help, and enter a workflow that knows where the opportunity should go next.</p></div>
+      <div className={styles.thesis}><h2>Don’t redesign the website.<br/><em>Connect the business.</em></h2><p>The agency already had a multilingual team, strong relationships and a reputation worth showing. We made those strengths central to the website, brought its reviews into the experience and connected inquiry handling to the systems behind it.</p></div>
       <div className={styles.flow}>
         {[['01','ATTRACT','A polished, current expression of the agency.'],['02','UNDERSTAND','Clear paths by need, service, and language.'],['03','CAPTURE','Structured forms that collect useful context.'],['04','ROUTE','HarborIQ assigns each lead to the right producer.']].map(([n,t,p])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{p}</p><i>→</i></article>)}
       </div>
@@ -62,13 +62,41 @@ export default function SertlerProject() {
       <div className={styles.label}>03 / What we built</div>
       <div className={styles.deliverables}>
         <div><p className={styles.kicker}>One connected engagement</p><h2>Brand expression.<br/>Website.<br/><em>Operating workflow.</em></h2></div>
-        <div className={styles.list}>{['Positioning + digital direction','Responsive website experience','Micro-interactions + motion direction','Multilingual content architecture','Quote and lead-generation flows','HarborIQ integration + assignment logic'].map((x,i)=><div key={x}><span>0{i+1}</span>{x}</div>)}</div>
+        <div className={styles.list}>{['Positioning around the agency’s strengths','Responsive website + review visibility','Five-language customer journeys','Search + AI discoverability foundations','Google + Bing search setup','Analytics + performance measurement','Quote forms + HarborIQ routing','Content priorities + ongoing review'].map((x,i)=><div key={x}><span>0{i+1}</span>{x}</div>)}</div>
+      </div>
+    </section>
+
+    <section className={`${styles.section} ${styles.evidence}`} id="early-results" aria-labelledby="evidence-title">
+      <div className={styles.label}>Early results / Search + AI discovery</div>
+      <div className={styles.evidenceGrid}>
+        <div>
+          <h2 id="evidence-title">The data pointed<br/><em>to trucking.</em></h2>
+          <p>The old site wasn’t really being tracked, so there was little to go on. With search and analytics in place, the agency can see what people are looking for and where to focus next.</p>
+          <p className={styles.evidenceSource}>Early observations from Search Console and consented GA4 data, reviewed December 2026.</p>
+        </div>
+        <div className={styles.searchFinding}>
+          <span>Topic of an observed Russian-language search</span>
+          <h3>Trucking company insurance in Chicago.<br/><em>In Russian.</em></h3>
+          <p>Google surfaced Sertler for a search that matched its location, a commercial niche and one of the languages its team speaks.</p>
+          <div className={styles.referralFinding}>
+            <b>ChatGPT is also sending visitors.</b>
+            <p>GA4 recorded visits referred from ChatGPT, adding an early AI discovery signal alongside traditional search.</p>
+          </div>
+        </div>
+      </div>
+      <div className={styles.nextSteps}>
+        <h3>What happens next is grounded in what we learned.</h3>
+        <ul>
+          <li><b>Content that answers real questions</b><span>Trucking content and customer questions developed into useful articles across the agency’s five languages.</span></li>
+          <li><b>More of the team’s strengths online</b><span>A plan for team videos and new reviews that keep the agency’s experience visible.</span></li>
+          <li><b>A focused outreach pilot</b><span>Qualified business leads that complement the team’s in-person relationships in Chicagoland.</span></li>
+        </ul>
       </div>
     </section>
 
     <section className={styles.result}>
       <div className={styles.label}>04 / The result</div>
-      <div className={styles.resultGrid}><h2>Now the experience reflects the agency behind it.</h2><div><p>The new site is live, multilingual, and connected. It brings the agency’s digital presence up to the standard of its real-world reputation while turning interest into organized, assigned opportunity inside HarborIQ.</p><a href="https://www.sdabrokers.com/" target="_blank" rel="noreferrer">Visit Sertler &amp; Associates <Arrow /></a></div></div>
+      <div className={styles.resultGrid}><h2>Now the experience reflects the agency behind it.</h2><div><p>The new site is live in five languages, connected to HarborIQ and ready to route inquiries to the right producer. Search and analytics now give the team evidence to guide the next improvement, while the website reflects the agency’s real-world strengths.</p><a href="https://www.sdabrokers.com/" target="_blank" rel="noreferrer">Visit Sertler &amp; Associates <Arrow /></a></div></div>
       <blockquote>“WRKSTREAM gave us more than a new website. They helped us present the agency the way we wanted and connected it to how we actually handle new business across our languages, our people, and our systems.”<small>Andy Sertler / President, Sertler &amp; Associates</small></blockquote>
     </section>
 

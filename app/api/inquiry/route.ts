@@ -60,6 +60,16 @@ export async function POST(req: Request) {
   const email = clean(data.email, 200);
   if (!type || !name || !EMAIL.test(email)) return new Response(null, { status: 400 });
 
+  const agencyReview = type === 'assessment' && data.assessmentFor === 'insurance-agency';
+  if (agencyReview) {
+    try {
+      const website = new URL(clean(data.website, 300));
+      if (!['https:', 'http:'].includes(website.protocol) || !website.hostname.includes('.') || website.username || website.password) {
+        return new Response(null, { status: 400 });
+      }
+    } catch { return new Response(null, { status: 400 }); }
+  }
+
   const now = Date.now();
   if (now - windowStart > WINDOW_MS) { windowStart = now; sent = 0; }
   if (++sent > MAX_PER_WINDOW) return new Response(null, { status: 429 });
@@ -81,12 +91,17 @@ export async function POST(req: Request) {
     ['Existing assets', list(data.assets).join('; ')],
     ['Integrations', list(data.integrations).join('; ')],
     ['Timing', clean(data.timing, 60)],
+    ['Preferred customers', clean(data.preferredCustomers, 500)],
+    ['Current lead sources', list(data.leadSources).join('; ')],
+    ['Active channels', list(data.channels).join('; ')],
+    ['Channel links / other sources', clean(data.channelUrls, 1000)],
     ['Source', source],
     ['Page', page ? `wrkstream.com${page}` : ''],
   ];
   const filled = rows.filter(([, v]) => v);
   const context = clean(data.context, 2000);
-  const subject = `New ${TYPES[type].toLowerCase()}${business ? `: ${business}` : ` from ${name}`}`;
+  const title = agencyReview ? 'agency digital opportunity review' : TYPES[type].toLowerCase();
+  const subject = `New ${title}${business ? `: ${business}` : ` from ${name}`}`;
   const plain = `${filled.map(([k, v]) => `${k}: ${v}`).join('\n')}${context ? `\n\n${context}` : ''}`;
 
   const env = process.env;

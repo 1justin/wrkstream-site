@@ -47,6 +47,16 @@ export function priceMode(publish: boolean): PriceMode {
 export const usd = (n: number) =>
   n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
+// Proposed payment schedules for local review. All cover the same 12-month
+// engagement; monthly/quarterly describe payment frequency, not cancellation.
+export const SYSTEM_PAYMENT_OPTIONS = [
+  { id: 'annual', label: 'Paid annually', amount: 14995, payments: 1 },
+  { id: 'monthly', label: 'Paid monthly', amount: 1400, payments: 12 },
+  { id: 'quarterly', label: 'Paid quarterly', amount: 4000, payments: 4 },
+] as const;
+export type AgencyPaymentOption = typeof SYSTEM_PAYMENT_OPTIONS[number];
+export const paymentTotal = (option: AgencyPaymentOption) => option.amount * option.payments;
+
 export type AgencyPackage = {
   id: string;
   tag: string;
@@ -75,7 +85,7 @@ export const AGENCY_PACKAGES: AgencyPackage[] = [
     tag: 'Foundation',
     name: 'Growth Blueprint',
     price: 1995,
-    cadence: 'One-time project',
+    cadence: 'One-month project',
     summary: 'Know where your next customers are and what to fix first.',
     rows: {
       growth: 'Book and carrier-appetite assessment with a starter prospect list',
@@ -91,10 +101,8 @@ export const AGENCY_PACKAGES: AgencyPackage[] = [
     tag: 'Build the engine',
     name: 'Growth Accelerator',
     price: 4995,
-    cadence: 'One-time project',
+    cadence: 'Up to three-month project',
     summary: 'Put the pieces in place to win new business and grow accounts.',
-    featured: true,
-    badge: 'Most popular',
     rows: {
       growth: 'Expanded prospect list plus a cross-sell campaign for your book',
       website: 'Expanded custom site with pages for your target markets',
@@ -108,9 +116,10 @@ export const AGENCY_PACKAGES: AgencyPackage[] = [
     id: 'system',
     tag: 'Ongoing partnership',
     name: 'Growth System',
-    price: 14995,
+    price: SYSTEM_PAYMENT_OPTIONS[0].amount,
     cadence: '12-month engagement',
     summary: 'A growth partner that keeps the engine tuned all year.',
+    featured: true,
     rows: {
       growth: 'Everything in Accelerator, plus a quarterly intelligence refresh',
       website: 'Defined, managed website enhancements',

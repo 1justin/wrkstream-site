@@ -435,6 +435,7 @@
 .pkg .btnPrimary, .pkg .btnGhost { justify-content: space-between; }
 
 /* ---------- calculator ---------- */
+.billingSelect { width: 100%; min-width: 0; border: 1px solid #b7c0cd; border-radius: 5px; padding: 14px 12px; color: var(--ink); background: #fff; font: 500 16px/1.4 var(--sans); }
 .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .calcForm {
   background: #fff;

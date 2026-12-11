@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
-import { CONTACT_EMAIL, SITE_URL, usd } from '../config';
+import { CONTACT_EMAIL, SITE_URL, paymentTotal, usd, type AgencyPaymentOption } from '../config';
 import s from '../solutions.module.css';
 import { notify, rememberSource } from './notify';
 import { PARAMS, compute, validate, type RoiField, type RoiResult, type RoiValues, type SharedRoi } from './roi';
 
-type Pkg = { id: string; name: string; price: number; cadence: string };
+type Pkg = { id: string; name: string; price: number; cadence: string; paymentOptions?: readonly AgencyPaymentOption[] };
 
 const FIELDS: { key: RoiField; label: string; hint: string; prefix?: string; suffix?: string }[] = [
   { key: 'investment', label: 'Program investment', hint: 'What you would spend with us.', prefix: '$' },
@@ -33,13 +33,16 @@ export default function RoiCalculator({ packages, defaultPackage, defaultInvestm
   shared?: SharedRoi | null;
 }) {
   const usePackages = packages.length > 0;
-  const { pkg: sharedPkg, ...sharedValues } = shared ?? {};
+  const { pkg: sharedPkg, billing: sharedBilling, ...sharedValues } = shared ?? {};
   const [pkgId, setPkgId] = useState(sharedPkg && packages.some((p) => p.id === sharedPkg) ? sharedPkg : defaultPackage);
   const [values, setValues] = useState<RoiValues>({
     investment: String(defaultInvestment), premium: '8000', commission: '12', accounts: '10', retention: '', ...sharedValues,
   });
   const tracked = useRef(false);
   const selected = usePackages ? packages.find((p) => p.id === pkgId) ?? packages[0] : null;
+  const [billingId, setBillingId] = useState(sharedBilling ?? 'annual');
+  const payment = selected?.paymentOptions?.find(option => option.id === billingId) ?? selected?.paymentOptions?.[0];
+  const priced = selected && payment ? { ...selected, price: paymentTotal(payment), cadence: `12-month commitment · ${payment.label.toLowerCase()}` } : selected;
 
   const noteUse = (pkg = selected?.id) => {
     // Count that the calculator was used, once per visit. Never send the numbers.
@@ -72,7 +75,7 @@ export default function RoiCalculator({ packages, defaultPackage, defaultInvestm
     return () => window.removeEventListener('hashchange', fromHash);
   }, [packages, shared]);
 
-  const effective: RoiValues = selected ? { ...values, investment: String(selected.price) } : values;
+  const effective: RoiValues = priced ? { ...values, investment: String(priced.price) } : values;
   const { errors, nums } = validate(effective);
   const valid = Object.keys(errors).length === 0;
   const result = valid
@@ -87,20 +90,30 @@ export default function RoiCalculator({ packages, defaultPackage, defaultInvestm
         <fieldset className={s.pkgPick}>
           <legend><span className={s.step}>1</span>Choose your package</legend>
           <div className={s.pkgPickGrid}>
-            {packages.map((p) => (
+            {packages.map((p) => {
+              const display = p.id === selected?.id && priced ? priced : p;
+              return (
               <label key={p.id} className={s.pkgOption}>
                 <input type="radio" name="roi-package" value={p.id} checked={selected?.id === p.id} onChange={() => choose(p.id)} />
                 <span className={s.pkgOptionName}>{p.name}</span>
-                <span className={s.pkgOptionPrice}>{usd(p.price)}</span>
-                <span className={s.pkgOptionCadence}>{p.cadence}</span>
+                <span className={s.pkgOptionPrice}>{usd(display.price)}</span>
+                <span className={s.pkgOptionCadence}>{display.cadence}</span>
               </label>
-            ))}
+              );
+            })}
           </div>
         </fieldset>
       )}
 
       <form className={s.calcForm} onSubmit={(e) => e.preventDefault()} noValidate aria-describedby={`${id}-note`}>
         {usePackages && <div className={s.stepLabel}><span className={s.step}>2</span>Add your agency’s numbers</div>}
+        {selected?.paymentOptions && <div className={s.field}>
+          <label htmlFor={`${id}-billing`}>Annual partnership payment schedule</label>
+          <select id={`${id}-billing`} className={s.billingSelect} value={payment?.id ?? 'annual'} onChange={e => { setBillingId(e.target.value); noteUse(); }}>
+            {selected.paymentOptions.map(option => <option key={option.id} value={option.id}>{option.label}: {usd(paymentTotal(option))} total</option>)}
+          </select>
+          <small>The calculator uses the full 12-month cost, whichever schedule you choose.</small>
+        </div>}
         {fields.map((f) => {
           const err = errors[f.key];
           return (
@@ -149,7 +162,7 @@ export default function RoiCalculator({ packages, defaultPackage, defaultInvestm
             {result.recoveryAccounts === null && (
               <p className={s.calcHint}>Enter a premium and commission rate above zero to see the recovery point.</p>
             )}
-            <ShareResults values={effective} result={result} pkg={selected} />
+            <ShareResults values={effective} result={result} pkg={priced} billing={payment?.id} />
           </>
         ) : (
           <p className={s.calcHint} role="status">Fix the highlighted field to see results.</p>
@@ -163,9 +176,10 @@ export default function RoiCalculator({ packages, defaultPackage, defaultInvestm
   );
 }
 
-function ShareResults({ values, result, pkg }: { values: RoiValues; result: RoiResult; pkg: Pkg | null }) {
+function ShareResults({ values, result, pkg, billing }: { values: RoiValues; result: RoiResult; pkg: Pkg | null; billing?: string }) {
   const q = new URLSearchParams();
   if (pkg) q.set('pkg', pkg.id);
+  if (billing) q.set('billing', billing);
   for (const [field, key] of Object.entries(PARAMS) as [RoiField, string][]) {
     if (pkg && field === 'investment') continue;
     if (values[field].trim() !== '') q.set(key, values[field].trim());
