@@ -12,6 +12,22 @@ const offers = [
   { n:'03', title:'Modernize the Business', line:'Your company has grown. Your technology may not have grown with it.', items:['Technology assessment','Workflow redesign','Automation + AI','Connected systems'], c:'blue', visual:<><div className="stack old"><i /><i /><i /><i /></div><div className="stack-arrow">→</div><div className="stack new"><strong>ONE SYSTEM</strong><i /><i /></div></> },
   { n:'04', title:'Create the Assets', line:'Sometimes the product is ready and the story isn’t.', items:['Product demos','Sales presentations','Motion + explainer video','Launch assets'], c:'cream', visual:<><div className="frame frame-a">16:9</div><div className="frame frame-b">DEMO</div><div className="play">▶</div></> },
 ];
+// Company names supplied by Justin. Groups describe sectors, not employment roles.
+const experience = [
+  { domain: 'Industrial + environmental', brands: [
+    { name: 'Honeywell', detail: 'System Sensor' },
+    { name: 'Rockwell Automation' },
+    { name: 'Oasis Water Coolers' },
+    { name: 'Pawnee Waste' },
+  ] },
+  { domain: 'Technology + software', brands: [
+    { name: 'HP' }, { name: 'PTC' }, { name: 'Logitech' }, { name: 'GeoCam' },
+  ] },
+  { domain: 'Consumer + fitness', brands: [
+    { name: 'Brunswick' }, { name: 'Life Fitness' }, { name: 'F45' },
+  ] },
+];
+
 const work = [
   { type:'ADVISORY', title:'Enterprise AI Advisory', tags:'ENTERPRISE · STRATEGY · AI', outcome:'Reframed a multi-year AI program as a focused MVP that could prove value in weeks.', art:'advisory', href:'/work/enterprise-ai-advisory', image:'/work/ai-working-session.jpg', alt:'Representative AI strategy working session' },
   { type:'CLIENT WORK', title:'Sertler & Associates', tags:'INSURANCE · WEBSITE · SYSTEMS', outcome:'Turned a dated agency website into a multilingual, connected digital front door.', art:'launch', href:'/work/sertler-associates', image:'/work/sertler-website.jpg', alt:'Sertler & Associates website displayed on a laptop' },
@@ -59,7 +75,10 @@ export default function Home() {
           <a href="/solutions/strategy-innovation-workshops" className={h.path} data-cta="home-workshops"><span className="eyebrow">Leadership teams</span><h3>Make the next decision.</h3><p>Bring your team together around AI, product or technology. Leave with priorities and an action plan.</p><span className={h.pathAction}>Explore working sessions <Arrow /></span><small>Half-day from $6,000 · Full-day from $10,000</small></a>
         </div>
         <div className={h.industryLinks}><span>Industry focus</span><a href="/solutions/insurance">Insurance <Arrow /></a><a href="/solutions/environmental-waste">Environmental + waste <Arrow /></a></div>
-        <div className={h.experience}><p>Our team’s experience includes</p><ul aria-label="Experience across team careers and client engagements">{['Honeywell', 'HP', 'PTC', 'Brunswick', 'Logitech', 'Life Fitness', 'F45', 'Oasis Water Coolers', 'GeoCam', 'Pawnee Waste'].map(name => <li key={name}>{name}</li>)}</ul><small>Across team careers and client engagements.</small></div>
+        <section className={h.experience} aria-labelledby="experience-title">
+          <div className={h.experienceHead}><h3 id="experience-title">Experience across industries.</h3><p>Team careers + client engagements</p></div>
+          {experience.map(group => <div className={h.experienceRow} key={group.domain}><h4>{group.domain}</h4><ul aria-label={group.domain}>{group.brands.map(brand => <li key={brand.name}>{brand.name}{'detail' in brand && <span className={h.brandDetail}>{brand.detail}</span>}</li>)}</ul></div>)}
+        </section>
       </div>
     </section>
 

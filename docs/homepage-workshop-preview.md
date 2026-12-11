@@ -23,9 +23,16 @@ approval covered insurance and Sertler, not this new work.
   movement is fine-pointer-only and disabled for reduced motion. No card movement.
 - Reduce partner recruitment to a secondary text link.
 - Present the supplied Honeywell, HP, PTC, Brunswick, Logitech, Life Fitness, F45,
-  Oasis, GeoCam and Pawnee Waste experience as typographic company names with
+  Oasis, GeoCam, Pawnee Waste, Rockwell Automation and System Sensor experience as
+  typographic company names with
   explicit team-career/client-engagement context. These are not
   labeled as Workstream customers or corporate endorsements.
+- Organize the experience names by industrial/environmental, technology/software
+  and consumer/fitness domains. Keep System Sensor beneath Honeywell. These
+  groups describe sectors, not the team’s specific roles. Sears is omitted from
+  this preview for relevance, not because a later business failure negates experience.
+- Align the first section’s heading and label to the same left edge as the other
+  sections. Preserve the existing type size and mobile stacking.
 - On workshops, bring Clarke advisory context near the top, linking to the full
   existing case study. The existing session image remains explicitly labeled
   representative; it is not evidence of a photographed customer session.
@@ -45,10 +52,14 @@ approval covered insurance and Sertler, not this new work.
   width: no horizontal document overflow on either page.
 - Homepage starting-point anchor and destination links checked. Workshop format
   anchor and planning anchor checked. Native FAQ opens and exposes its answer.
-- Refinement review: all ten experience names render, the removed headline is
+- Earlier refinement review: all ten experience names render, the removed headline is
   absent, both industry destinations are correct, and the phone navigation remains
   visible. Keyboard focus reveals the service background. Desktop hover yields the
   expected arrow transform (3px, -3px), with no card displacement.
+- Experience refinement: TypeScript, vinext build and whitespace checks pass.
+  All twelve names render (System Sensor appears beneath Honeywell). Browser
+  review at desktop and 376px phone width shows no horizontal document overflow.
+  The first heading and its label have matching left coordinates.
 - No error/warning logs captured in the local review tab at the time checked.
 - Homepage and workshop drafts remain absent from production.
 - Booking completion and measured conversion impact are not verified.
