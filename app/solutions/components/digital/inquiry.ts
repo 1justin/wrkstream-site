@@ -20,6 +20,11 @@ export type InquiryPayload = {
   integrations?: string[];
   timing?: string;
   context?: string;
+  assessmentFor?: 'insurance-agency';
+  preferredCustomers?: string;
+  leadSources?: string[];
+  channels?: string[];
+  channelUrls?: string;
   /** Honeypot: real people never fill this in. */
   company_url?: string;
 };
@@ -43,8 +48,9 @@ export async function sendInquiry(p: InquiryPayload): Promise<boolean> {
 
 /** The same details as a pre-filled email, for the fallback path. */
 export function inquiryMailto(p: InquiryPayload) {
+  const title = p.assessmentFor === 'insurance-agency' ? 'Agency digital opportunity review' : INQUIRY_TYPES[p.type];
   const lines = [
-    `Type: ${INQUIRY_TYPES[p.type]}`,
+    `Type: ${title}`,
     `Name: ${p.name}`,
     `Email: ${p.email}`,
     p.business && `Business: ${p.business}`,
@@ -57,8 +63,12 @@ export function inquiryMailto(p: InquiryPayload) {
     p.assets?.length && `Existing assets: ${p.assets.join('; ')}`,
     p.integrations?.length && `Integrations: ${p.integrations.join('; ')}`,
     p.timing && `Timing: ${p.timing}`,
+    p.preferredCustomers && `Preferred customers: ${p.preferredCustomers}`,
+    p.leadSources?.length && `Current lead sources: ${p.leadSources.join('; ')}`,
+    p.channels?.length && `Active channels: ${p.channels.join('; ')}`,
+    p.channelUrls && `Channel links / other sources: ${p.channelUrls}`,
     p.context && `\n${p.context}`,
   ].filter(Boolean);
-  const subject = `${INQUIRY_TYPES[p.type]}${p.business ? `: ${p.business}` : ''}`;
+  const subject = `${title}${p.business ? `: ${p.business}` : ''}`;
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
 }

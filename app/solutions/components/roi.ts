@@ -54,7 +54,7 @@ export function compute(n: { investment: number; premium: number; commission: nu
 // Shared-link query keys. Business figures only; nothing that identifies a person.
 export const PARAMS: Partial<Record<RoiField, string>> = { investment: 'inv', premium: 'premium', commission: 'rate', accounts: 'accounts', retention: 'ret' };
 
-export type SharedRoi = { pkg?: string } & Partial<Record<RoiField, string>>;
+export type SharedRoi = { pkg?: string; billing?: string } & Partial<Record<RoiField, string>>;
 
 /** Turns a page's query string into calculator values from a shared link. */
 export function readShared(q: Record<string, string | string[] | undefined>): SharedRoi | null {
@@ -62,5 +62,7 @@ export function readShared(q: Record<string, string | string[] | undefined>): Sh
   const out: SharedRoi = {};
   for (const [field, key] of Object.entries(PARAMS) as [RoiField, string][]) { const v = one(key); if (v !== undefined) out[field] = v; }
   const pkg = one('pkg'); if (pkg) out.pkg = pkg;
+  const billing = one('billing');
+  if (billing && ['annual', 'monthly', 'quarterly'].includes(billing)) out.billing = billing;
   return Object.keys(out).length ? out : null;
 }

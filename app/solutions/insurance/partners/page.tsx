@@ -167,9 +167,9 @@ export default function CarrierPartnersPage() {
 
       <ClosingCta
         href={BOOKING.carrier}
-        kicker="Start with a 15-minute conversation"
+        kicker="Start with a 30-minute conversation"
         title={<>Let’s find the right agencies <em>to introduce.</em></>}
-        body="Fifteen minutes is enough to see whether this fits your territory and your agencies. No purchase commitment required."
+        body="We’ll look at your territory, the agencies you want to grow and a practical first introduction. Allow 30 minutes. No purchase commitment required."
         cta="carrier-footer"
         ctaLabel="Discuss a partnership"
         emailSubject="Carrier partnership"
