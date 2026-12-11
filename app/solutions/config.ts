@@ -27,13 +27,12 @@ export const CONTACT_EMAIL = 'justin@wrkstream.com';
  *                   In local development the provisional price is still
  *                   shown, marked as a draft, so it can be reviewed.
  *
- * Agency packages are provisional (see the implementation brief) and stay
- * unpublished until delivery limits and prices are validated.
+ * Agency package prices are published (approved Dec 2026).
  * Workshop prices match what the homepage already publishes.
  * The assessment range comes from the v2 concept (Dec 2026).
  */
 export const PRICING = {
-  agencyPackages: { publish: false },
+  agencyPackages: { publish: true },
   workshops: { publish: true },
   assessment: { publish: true },
 } as const;
