@@ -6,15 +6,25 @@ approval covered insurance and Sertler, not this new work.
 
 ## Decisions
 
-- Preserve the homepage visual identity and headline. Make the supporting copy
-  specific to agency growth and leadership technology decisions.
-- Put two buying paths before the broader studio capabilities and venture story.
+- Preserve the homepage visual identity and headline. Keep the supporting copy
+  open to businesses across industries. Remove the secondary "Sometimes" headline.
+- Put two problem-led buying paths before the broader studio capabilities and venture
+  story: build something useful or resolve a leadership decision. Provide insurance
+  and environmental/waste links underneath, without making either the studio identity.
   Move selected client/advisory work before the general services. Move HarborIQ's
   standalone venture showcase later. Keep its work card available earlier.
-- Remove the large decorative lab from the hero, hide decorative service art,
-  and reduce partner recruitment to a secondary text link.
-- Present the supplied Honeywell, HP, Life Fitness, F45 and Oasis experience as
-  typographic company names with explicit team-career context. These are not
+- Replace the decorative lab with a fine engineering-paper grid and a small
+  technical construction detail. Entry motion is finite and stops within three
+  seconds. Reduced-motion users get the static drawing and no grid sweep.
+- Navigation: Solutions, Work, About, Ventures, then the existing intro-call CTA.
+  Preserve these four navigation links on phones.
+- Hide decorative service art. Add a restrained background reveal and 3px arrow
+  shift on desktop hover; keyboard focus also reveals the background. Hover
+  movement is fine-pointer-only and disabled for reduced motion. No card movement.
+- Reduce partner recruitment to a secondary text link.
+- Present the supplied Honeywell, HP, PTC, Brunswick, Logitech, Life Fitness, F45,
+  Oasis, GeoCam and Pawnee Waste experience as typographic company names with
+  explicit team-career/client-engagement context. These are not
   labeled as Workstream customers or corporate endorsements.
 - On workshops, bring Clarke advisory context near the top, linking to the full
   existing case study. The existing session image remains explicitly labeled
@@ -35,6 +45,10 @@ approval covered insurance and Sertler, not this new work.
   width: no horizontal document overflow on either page.
 - Homepage starting-point anchor and destination links checked. Workshop format
   anchor and planning anchor checked. Native FAQ opens and exposes its answer.
+- Refinement review: all ten experience names render, the removed headline is
+  absent, both industry destinations are correct, and the phone navigation remains
+  visible. Keyboard focus reveals the service background. Desktop hover yields the
+  expected arrow transform (3px, -3px), with no card displacement.
 - No error/warning logs captured in the local review tab at the time checked.
 - Homepage and workshop drafts remain absent from production.
 - Booking completion and measured conversion impact are not verified.
