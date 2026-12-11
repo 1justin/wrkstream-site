@@ -1,0 +1,32 @@
+.page :focus-visible{outline:3px solid #7fa0ff;outline-offset:5px}
+.page :global(.hero){padding-bottom:76px}
+.page :global(.hero h1){font-size:clamp(74px,10.8vw,160px);margin-top:64px}
+.page :global(.hero-bottom){gap:48px;grid-template-columns:1fr 1fr}
+.page :global(.hero-intro){max-width:510px}
+.start{background:#fff;color:#101114;padding:80px 0 60px;scroll-margin-top:20px}
+.startHead{display:flex;justify-content:space-between;gap:40px;align-items:start;margin-bottom:48px}
+.startHead>p{color:#59616e;margin-top:10px}
+.startHead h2{font-size:clamp(44px,5vw,76px);letter-spacing:-.065em;line-height:.98;margin:0;width:66%;font-weight:560}
+.startHead em{color:#2453d6}
+.paths{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #bfc7d4;border-bottom:1px solid #bfc7d4}
+.path{padding:38px 42px 38px 0;display:flex;flex-direction:column;align-items:start;transition:background .2s}
+.path+.path{padding-left:42px;padding-right:0;border-left:1px solid #bfc7d4}
+.path>span:first-child{color:#4f5661}
+.path h3{font-size:clamp(30px,3.1vw,46px);letter-spacing:-.05em;line-height:1.05;margin:26px 0 16px;font-weight:560}
+.path p{max-width:440px;font-size:17px;line-height:1.55;color:#4f5661;margin:0 0 28px}
+.pathAction{display:flex;justify-content:space-between;gap:36px;font-size:16px;color:#2453d6;border-bottom:1px solid #2453d6;padding:0 0 8px;margin-top:auto}
+.path:hover .pathAction{color:#101114;border-color:#101114}
+.path small{display:block;font-size:12px;color:#59616e;margin-top:16px;line-height:1.5}
+.experience{padding-top:38px}
+.experience>p{font:10px var(--font-geist-mono);letter-spacing:.09em;text-transform:uppercase;color:#59616e;margin:0 0 22px}
+.experience ul{list-style:none;padding:0;margin:0;display:flex;gap:24px 52px;flex-wrap:wrap;align-items:center}
+.experience li{font-size:24px;font-weight:600;letter-spacing:-.04em;color:#323945}
+.experience small{font-size:11px;color:#68707c;display:block;margin-top:20px}
+.page :global(.offer){min-height:380px}
+.page :global(.offer-art){display:none}
+.page :global(.offer h3){margin-top:32px}
+.page :global(.building){padding-block:100px}
+.page :global(.venture-card){min-height:400px;margin-top:50px}
+.partnerNote{border-top:1px solid #c9cfd8;margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:18px;font-size:14px}
+.partnerNote>a{border-bottom:1px solid #59616e;padding-bottom:6px}
+@media(max-width:800px){.page :global(.hero){padding-bottom:48px}.page :global(.hero h1){font-size:clamp(68px,21vw,110px);margin-top:44px}.page :global(.hero-bottom){grid-template-columns:1fr;gap:24px}.page :global(.hero-bottom h2){font-size:32px}.start{padding:48px 0}.startHead{display:block;margin-bottom:28px}.startHead h2{width:auto;font-size:44px;margin-top:24px}.paths{grid-template-columns:1fr}.path,.path+.path{padding:28px 0;border-left:0}.path+.path{border-top:1px solid #bfc7d4}.path h3{font-size:32px;margin-top:20px}.path p{font-size:16px;margin-bottom:22px}.experience ul{gap:18px 28px}.experience li{font-size:20px}.page :global(.offer){min-height:350px;padding:28px}.page :global(.offer h3){font-size:34px}.page :global(.venture-copy){min-height:300px}.partnerNote{flex-direction:column;align-items:start}.page :global(.work-section){padding-block:68px}.page :global(.offers-section){padding-block:68px}}
