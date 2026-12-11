@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import h from './home.module.css';
+import RotatingHeadline from './RotatingHeadline';
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const BOOK = 'https://tidycal.com/cjmayer/15-minute-intro';
@@ -15,7 +16,8 @@ const offers = [
 // Company names supplied by Justin. Groups describe sectors, not employment roles.
 const experience = [
   { domain: 'Industrial + environmental', brands: [
-    { name: 'Honeywell', detail: 'System Sensor' },
+    { name: 'Honeywell' },
+    { name: 'System Sensor' },
     { name: 'Rockwell Automation' },
     { name: 'Oasis Water Coolers' },
     { name: 'Pawnee Waste' },
@@ -54,7 +56,7 @@ export default function Home() {
     <section className={`hero shell ${h.hero}`} id="top">
       <div className={h.engineeringGrid} aria-hidden="true" />
       <div className="hero-meta eyebrow"><span>Product + venture studio</span><span>Chicago / working everywhere</span></div>
-      <h1>We build <em>businesses.</em></h1>
+      <RotatingHeadline />
       <div className="hero-bottom">
         <div className="hero-intro"><p>Products, websites and connected systems for businesses ready to build, improve or grow.</p><div className="button-row"><a className="button primary" href="#start">Find your starting point <span>↓</span></a><a className="button ghost" data-cta="home-hero" {...bookProps}>Book a 15-minute intro <Arrow /></a></div></div>
         <div className={h.drawing} aria-hidden="true">
@@ -76,8 +78,8 @@ export default function Home() {
         </div>
         <div className={h.industryLinks}><span>Industry focus</span><a href="/solutions/insurance">Insurance <Arrow /></a><a href="/solutions/environmental-waste">Environmental + waste <Arrow /></a></div>
         <section className={h.experience} aria-labelledby="experience-title">
-          <div className={h.experienceHead}><h3 id="experience-title">Experience across industries.</h3><p>Team careers + client engagements</p></div>
-          {experience.map(group => <div className={h.experienceRow} key={group.domain}><h4>{group.domain}</h4><ul aria-label={group.domain}>{group.brands.map(brand => <li key={brand.name}>{brand.name}{'detail' in brand && <span className={h.brandDetail}>{brand.detail}</span>}</li>)}</ul></div>)}
+          <div className={h.experienceHead}><h3 id="experience-title">Experience across industries.</h3></div>
+          {experience.map(group => <div className={h.experienceRow} key={group.domain}><h4>{group.domain}</h4><ul aria-label={group.domain}>{group.brands.map(brand => <li key={brand.name}>{brand.name}</li>)}</ul></div>)}
         </section>
       </div>
     </section>

@@ -6,7 +6,12 @@ approval covered insurance and Sertler, not this new work.
 
 ## Decisions
 
-- Preserve the homepage visual identity and headline. Keep the supporting copy
+- Preserve the homepage visual identity. Add a rotating adjective between "build"
+  and "businesses": ambitious, smarter, resilient, better. Each word stays for
+  two seconds, with a short entrance transition and a fixed-size word slot.
+  Provide a pause/resume button, stop rotation for reduced-motion preferences
+  and avoid changing the accessible heading name or announcing every word.
+  Pause timer updates while the browser document is hidden. Keep the supporting copy
   open to businesses across industries. Remove the secondary "Sometimes" headline.
 - Put two problem-led buying paths before the broader studio capabilities and venture
   story: build something useful or resolve a leadership decision. Provide insurance
@@ -25,10 +30,11 @@ approval covered insurance and Sertler, not this new work.
 - Present the supplied Honeywell, HP, PTC, Brunswick, Logitech, Life Fitness, F45,
   Oasis, GeoCam, Pawnee Waste, Rockwell Automation and System Sensor experience as
   typographic company names with
-  explicit team-career/client-engagement context. These are not
-  labeled as Workstream customers or corporate endorsements.
+  the neutral "Experience across industries" heading. Remove the visible
+  "Team careers + client engagements" line at Justin’s request. Do not change
+  this into a customer/endorsement claim.
 - Organize the experience names by industrial/environmental, technology/software
-  and consumer/fitness domains. Keep System Sensor beneath Honeywell. These
+  and consumer/fitness domains. List System Sensor on its own, alongside Honeywell. These
   groups describe sectors, not the team’s specific roles. Sears is omitted from
   this preview for relevance, not because a later business failure negates experience.
 - Align the first section’s heading and label to the same left edge as the other
@@ -60,6 +66,12 @@ approval covered insurance and Sertler, not this new work.
   All twelve names render (System Sensor appears beneath Honeywell). Browser
   review at desktop and 376px phone width shows no horizontal document overflow.
   The first heading and its label have matching left coordinates.
+- Rotation refinement: TypeScript, vinext build and whitespace checks pass.
+  Browser verified automatic word changes, unchanged heading dimensions across
+  two words, pause holding the same word, resume advancing to the next word,
+  and no phone-width horizontal overflow. System Sensor is a standalone list
+  item and the removed experience caption is absent. Reduced-motion behavior
+  was checked in implementation, not through an OS preference change.
 - No error/warning logs captured in the local review tab at the time checked.
 - Homepage and workshop drafts remain absent from production.
 - Booking completion and measured conversion impact are not verified.
