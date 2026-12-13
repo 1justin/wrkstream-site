@@ -71,8 +71,8 @@
 .headlineLine{display:flex;gap:.2em;align-items:baseline}
 .headlineLine>span:first-child{white-space:nowrap}
 .wordSlot{position:relative;display:inline-grid;color:#fff;letter-spacing:-.065em}
-.wordSlot:after{content:"";position:absolute;left:.025em;bottom:.025em;width:.9em;height:2px;background:var(--blue);pointer-events:none}
-.rotatingWord{grid-area:1/1;visibility:hidden;white-space:nowrap}
+.rotatingWord:after{content:"";position:absolute;left:0;right:0;bottom:.025em;height:2px;background:var(--blue);pointer-events:none}
+.rotatingWord{position:relative;grid-area:1/1;justify-self:start;visibility:hidden;white-space:nowrap}
 .rotatingWord[data-active=true]{visibility:visible;animation:wordIn 220ms cubic-bezier(.16,1,.3,1) both}
 .headlineBusiness{display:block}
 .wordControl{display:flex;gap:8px;align-items:center;min-height:32px;padding:6px 0;background:none;border:0;border-bottom:1px solid #ffffff38;font:11px var(--font-geist-mono);color:#aab3c4;cursor:pointer;margin:12px 0 0 auto}
