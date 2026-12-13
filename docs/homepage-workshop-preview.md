@@ -18,6 +18,11 @@ approval covered insurance and Sertler, not this new work.
   and environmental/waste links underneath, without making either the studio identity.
   Move selected client/advisory work before the general services. Move HarborIQ's
   standalone venture showcase later. Keep its work card available earlier.
+- Use a stationary, short, 2px brand-blue rule beneath the rotating adjective.
+  It anchors the changing word without another animation, background or badge.
+- Make the engineering grid uniform: only two perpendicular 24px gradient
+  layers, each with the same 1px line and opacity. Remove the overlapping 120px
+  major-grid layers while retaining the existing depth fade.
 - Replace the decorative lab with a fine engineering-paper grid and a small
   technical construction detail. Entry motion is finite and stops within three
   seconds. Reduced-motion users get the static drawing and no grid sweep.
@@ -72,6 +77,9 @@ approval covered insurance and Sertler, not this new work.
   and no phone-width horizontal overflow. System Sensor is a standalone list
   item and the removed experience caption is absent. Reduced-motion behavior
   was checked in implementation, not through an OS preference change.
+- December 13 visual refinement: vinext build and whitespace checks passed.
+  Desktop/phone browser review confirmed the rule is stationary, grid emphasis
+  is uniform, and the 376px phone document has no horizontal overflow.
 - No error/warning logs captured in the local review tab at the time checked.
 - Homepage and workshop drafts remain absent from production.
 - Booking completion and measured conversion impact are not verified.

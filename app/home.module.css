@@ -28,7 +28,7 @@
 
 /* Engineering paper gives the studio an authored backdrop without competing with the headline. */
 .hero{position:relative;isolation:isolate}
-.engineeringGrid{position:absolute;inset:0 -32px;z-index:-1;pointer-events:none;overflow:hidden;background-image:linear-gradient(#6194ff10 1px,transparent 1px),linear-gradient(90deg,#6194ff10 1px,transparent 1px),linear-gradient(#6194ff13 1px,transparent 1px),linear-gradient(90deg,#6194ff13 1px,transparent 1px);background-size:24px 24px,24px 24px,120px 120px,120px 120px;mask-image:linear-gradient(to bottom,#000 45%,transparent 100%)}
+.engineeringGrid{position:absolute;inset:0 -32px;z-index:-1;pointer-events:none;overflow:hidden;background-image:linear-gradient(#6194ff10 1px,transparent 1px),linear-gradient(90deg,#6194ff10 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(to bottom,#000 45%,transparent 100%)}
 .engineeringGrid:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,#7fa0ff45 50%,transparent 50.1%);transform:translateX(-50%);opacity:0;animation:gridPass 2.8s cubic-bezier(.16,1,.3,1) .15s 1 both}
 .page .hero :global(.hero-bottom){grid-template-columns:1.05fr 1fr;align-items:center;gap:56px}
 .page .hero :global(.hero-intro){justify-self:start;max-width:570px}
@@ -70,7 +70,8 @@
 .page .hero h1.headline{font-size:clamp(70px,8.6vw,132px);line-height:.99;margin:0;letter-spacing:-.07em}
 .headlineLine{display:flex;gap:.2em;align-items:baseline}
 .headlineLine>span:first-child{white-space:nowrap}
-.wordSlot{display:inline-grid;color:#fff;letter-spacing:-.065em}
+.wordSlot{position:relative;display:inline-grid;color:#fff;letter-spacing:-.065em}
+.wordSlot:after{content:"";position:absolute;left:.025em;bottom:.025em;width:.9em;height:2px;background:var(--blue);pointer-events:none}
 .rotatingWord{grid-area:1/1;visibility:hidden;white-space:nowrap}
 .rotatingWord[data-active=true]{visibility:visible;animation:wordIn 220ms cubic-bezier(.16,1,.3,1) both}
 .headlineBusiness{display:block}
