@@ -1,8 +1,9 @@
 # Homepage and workshop preview
 
 Local branch: `codex/homepage-workshop-preview`, based on approved release
-`7a9a74a3c508bc99e933623a2c949356441c9989`. Local review only. Justin's prior
-approval covered insurance and Sertler, not this new work.
+`7a9a74a3c508bc99e933623a2c949356441c9989`. Justin approved publishing the homepage and workshop changes, including the blue
+service-card interaction, on December 13, 2026. Insurance and Sertler were
+already published in the base release.
 
 ## Decisions
 
@@ -29,8 +30,10 @@ approval covered insurance and Sertler, not this new work.
   seconds. Reduced-motion users get the static drawing and no grid sweep.
 - Navigation: Solutions, Work, About, Ventures, then the existing intro-call CTA.
   Preserve these four navigation links on phones.
-- Hide decorative service art. Add a restrained background reveal and 3px arrow
-  shift on desktop hover; keyboard focus also reveals the background. Hover
+- Hide decorative service art. Add a brand-blue background reveal with white text and a 3px arrow
+  shift on desktop hover; keyboard focus also reveals the background.
+  Use #3067f5, a slightly deeper brand-blue shade, for a calculated 4.79:1
+  white-text contrast. Make the service link cover the card’s action area. Hover
   movement is fine-pointer-only and disabled for reduced motion. No card movement.
 - Reduce partner recruitment to a secondary text link.
 - Present the supplied Honeywell, HP, PTC, Brunswick, Logitech, Life Fitness, F45,
@@ -104,4 +107,7 @@ Open the local review desk at http://127.0.0.1:4320/wrkstream-preview.html.
 Use Homepage / Workshops, then Desktop / Phone. Direct dev pages run at
 http://localhost:4317/ and
 http://localhost:4317/solutions/strategy-innovation-workshops.
-Publishing this branch still requires Justin's approval.
+Justin authorized publishing this reviewed branch on December 13, 2026.
+Main was fetched before release and remains at the approved insurance/Sertler base.
+Publish via the existing GitHub/Vercel production pipeline and verify the public
+homepage and workshop page after the deployment is READY.
