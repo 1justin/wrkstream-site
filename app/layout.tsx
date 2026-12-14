@@ -19,18 +19,18 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.wrkstream.com'),
   title: 'WRKSTREAM — Product + Venture Studio',
-  description: 'We build businesses. Sometimes they’re ours. Sometimes they’re yours.',
+  description: 'WRKSTREAM is a product and venture studio building products, websites and connected systems for businesses ready to grow, plus our own ventures like HarborIQ.',
   // './' resolves to each page's own address
   alternates: { canonical: './' },
   openGraph: {
     title: 'WRKSTREAM — Product + Venture Studio',
-    description: 'We build businesses. Sometimes they’re ours. Sometimes they’re yours.',
+    description: 'WRKSTREAM is a product and venture studio building products, websites and connected systems for businesses ready to grow, plus our own ventures like HarborIQ.',
     images: [{ url: '/og.jpg', width: 1731, height: 909, alt: 'WRKSTREAM — We build businesses.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'WRKSTREAM — Product + Venture Studio',
-    description: 'We build businesses. Sometimes they’re ours. Sometimes they’re yours.',
+    description: 'WRKSTREAM is a product and venture studio building products, websites and connected systems for businesses ready to grow, plus our own ventures like HarborIQ.',
     images: ['/og.jpg'],
   },
 };
