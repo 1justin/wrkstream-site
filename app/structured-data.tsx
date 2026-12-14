@@ -11,7 +11,6 @@ const graph = {
       name: 'WRKSTREAM',
       url: `${SITE}/`,
       description: 'Chicago-based product and venture studio helping businesses grow and put technology to work through agency growth programs, AI workshops, advisory and practical implementation.',
-      email: 'justin@wrkstream.com',
       address: { '@type': 'PostalAddress', addressLocality: 'Chicago', addressRegion: 'IL', addressCountry: 'US' },
       founder: { '@id': `${SITE}/#justin-mayer` },
       sameAs: ['https://www.linkedin.com/company/wrkstream/'],

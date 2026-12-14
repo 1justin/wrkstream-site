@@ -111,7 +111,7 @@ export default function LifeFitnessProject() {
     <footer className={styles.footer}>
       <p className={styles.kicker}>Building a product with real-world complexity?</p>
       <h2>Let’s get it<br/><span>moving.</span></h2>
-      <a {...bookProps}>Book a 15-minute intro <Arrow /></a><a className={styles.altCta} href="mailto:justin@wrkstream.com?subject=Build%20a%20product">Or email justin@wrkstream.com <Arrow /></a>
+      <a {...bookProps}>Book a 15-minute intro <Arrow /></a>
       <div><b><span>WRK</span>STREAM</b><small>Product + venture studio / Chicago</small></div>
     </footer>
   </main>;

@@ -129,7 +129,7 @@ export default function EnterpriseAIAdvisoryProject() {
     <footer className={styles.footer}>
       <p className={styles.kicker}>Leading something bigger?</p>
       <h2>Turn AI interest into an <span>operating plan.</span></h2>
-      <a {...bookProps}>Book a 15-minute intro <Arrow /></a><a className={styles.altCta} href="mailto:justin@wrkstream.com?subject=Enterprise%20AI%20advisory">Or email justin@wrkstream.com <Arrow /></a>
+      <a {...bookProps}>Book a 15-minute intro <Arrow /></a>
       <div><b><span>WRK</span>STREAM</b><small>Product + venture studio / Chicago</small></div>
     </footer>
   </main>;

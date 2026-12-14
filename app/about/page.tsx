@@ -32,7 +32,7 @@ export default function AboutPage() {
           <div className={a.actions}><IntroLink cta="about-hero">Book a 15-minute intro</IntroLink><a className={a.textLink} href="#how-we-work">How we work</a></div>
         </div>
       </div>
-      <div className={a.identityLinks}><a href="https://www.linkedin.com/company/wrkstream/" target="_blank" rel="noopener noreferrer">WRKSTREAM on LinkedIn</a><a href="mailto:justin@wrkstream.com">justin@wrkstream.com</a><span>Based in Chicago. Working with clients across the U.S.</span></div>
+      <div className={a.identityLinks}><a href="https://www.linkedin.com/company/wrkstream/" target="_blank" rel="noopener noreferrer">WRKSTREAM on LinkedIn</a><span>Based in Chicago. Working with clients across the U.S.</span></div>
     </header>
 
     <section className={a.section} aria-labelledby="focus-title" id="our-focus">
@@ -46,12 +46,12 @@ export default function AboutPage() {
     </section>
 
     <section className={`${a.section} ${a.proofSection}`} aria-labelledby="proof-title" id="experience">
-      <div className={a.sectionHead}><p className={a.eyebrow}>Evidence of the work</p><h2 id="proof-title">Experience you can<br/><em>look into.</em></h2></div>
+      <div className={a.sectionHead}><p className={a.eyebrow}>Selected work</p><h2 id="proof-title">See the work<br/><em>in practice.</em></h2></div>
       <div className={a.featuredWork}>
         <article><Link href="/work/sertler-associates" className={`${a.workImage} ${a.softwareImage}`}><img src="/work/sertler-website.jpg" alt="The multilingual Sertler & Associates website on a laptop" width="1280" height="720" loading="lazy"/></Link><p className={a.eyebrow}>WRKSTREAM project / Sertler &amp; Associates</p><h3>A stronger digital presence, connected to the agency.</h3><p>A five-language website built around the team’s strengths, with inquiry handling connected to HarborIQ. Search and analytics now help guide the agency’s next improvements.</p><Link className={a.textLink} href="/work/sertler-associates">Read the agency case study</Link></article>
-        <article><Link href="/work/enterprise-ai-advisory" className={`${a.workImage} ${a.advisoryEvidence}`} aria-label="Read the Clarke enterprise AI advisory case study"><p className={a.eyebrow}>Clarke / Enterprise AI initiative</p><dl><div><dt>Original horizon</dt><dd>Multi-year transformation</dd></div><div><dt>Recommended first move</dt><dd>A focused MVP</dd></div></dl></Link><p className={a.eyebrow}>Founder advisory experience / Clarke</p><h3>A clearer first investment in AI.</h3><p>Our founder’s advisory work helped an enterprise team reframe a broad AI initiative around a focused first version, with clearer scope, ownership and governance.</p><Link className={a.textLink} href="/work/enterprise-ai-advisory">Read the advisory case study</Link></article>
+        <article><figure className={a.workFigure}><Link href="/work/enterprise-ai-advisory" className={`${a.workImage} ${a.clarkeImage}`} aria-label="Read the Clarke enterprise AI advisory case study"><img src="/work/clarke-team.jpg" alt="Clarke team members volunteering together in a community garden" width="900" height="900" loading="lazy"/></Link><figcaption>Photo: <a href="https://www.clarke.com/" target="_blank" rel="noopener noreferrer">Clarke</a></figcaption></figure><p className={a.eyebrow}>Advisory / Clarke</p><h3>A clearer first investment in AI.</h3><p>Our advisory work helped an enterprise team reframe a broad AI initiative around a focused first version, with clearer scope, ownership and governance.</p><Link className={a.textLink} href="/work/enterprise-ai-advisory">Read the advisory case study</Link></article>
       </div>
-      <div className={a.founder} id="justin-mayer"><div><p className={a.eyebrow}>The experience behind the studio</p><h3>Founded by Justin Mayer.</h3></div><div><p>Justin’s background spans hardware engineering, product leadership and commercialization, including hardware work across Honeywell brands and product leadership across a $420M global Life Fitness portfolio.</p><p>He also built and operates HarborIQ. That combination of physical products, software and operating experience shapes how WRKSTREAM approaches client work.</p><div className={a.founderLinks}><Link href="/work/life-fitness">Life Fitness portfolio work</Link><Link href="/work/sketch-to-ip">InMovement products + patents</Link><Link href="/work/harboriq">HarborIQ</Link><a href="https://www.linkedin.com/in/cjustinmayer/" target="_blank" rel="noopener noreferrer">Justin on LinkedIn</a></div></div></div>
+      <div className={a.founder} id="justin-mayer"><div><p className={a.eyebrow}>Our background</p><h3>Founded by Justin Mayer.</h3></div><div><p>Justin’s background spans hardware engineering for Fortune 100 brands, product leadership and commercialization, including responsibility for a $420M global product portfolio.</p><p>He has also built and operated multiple software platforms. That experience across physical products, software and business operations shapes how WRKSTREAM approaches client work.</p></div></div>
     </section>
 
     <section className={`${a.section} ${a.working}`} id="how-we-work" aria-labelledby="working-title">
@@ -64,17 +64,9 @@ export default function AboutPage() {
       </div></div>
     </section>
 
-    <section className={`${a.section} ${a.oasis}`} aria-labelledby="oasis-title" id="oasis-story">
-      <p className={a.eyebrow}>An example from our founder’s product work / Oasis Water Coolers</p>
-      <div className={a.storyGrid}>
-        <div><h2 id="oasis-title">Start with the problem<br/><em>behind the request.</em></h2><blockquote>“That’s what a smart water cooler is? I want that.”<cite>Customer response during roadmap research</cite></blockquote></div>
-        <div className={a.storyCopy}><p>During a product roadmap engagement, Oasis told Justin it didn’t want smart water coolers. Earlier research suggested the market found them too expensive.</p><p>Conversations with service teams uncovered a different problem: units lost inside large buildings, field knowledge lost through technician turnover and documents that weren’t helping people do the work.</p><p>Making the idea concrete changed the conversation. Customers wanted a cooler they could find, understand and service. That experience informs WRKSTREAM’s approach: understand the operating problem before recommending the technology.</p></div>
-      </div>
-    </section>
-
     <footer className={a.footer}>
       <p className={a.eyebrow}>Start with a 15-minute conversation</p><h2>What needs to<br/><em>move forward?</em></h2><p>Tell us what you’re working on, where you’re stuck and what needs to happen next.</p>
-      <div className={a.actions}><IntroLink cta="about-footer">Book a 15-minute intro</IntroLink><a className={a.textLink} href="mailto:justin@wrkstream.com?subject=Business%20or%20technology%20conversation">Email WRKSTREAM</a></div>
+      <div className={a.actions}><IntroLink cta="about-footer">Book a 15-minute intro</IntroLink></div>
       <div className={a.footerBottom}><Link className={a.wordmark} href="/"><span>WRK</span>STREAM</Link><a href="https://www.linkedin.com/company/wrkstream/" target="_blank" rel="noopener noreferrer">WRKSTREAM on LinkedIn</a><small>Chicago / Product + venture studio</small></div>
     </footer>
     <JsonLd nodes={[

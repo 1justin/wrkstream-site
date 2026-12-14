@@ -17,7 +17,6 @@ export const BOOKING = {
   /** Digital Experiences introductions. null = the general 15-minute intro. */
   digital: null as string | null,
 };
-export const CONTACT_EMAIL = 'justin@wrkstream.com';
 
 /*
  * Pricing switches.

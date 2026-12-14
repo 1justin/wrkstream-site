@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
-import { CONTACT_EMAIL, SITE_URL, paymentTotal, usd, type AgencyPaymentOption } from '../config';
+import { BOOKING, BOOKING_URL, SITE_URL, paymentTotal, usd, type AgencyPaymentOption } from '../config';
 import s from '../solutions.module.css';
 import { notify, rememberSource } from './notify';
 import { PARAMS, compute, validate, type RoiField, type RoiResult, type RoiValues, type SharedRoi } from './roi';
@@ -205,11 +205,10 @@ function ShareResults({ values, result, pkg, billing }: { values: RoiValues; res
 
   const subject = 'Agency growth numbers';
   const toSelf = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Here are the numbers I ran:\n\n${lines}`)}`;
-  const toUs = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${subject}: I’d like to talk`)}&body=${encodeURIComponent(`Hi Justin,\n\nI ran the numbers for my agency and would like to talk.\n\n${lines}`)}`;
 
   return (
     <div className={s.shareRow}>
-      <a className={s.btnPrimary} href={toUs} onClick={() => { track('ROI results sent', { to: 'wrkstream' }); notify('roi-sent-wrkstream', { pkg: pkg?.id }); }}>Send these to WRKSTREAM</a>
+      <a className={s.btnPrimary} href={BOOKING.agency ?? BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta="roi-discuss">Discuss these numbers</a>
       <a className={s.btnGhostDark} href={toSelf} onClick={() => { track('ROI results sent', { to: 'share' }); notify('roi-sent-share', { pkg: pkg?.id }); }}>Email to myself or a partner</a>
     </div>
   );

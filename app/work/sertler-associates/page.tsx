@@ -102,7 +102,7 @@ export default function SertlerProject() {
 
     <footer className={styles.footer}>
       <p className={styles.kicker}>Need more than a new website?</p><h2>Let’s connect the <span>business.</span></h2>
-      <a {...bookProps}>Book a 15-minute intro <Arrow /></a><a className={styles.altCta} href="mailto:justin@wrkstream.com?subject=Modernize%20my%20business">Or email justin@wrkstream.com <Arrow /></a>
+      <a {...bookProps}>Book a 15-minute intro <Arrow /></a>
       <div><b><span>WRK</span>STREAM</b><small>Product + venture studio / Chicago</small></div>
     </footer>
   </main>;
