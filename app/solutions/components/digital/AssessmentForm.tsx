@@ -2,13 +2,14 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { track } from '@vercel/analytics';
-import { inquiryMailto, sendInquiry, type InquiryPayload } from './inquiry';
+import { inquirySummary, sendInquiry, type InquiryPayload } from './inquiry';
 import d from '../../digital.module.css';
+import InquiryFallback from './InquiryFallback';
 
 /** Three fields: the lowest-friction way to ask for an opportunity assessment. */
 export default function AssessmentForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'fallback'>('idle');
-  const [mailto, setMailto] = useState('');
+  const [requestDetails, setRequestDetails] = useState('');
   const started = useRef(false);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -22,7 +23,7 @@ export default function AssessmentForm() {
       setState('sent');
     } else {
       track('DX intake fallback', { type: 'assessment' });
-      setMailto(inquiryMailto(p));
+      setRequestDetails(inquirySummary(p));
       setState('fallback');
     }
   };
@@ -32,9 +33,7 @@ export default function AssessmentForm() {
   }
   if (state === 'fallback') {
     return (
-      <p className={d.aDone} role="alert">
-        We couldn’t send that just now. <a href={mailto} data-cta="dx-assessment-mailto">Send it as a pre-written email instead →</a>
-      </p>
+      <div className={d.aDone} role="alert"><InquiryFallback details={requestDetails} cta="dx-assessment-fallback" /></div>
     );
   }
   return (

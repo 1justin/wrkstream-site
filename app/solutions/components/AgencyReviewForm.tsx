@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { track } from '@vercel/analytics';
-import { inquiryMailto, sendInquiry, type InquiryPayload } from './digital/inquiry';
+import { inquirySummary, sendInquiry, type InquiryPayload } from './digital/inquiry';
 import a from '../insurance/agency.module.css';
+import InquiryFallback from './digital/InquiryFallback';
+import { BOOKING, BOOKING_URL } from '../config';
 
 const LEAD_SOURCES = ['Client referrals', 'Carrier referrals', 'Networking / in person', 'Website / search', 'Social media', 'Purchased leads', 'Other'];
 const CHANNELS = ['Google / Business Profile', 'Bing', 'LinkedIn', 'Facebook', 'Instagram', 'YouTube', 'Other'];
@@ -12,7 +14,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'fallback';
 /** Public-presence review. No client records, credentials, or private analytics. */
 export default function AgencyReviewForm({ preview = false }: { preview?: boolean }) {
   const [status, setStatus] = useState<Status>('idle');
-  const [mailto, setMailto] = useState('');
+  const [requestDetails, setRequestDetails] = useState('');
   const started = useRef(false);
   const result = useRef<HTMLDivElement>(null);
 
@@ -41,7 +43,7 @@ export default function AgencyReviewForm({ preview = false }: { preview?: boolea
       setStatus('sent');
     } else {
       track('Agency review fallback');
-      setMailto(inquiryMailto(payload));
+      setRequestDetails(inquirySummary(payload));
       setStatus('fallback');
     }
   }
@@ -80,7 +82,7 @@ export default function AgencyReviewForm({ preview = false }: { preview?: boolea
       <div className={a.honeypot} aria-hidden="true"><label>Leave empty<input name="company_url" tabIndex={-1} autoComplete="off" /></label></div>
       <button className={a.submit} type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Request my opportunity review'}</button>
       <p className={a.privacy}>No preparation or client data needed. We use your details to respond to this request.</p>
-      {status === 'fallback' && <div ref={result} tabIndex={-1} role="alert" className={a.fallback}><b>Your request hasn’t been sent.</b> <a href={mailto}>Open a pre-written email with your details</a>, or try submitting again.</div>}
+      {status === 'fallback' && <div ref={result} tabIndex={-1} role="alert" className={a.fallback}><InquiryFallback details={requestDetails} bookingUrl={BOOKING.agency ?? BOOKING_URL} cta="agency-review-fallback" /><p>You can also try submitting the form again.</p></div>}
     </form>
   );
 }

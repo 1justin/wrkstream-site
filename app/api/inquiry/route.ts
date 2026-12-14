@@ -4,7 +4,7 @@
 //   NOTIFY_RESEND_API_KEY, NOTIFY_EMAIL_TO, NOTIFY_EMAIL_FROM
 //   NOTIFY_SLACK_WEBHOOK_URL
 // If nothing is configured, or every delivery fails, it answers 503 and the
-// browser falls back to a pre-written email, so an inquiry is never lost.
+// browser keeps a copyable request summary and offers a booking fallback.
 //
 // Privacy: stores nothing. Only what the visitor typed is forwarded, plus the
 // page and campaign source. No IP address or device data.
@@ -121,7 +121,7 @@ export async function POST(req: Request) {
     }));
   }
   if (!deliveries.length) {
-    console.warn('[inquiry] no delivery configured; browser will fall back to email');
+    console.warn('[inquiry] no delivery configured; browser will retain a copyable request summary');
     return new Response(null, { status: 503 });
   }
 

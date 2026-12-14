@@ -1,8 +1,6 @@
-// Browser side of /api/inquiry. Sends the form; if delivery isn't available
-// (not configured, offline, rate-limited) the caller falls back to a
-// pre-written email so a lead is never lost.
+// Browser side of /api/inquiry. Failed requests remain available to copy
+// without exposing a recipient address in the public page or bundle.
 
-import { CONTACT_EMAIL } from '../../config';
 import { INQUIRY_TYPES, type InquiryType } from '../../digital';
 
 export type InquiryPayload = {
@@ -46,8 +44,8 @@ export async function sendInquiry(p: InquiryPayload): Promise<boolean> {
   }
 }
 
-/** The same details as a pre-filled email, for the fallback path. */
-export function inquiryMailto(p: InquiryPayload) {
+/** A recoverable plain-text summary for the fallback path. */
+export function inquirySummary(p: InquiryPayload) {
   const title = p.assessmentFor === 'insurance-agency' ? 'Agency digital opportunity review' : INQUIRY_TYPES[p.type];
   const lines = [
     `Type: ${title}`,
@@ -70,5 +68,5 @@ export function inquiryMailto(p: InquiryPayload) {
     p.context && `\n${p.context}`,
   ].filter(Boolean);
   const subject = `${title}${p.business ? `: ${p.business}` : ''}`;
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  return `${subject}\n\n${lines.join('\n')}`;
 }

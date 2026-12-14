@@ -7,8 +7,9 @@ import {
   ASSETS, INQUIRY_TYPES, INTEGRATIONS, MOMENTS, OBJECTIVES, OFFERINGS, PLANS, TIMING,
   type InquiryInitial, type InquiryType,
 } from '../../digital';
-import { inquiryMailto, sendInquiry, type InquiryPayload } from './inquiry';
+import { inquirySummary, sendInquiry, type InquiryPayload } from './inquiry';
 import d from '../../digital.module.css';
+import InquiryFallback from './InquiryFallback';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const TYPES = Object.keys(INQUIRY_TYPES) as InquiryType[];
@@ -26,7 +27,7 @@ export default function InquiryForm({ initial = {} }: { initial?: InquiryInitial
   const [moment, setMoment] = useState<string>(initial.moment ?? '');
   const [plan, setPlan] = useState<string>(initial.plan ?? '');
   const [status, setStatus] = useState<Status>('idle');
-  const [mailto, setMailto] = useState('');
+  const [requestDetails, setRequestDetails] = useState('');
   const started = useRef(false);
   const doneRef = useRef<HTMLDivElement>(null);
 
@@ -73,7 +74,7 @@ export default function InquiryForm({ initial = {} }: { initial?: InquiryInitial
       setStatus('sent');
     } else {
       track('DX intake fallback', props);
-      setMailto(inquiryMailto(payload));
+      setRequestDetails(inquirySummary(payload));
       setStatus('fallback');
     }
   };
@@ -93,12 +94,8 @@ export default function InquiryForm({ initial = {} }: { initial?: InquiryInitial
   if (status === 'fallback') {
     return (
       <div className={d.done} ref={doneRef} tabIndex={-1} role="alert">
-        <h2>Almost there.</h2>
-        <p>We couldn’t send the form just now. Your answers are ready in an email instead. Press send and it comes straight to us.</p>
-        <div className={d.doneRow}>
-          <a className={d.btn} href={mailto} data-cta="dx-intake-mailto">Open the pre-written email</a>
-          <a className={d.btnGhost} href={book} target="_blank" rel="noopener noreferrer" data-cta="dx-intake-fallback">Or schedule an introduction ↗</a>
-        </div>
+        <h2>We couldn’t send that just now.</h2>
+        <InquiryFallback details={requestDetails} bookingUrl={book} cta="dx-intake-fallback" />
       </div>
     );
   }

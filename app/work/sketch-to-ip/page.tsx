@@ -150,7 +150,7 @@ export default function SketchToIPProject() {
     <footer className={styles.footer}>
       <p className={styles.kicker}>Have something worth making real?</p>
       <h2>Let’s move it from sketch to <span>shipping.</span></h2>
-      <a {...bookProps}>Book a 15-minute intro <Arrow /></a><a className={styles.altCta} href="mailto:justin@wrkstream.com?subject=Build%20a%20physical%20product">Or email justin@wrkstream.com <Arrow /></a>
+      <a {...bookProps}>Book a 15-minute intro <Arrow /></a>
       <div><b><span>WRK</span>STREAM</b><small>Product + venture studio / Chicago</small></div>
     </footer>
   </main>;

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BOOKING_URL, SITE_URL } from '../config';
-import EmailButton from './EmailButton';
 import s from '../solutions.module.css';
 
 export const Arrow = () => <span aria-hidden="true">↗</span>;
@@ -40,7 +39,7 @@ export function Label({ n, children }: { n?: string; children: ReactNode }) {
   return <div className={s.label}>{n ? `${n} / ` : ''}{children}</div>;
 }
 
-export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubject, href, note, start }: {
+export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, href, note, start }: {
   id?: string; kicker: string; title: ReactNode; body: string; cta: string; ctaLabel: string; emailSubject: string; href?: string | null; note?: string;
   /** Optional on-site primary action (e.g. a project intake); the booking link then becomes secondary. */
   start?: { href: string; label: string };
@@ -53,7 +52,6 @@ export function ClosingCta({ id, kicker, title, body, cta, ctaLabel, emailSubjec
       <div className={s.ctaRow}>
         {start && <Link className={s.btnPrimary} href={start.href} data-cta={`${cta}-start`}>{start.label} <span aria-hidden="true">→</span></Link>}
         <BookLink cta={cta} href={href} variant={start ? 'ghost' : 'primary'}>{ctaLabel}</BookLink>
-        {!start && <EmailButton subject={emailSubject} />}
       </div>
       {note && <p className={s.footerNote}>{note}</p>}
       <div className={s.footerBottom}>

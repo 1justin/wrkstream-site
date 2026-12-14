@@ -1,0 +1,7 @@
+.fallback{font-size:16px;line-height:1.6;color:inherit}
+.fallback>p{margin:0 0 16px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.actions button,.actions a{font:inherit;font-size:14px;font-weight:600;line-height:1.5;cursor:pointer;border:1px solid currentColor;padding:11px 15px;background:transparent;color:inherit;border-radius:4px;text-decoration:none}
+.fallback .status{margin:12px 0;min-height:1.5em;font-size:14px}
+.fallback summary{cursor:pointer;font-size:14px}
+.fallback textarea{box-sizing:border-box;display:block;width:100%;margin-top:14px;padding:12px;font:14px/1.6 var(--font-geist-sans),Arial,sans-serif;color:#101114;background:#fff;border:1px solid #68707c;border-radius:4px;resize:vertical}
