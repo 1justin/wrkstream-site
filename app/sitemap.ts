@@ -4,6 +4,7 @@ import { CASES } from './work/projects';
 // Add new public pages here. www is canonical: the apex redirects to it.
 const paths = [
   '/',
+  '/about',
   '/solutions',
   '/solutions/insurance',
   '/solutions/insurance/partners',
