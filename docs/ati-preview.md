@@ -48,8 +48,17 @@ This is a review release. Do not merge or promote to production until Justin rev
 - Browser: complete 28-screen fictional flow, policy/CRM keyboard selection, mandatory
   agency/website/direction errors, whole-dollar spend, saved-state reload, visible report
   details, tab interaction and preview submission through the real local API.
-- Desktop and 390px phone layouts inspected. The phone check caught and corrected
-  intrinsic-width overflow in the video section; final width verification follows the fix.
+- Desktop and phone layouts inspected. The phone check caught and corrected
+  intrinsic-width overflow in the video section. Hosted recheck measured document width
+  below viewport width (312px within 325px). The requested viewport override was 390px;
+  the in-app browser reported a narrower effective viewport for that hosted check.
+- Initial hosted preview loaded and completed a simulated inquiry through Vercel.
+  A final site-entry check caught a React streamed-navigation reset of the DOM engine.
+  Stable markup, memoization and layout-effect initialization fixed it. Repeated
+  insurance-page entry, start and example actions pass in the final local Next build.
+  The corrected hosted deployment is READY; its browser session requires Vercel login.
+- Vercel preview protection remains enabled. Automatic review rejected a temporary
+  share link for the corrected build; use the normal authenticated deployment URL.
 - No email was sent, booking made, production setting changed or production deployment promoted.
 
 ## Known limits before launch
