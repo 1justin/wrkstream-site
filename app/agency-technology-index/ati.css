@@ -1,22 +1,18 @@
 .ati-root {
-  --ink: #142e27;
-  --muted: #596b63;
-  --line: #dce5df;
-  --green: #24684d;
-  --pale: #edf5ef;
-  --orange: #b34325;
-  --orange-bg: #fff0e8;
-  --bg: #f1f4f1;
-  --dark: #122f25;
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+  --ink: #101114;
+  --blue: #326bff;
+  --blue-deep: #2453d6;
+  --red: #f04455;
+  --red-deep: #c4283a;
+  --tint: #eef3ff;
+  --muted: #4f5661;
+  --quiet: #68707c;
+  --line: #dfe3ea;
+  --soft: #f4f6fa;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: 16px;
   color: var(--ink);
-  background: var(--bg);
+  background: var(--soft);
 }
 .ati-root,
 .ati-root * {
@@ -50,10 +46,10 @@
 .ati-root textarea:focus-visible,
 .ati-root select:focus-visible,
 .ati-root a:focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--blue);
 }
 .ati-root a {
-  color: var(--green);
+  color: var(--blue);
 }
 .ati-root header {
   height: 76px;
@@ -66,12 +62,13 @@
   gap: 18px;
 }
 .ati-root .wordmark {
-  font-size: 26px;
-  font-weight: 850;
-  letter-spacing: -1.5px;
+  font-size: 22px;
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  line-height: 1;
 }
 .ati-root .wordmark span {
-  color: var(--orange);
+  color: var(--blue);
 }
 .ati-root .header-title {
   font-size: 14px;
@@ -94,7 +91,7 @@
   min-height: calc(100vh - 76px);
 }
 .ati-root .rail {
-  background: var(--dark);
+  background: var(--ink);
   color: white;
   padding: 37px 23px;
   display: flex;
@@ -106,11 +103,11 @@
   letter-spacing: 1.5px;
   font-weight: 750;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--blue);
   margin: 0;
 }
 .ati-root .rail .eyebrow {
-  color: #b0c6b7;
+  color: #b9bfca;
 }
 .ati-root .rail h2 {
   font-size: 23px;
@@ -124,22 +121,22 @@
   margin: 0;
 }
 .ati-root .rail li {
-  border-left: 2px solid #395348;
+  border-left: 2px solid #4f5661;
   padding-left: 16px;
   margin-bottom: 3px;
 }
 .ati-root .rail li.active {
-  border-color: #eda879;
+  border-color: var(--blue);
 }
 .ati-root .rail li.done {
-  border-color: #94bba0;
+  border-color: #b9bfca;
 }
 .ati-root .rail button {
   display: block;
   width: 100%;
   background: none;
   border: 0;
-  color: #c6d6cd;
+  color: #dfe3ea;
   padding: 13px 0;
   text-align: left;
   font-size: 15px;
@@ -155,12 +152,12 @@
 .ati-root .rail small {
   display: block;
   font-size: 13px;
-  color: #94aea0;
+  color: #b9bfca;
   margin-top: 4px;
 }
 .ati-root .rail-note {
   font-size: 13px;
-  color: #b0c6b7;
+  color: #b9bfca;
   line-height: 1.65;
   margin-top: auto;
   padding-top: 15px;
@@ -191,13 +188,13 @@
 }
 .ati-root .progress {
   height: 3px;
-  background: #edf1ed;
+  background: #f4f6fa;
   margin-bottom: 30px;
 }
 .ati-root .progress i {
   display: block;
   height: 100%;
-  background: var(--orange);
+  background: var(--blue);
 }
 .ati-root .question h1 {
   font-size: clamp(30px, 3.1vw, 44px);
@@ -232,7 +229,7 @@
 .ati-root .field textarea,
 .ati-root .field select {
   width: 100%;
-  border: 1px solid #adbbb2;
+  border: 1px solid #b9bfca;
   border-radius: 4px;
   background: white;
   padding: 14px;
@@ -241,7 +238,7 @@
 }
 .ati-root .field input::placeholder,
 .ati-root .field textarea::placeholder {
-  color: #75837b;
+  color: #68707c;
 }
 .ati-root .field textarea {
   min-height: 84px;
@@ -265,8 +262,8 @@
   line-height: 1.6;
   color: var(--muted);
   padding: 15px 18px;
-  background: var(--bg);
-  border-left: 3px solid #9cb3a3;
+  background: var(--soft);
+  border-left: 3px solid #b9bfca;
   margin: 22px 0;
 }
 .ati-root .helper strong {
@@ -283,7 +280,7 @@
 .ati-root .choice {
   position: relative;
   display: block;
-  border: 1px solid #cddad1;
+  border: 1px solid #dfe3ea;
   border-radius: 5px;
   cursor: pointer;
   background: white;
@@ -292,17 +289,17 @@
   min-width: 0;
 }
 .ati-root .choice:hover {
-  border-color: #6e9480;
-  background: #fafcf9;
+  border-color: #68707c;
+  background: #f4f6fa;
 }
 .ati-root .choice:has(input:checked) {
-  border: 2px solid var(--green);
+  border: 2px solid var(--blue);
   padding: 18px;
-  background: var(--pale);
+  background: var(--tint);
 }
 .ati-root .choice:has(input:focus-visible),
 .ati-root .chip:has(input:focus-visible) {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
 .ati-root .choice input,
@@ -330,9 +327,9 @@
 .ati-root .choice-example {
   display: block;
   font-size: 13px;
-  color: #456754;
+  color: #4f5661;
   line-height: 1.55;
-  border-top: 1px solid #d7e3da;
+  border-top: 1px solid #dfe3ea;
   margin-top: 13px;
   padding-top: 11px;
 }
@@ -341,7 +338,7 @@
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 1px;
-  color: var(--green);
+  color: var(--blue);
   margin-bottom: 8px;
   display: block;
 }
@@ -355,16 +352,16 @@
   display: block;
   position: relative;
   padding: 10px 13px;
-  border: 1px solid #bdcec2;
+  border: 1px solid #b9bfca;
   background: white;
   border-radius: 4px;
   font-size: 14px;
   cursor: pointer;
 }
 .ati-root .chip:has(input:checked) {
-  background: var(--pale);
-  border-color: var(--green);
-  box-shadow: inset 0 0 0 1px var(--green);
+  background: var(--tint);
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
 }
 .ati-root .actions {
   border-top: 1px solid var(--line);
@@ -376,8 +373,8 @@
   gap: 16px;
 }
 .ati-root .primary {
-  border: 1px solid var(--dark);
-  background: var(--dark);
+  border: 1px solid var(--ink);
+  background: var(--ink);
   color: white;
   border-radius: 4px;
   min-height: 49px;
@@ -386,10 +383,10 @@
   font-weight: 650;
 }
 .ati-root .primary:hover {
-  background: #28513e;
+  background: #101114;
 }
 .ati-root .secondary {
-  border: 1px solid #b2c3b8;
+  border: 1px solid #b9bfca;
   background: white;
   color: var(--ink);
   border-radius: 4px;
@@ -399,7 +396,7 @@
   font-weight: 650;
 }
 .ati-root .secondary:hover {
-  background: var(--bg);
+  background: var(--soft);
 }
 .ati-root .back {
   border: 0;
@@ -410,7 +407,7 @@
 }
 .ati-root .error,
 .ati-root .field-error {
-  color: #9b301d;
+  color: var(--red-deep);
   font-size: 14px;
   line-height: 1.5;
   margin-top: 9px;
@@ -420,7 +417,7 @@
   display: none;
 }
 .ati-root .field.invalid input {
-  border: 2px solid #9b301d;
+  border: 2px solid var(--red-deep);
 }
 .ati-root .map-title {
   font-size: 12px;
@@ -452,10 +449,10 @@
 }
 .ati-root .map-line i {
   flex: 1;
-  background: #e4ebe5;
+  background: #f4f6fa;
 }
 .ati-root .map-line i.filled {
-  background: var(--green);
+  background: var(--blue);
 }
 .ati-root .map-foot {
   font-size: 13px;
@@ -524,7 +521,7 @@
   font-size: 14px;
   background: none;
   border: 0;
-  color: var(--green);
+  color: var(--blue);
   text-decoration: underline;
   text-underline-offset: 4px;
   padding: 8px 0;
@@ -572,15 +569,15 @@
   margin-bottom: 27px;
 }
 .ati-root .flow-node {
-  background: #f0f4ef;
+  background: #f4f6fa;
   padding: 15px 13px;
-  border-top: 3px solid #b2c6b7;
+  border-top: 3px solid #b9bfca;
   font-size: 14px;
   line-height: 1.45;
 }
 .ati-root .flow-node.active {
-  border-color: var(--orange);
-  background: var(--orange-bg);
+  border-color: var(--blue);
+  background: var(--tint);
 }
 .ati-root .flow-node small {
   display: block;
@@ -655,7 +652,7 @@
 .ati-root .review-group button {
   border: 0;
   background: none;
-  color: var(--green);
+  color: var(--blue);
   font-size: 14px;
   text-decoration: underline;
   padding: 8px 0;
@@ -721,12 +718,12 @@
   margin: 0;
 }
 .ati-root .route-panel {
-  background: var(--dark);
+  background: var(--ink);
   color: white;
   padding: 26px;
 }
 .ati-root .route-panel .eyebrow {
-  color: #d1b498;
+  color: #9db8ff;
 }
 .ati-root .route-panel h3 {
   font-size: 24px;
@@ -736,13 +733,13 @@
 }
 .ati-root .route-panel p {
   font-size: 15px;
-  color: #c8dace;
+  color: #dfe3ea;
   line-height: 1.65;
 }
 .ati-root .route-panel button {
   border: 0;
   background: white;
-  color: var(--dark);
+  color: var(--ink);
   padding: 12px 17px;
   font-size: 14px;
   font-weight: 700;
@@ -772,8 +769,8 @@
   margin-bottom: 25px;
 }
 .ati-root .readiness-item {
-  border-top: 3px solid var(--green);
-  background: #f5f8f4;
+  border-top: 3px solid var(--blue);
+  background: #f4f6fa;
   padding: 21px 18px;
 }
 .ati-root .readiness-item h3 {
@@ -796,11 +793,11 @@
 }
 .ati-root .scale i {
   flex: 1;
-  background: #d8e2d8;
+  background: #dfe3ea;
   border-radius: 1px;
 }
 .ati-root .scale i.on {
-  background: var(--green);
+  background: var(--blue);
 }
 .ati-root .scale i.current {
   position: relative;
@@ -812,7 +809,7 @@
   top: -5px;
   width: 4px;
   height: 18px;
-  background: var(--orange);
+  background: var(--blue);
   transform: translateX(-50%);
 }
 .ati-root .scale-caption {
@@ -833,8 +830,8 @@
   height: 8px;
   background: repeating-linear-gradient(
     90deg,
-    #d8e2d8 0,
-    #d8e2d8 14px,
+    #dfe3ea 0,
+    #dfe3ea 14px,
     white 14px,
     white 18px
   );
@@ -865,7 +862,7 @@
   margin-top: 12px;
 }
 .ati-root .bridge-outcome {
-  border-left: 3px solid #b6cdbb;
+  border-left: 3px solid #b9bfca;
   padding-left: 20px;
 }
 .ati-root .bridge-outcome strong {
@@ -893,7 +890,7 @@
 }
 .ati-root .fit-badge {
   font-size: 13px;
-  color: var(--green);
+  color: var(--blue);
   font-weight: 650;
   display: block;
   margin: 12px 0;
@@ -911,8 +908,8 @@
 .ati-root .site-plan div {
   flex: 1;
   padding: 17px 13px;
-  background: var(--bg);
-  border-top: 3px solid #adc6b4;
+  background: var(--soft);
+  border-top: 3px solid #b9bfca;
   font-size: 14px;
   line-height: 1.5;
   min-width: 0;
@@ -926,8 +923,8 @@
   margin-bottom: 6px;
 }
 .ati-root .site-plan .awaiting {
-  border-color: var(--orange);
-  background: var(--orange-bg);
+  border-color: var(--blue);
+  background: var(--tint);
 }
 .ati-root .next-plan {
   list-style: none;
@@ -946,7 +943,7 @@
 .ati-root .next-plan li:before {
   content: counter(plan);
   font-size: 15px;
-  color: var(--orange);
+  color: var(--blue);
   font-weight: 700;
   padding-top: 2px;
 }
@@ -973,16 +970,16 @@
 }
 .ati-root summary {
   font-size: 14px;
-  color: var(--green);
+  color: var(--blue);
   cursor: pointer;
 }
 .ati-root .demo-banner {
-  background: var(--orange-bg);
-  border-left: 3px solid var(--orange);
+  background: var(--tint);
+  border-left: 3px solid var(--blue);
   padding: 12px 17px;
   font-size: 14px;
   line-height: 1.6;
-  color: #793c27;
+  color: var(--blue-deep);
   margin-bottom: 25px;
 }
 .ati-root dialog {
@@ -993,7 +990,7 @@
   color: var(--ink);
 }
 .ati-root dialog::backdrop {
-  background: #10271dcc;
+  background: #101114cc;
 }
 .ati-root dialog .close {
   float: right;
@@ -1020,7 +1017,7 @@
   left: 50%;
   transform: translateX(-50%);
   max-width: 90vw;
-  background: var(--dark);
+  background: var(--ink);
   color: white;
   padding: 14px 21px;
   font-size: 15px;
@@ -1191,7 +1188,7 @@
   .ati-root .route-panel {
     background: white;
     color: var(--ink);
-    border: 1px solid #777;
+    border: 1px solid #68707c;
   }
   .ati-root .route-panel p,
   .ati-root .route-panel .eyebrow {
@@ -1226,18 +1223,18 @@
 .ati-root .fit-checks span {
   font-size: 13px;
   padding: 7px 10px;
-  border-left: 3px solid #cad7cd;
+  border-left: 3px solid #dfe3ea;
   color: var(--muted);
-  background: #f7f9f6;
+  background: #f4f6fa;
 }
 .ati-root .fit-checks span.established {
-  border-color: var(--green);
+  border-color: var(--blue);
   color: var(--ink);
 }
 .ati-root .selection-hint {
   font-size: 14px;
   font-weight: 700;
-  color: var(--green);
+  color: var(--blue);
   margin: 13px 0 16px;
 }
 .ati-root .capability-group {
@@ -1253,7 +1250,7 @@
 .ati-root .help-trigger {
   border: 0;
   background: none;
-  color: var(--green);
+  color: var(--blue);
   padding: 0 0 5px;
   font-size: 14px;
   text-decoration: underline;
@@ -1265,8 +1262,8 @@
   flex-wrap: wrap;
   gap: 8px 12px;
   align-items: center;
-  border-left: 3px solid #acbdb2;
-  background: #f3f5f2;
+  border-left: 3px solid #b9bfca;
+  background: #f4f6fa;
   padding: 15px 17px;
   margin: 0 0 24px;
   font-size: 14px;
@@ -1282,7 +1279,7 @@
 .ati-root .example-entry {
   margin-top: 26px;
   padding: 24px;
-  background: #f2f6f1;
+  background: #f4f6fa;
 }
 .ati-root .example-entry h2 {
   font-size: 18px;
@@ -1299,7 +1296,7 @@
   margin-top: 12px;
 }
 .ati-root .demo-banner .quiet {
-  color: #703821;
+  color: var(--blue-deep);
   font-weight: 650;
   padding: 4px;
   margin-left: 8px;
@@ -1323,7 +1320,7 @@
 }
 .ati-root .report-head .eyebrow {
   font-size: 12px;
-  color: var(--orange);
+  color: var(--blue);
   margin: 0;
 }
 .ati-root .report-source {
@@ -1348,7 +1345,7 @@
 }
 .ati-root .business-note {
   margin-top: 21px;
-  border-left: 3px solid #9cbaa6;
+  border-left: 3px solid #b9bfca;
   padding: 7px 0 7px 18px;
   max-width: 740px;
 }
@@ -1390,8 +1387,8 @@
   min-height: 160px;
 }
 .ati-root .lens-tabs button[aria-selected='true'] {
-  border: 2px solid var(--green);
-  background: #f0f6f0;
+  border: 2px solid var(--blue);
+  background: #f4f6fa;
   padding: 18px 16px;
 }
 .ati-root .lens-tabs span {
@@ -1406,13 +1403,13 @@
 }
 .ati-root .lens-tabs small {
   font-size: 12px;
-  color: var(--green);
+  color: var(--blue);
   margin-top: auto;
   padding-top: 7px;
 }
 .ati-root .lens-detail {
   margin-top: 18px;
-  border-top: 3px solid var(--green);
+  border-top: 3px solid var(--blue);
   padding: 5px 0 0;
   animation: reveal 0.15s ease-out;
 }
@@ -1436,7 +1433,7 @@
   max-width: 720px;
 }
 .ati-root .next-check p {
-  color: var(--green);
+  color: var(--blue);
 }
 .ati-root .next-decision {
   border-top: 1px solid var(--line);
@@ -1583,7 +1580,7 @@
   gap: 20px;
 }
 .ati-root .progress-button {
-  border: 1px solid #c1d0c5;
+  border: 1px solid #b9bfca;
   border-radius: 4px;
   background: white;
   padding: 9px 13px;
@@ -1608,7 +1605,7 @@
   overflow-y: auto;
 }
 .ati-root .progress-drawer::backdrop {
-  background: #172f2466;
+  background: #10111466;
 }
 .ati-root .drawer-close {
   display: block;
@@ -1626,15 +1623,15 @@
   margin: 25px 0;
 }
 .ati-root .progress-drawer #section-nav li {
-  border-left: 2px solid #e1e9e2;
+  border-left: 2px solid #dfe3ea;
   margin: 0 0 5px;
   padding-left: 15px;
 }
 .ati-root .progress-drawer #section-nav li.active {
-  border-color: var(--orange);
+  border-color: var(--blue);
 }
 .ati-root .progress-drawer #section-nav li.done {
-  border-color: var(--green);
+  border-color: var(--blue);
 }
 .ati-root .progress-drawer #section-nav button {
   background: none;
@@ -1646,7 +1643,7 @@
   color: var(--ink);
 }
 .ati-root .progress-drawer #section-nav button:disabled {
-  color: #8b978f;
+  color: #68707c;
 }
 .ati-root .progress-drawer #section-nav small {
   display: block;
@@ -1707,8 +1704,8 @@
   max-height: 280px;
   overflow-y: auto;
   background: white;
-  border: 1px solid #b2c9ba;
-  box-shadow: 0 9px 24px #15372416;
+  border: 1px solid #b9bfca;
+  box-shadow: 0 9px 24px #10111416;
   border-radius: 4px;
 }
 .ati-root .system-options[hidden] {
@@ -1718,7 +1715,7 @@
   display: block;
   width: 100%;
   border: 0;
-  border-bottom: 1px solid #edf2ed;
+  border-bottom: 1px solid #f4f6fa;
   background: white;
   padding: 13px 16px;
   text-align: left;
@@ -1726,7 +1723,7 @@
 }
 .ati-root .system-options button:hover,
 .ati-root .system-options button[aria-selected='true'] {
-  background: var(--pale);
+  background: var(--tint);
 }
 .ati-root .system-options p {
   font-size: 14px;
@@ -1742,7 +1739,7 @@
 }
 .ati-root .currency-confirmation {
   font-size: 15px;
-  color: var(--green);
+  color: var(--blue);
   line-height: 1.6;
   margin: 12px 0;
 }
@@ -1780,7 +1777,7 @@
   margin: 20px 0 0;
 }
 .ati-root .hero-preview {
-  background: var(--dark);
+  background: var(--ink);
   color: white;
   padding: 27px 28px 29px;
   border-radius: 5px;
@@ -1789,15 +1786,15 @@
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  border-bottom: 1px solid #496553;
+  border-bottom: 1px solid #4f5661;
   padding-bottom: 19px;
   font-size: 12px;
-  color: #bdcec1;
+  color: #b9bfca;
   line-height: 1.5;
 }
 .ati-root .preview-lens {
   font-size: 13px;
-  color: #d6bfa4;
+  color: #9db8ff;
   margin: 26px 0 13px;
 }
 .ati-root .hero-preview h2 {
@@ -1809,7 +1806,7 @@
 .ati-root .preview-path {
   display: grid;
   gap: 1px;
-  border-left: 2px solid #9eb9a7;
+  border-left: 2px solid #b9bfca;
   margin-bottom: 22px;
 }
 .ati-root .preview-path > div {
@@ -1818,7 +1815,7 @@
 .ati-root .preview-path span {
   display: block;
   font-size: 12px;
-  color: #abc1b2;
+  color: #b9bfca;
   margin-bottom: 5px;
 }
 .ati-root .preview-path strong {
@@ -1830,15 +1827,15 @@
 .ati-root .preview-insight {
   font-size: 15px;
   line-height: 1.65;
-  color: #d1dfd4;
-  border-top: 1px solid #496553;
+  color: #dfe3ea;
+  border-top: 1px solid #4f5661;
   padding-top: 20px;
   margin: 0 0 17px;
 }
 .ati-root .preview-button {
   border: 0;
-  background: #eff5ec;
-  color: var(--dark);
+  background: #f4f6fa;
+  color: var(--ink);
   padding: 12px 16px;
   border-radius: 3px;
   font-weight: 650;
@@ -1863,10 +1860,10 @@
   padding-top: 10px;
 }
 .ati-root .example-entry {
-  background: #f6f8f4;
+  background: #f4f6fa;
 }
 .ati-root .vision-context {
-  border-left: 3px solid #aac2b2;
+  border-left: 3px solid #b9bfca;
   padding-left: 15px;
   margin-top: 22px;
   max-width: 800px;
@@ -1915,19 +1912,19 @@
   font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
-  background: #f6f8f3;
+  background: #f4f6fa;
   padding: 16px;
 }
 .ati-root .meeting-link {
   display: block;
   margin-top: 14px;
-  color: var(--green);
+  color: var(--blue);
 }
 .ati-root .choice:has(.choice-tag) {
-  border-color: #7e9e88;
+  border-color: #68707c;
 }
 .ati-root .choice:has(.choice-tag) .choice-tag {
-  background: #edf5e9;
+  background: #f4f6fa;
   display: inline-block;
   padding: 5px 8px;
   border-radius: 2px;
@@ -2046,30 +2043,19 @@
   }
 }
 
-.ati-root {
-  --ink: #101820;
-  --dark: #07131e;
-  --green: #145fd7;
-  --orange: #145fd7;
-  --pale: #eef4ff;
-  --orange-bg: #f1f5ff;
-  --bg: #f4f6f9;
-  --muted: #536171;
-  --line: #dde4ec;
-}
 .ati-root .choice:hover {
-  background: #f7faff;
-  border-color: #7399d0;
+  background: #f4f6fa;
+  border-color: #9db8ff;
 }
 .ati-root .choice-example {
-  color: #315a91;
-  border-color: #d8e3f7;
+  color: #2453d6;
+  border-color: #eef3ff;
 }
 .ati-root .choice:has(.choice-tag) {
-  border-color: #7296d0;
+  border-color: #9db8ff;
 }
 .ati-root .choice:has(.choice-tag) .choice-tag {
-  background: #e8f0ff;
+  background: #eef3ff;
 }
 .ati-root .group-heading {
   margin: 37px 0 18px;
@@ -2079,7 +2065,7 @@
   font-size: 26px;
   line-height: 1.2;
   letter-spacing: -0.6px;
-  color: var(--green);
+  color: var(--blue);
   font-weight: 700;
 }
 .ati-root .group-heading span {
@@ -2087,59 +2073,59 @@
   color: var(--muted);
 }
 .ati-root .capability-group h2 {
-  color: var(--green);
+  color: var(--blue);
 }
 .ati-root .selection-count {
   color: var(--muted);
   border-bottom-color: var(--line);
 }
 .ati-root .demo-banner {
-  color: #244c85;
+  color: #2453d6;
 }
 .ati-root .demo-banner .quiet {
-  color: #244c85;
+  color: #2453d6;
 }
 .ati-root .journey-context {
-  background: #f3f6fa;
-  border-color: #adc3e2;
+  background: #f4f6fa;
+  border-color: #9db8ff;
 }
 .ati-root .system-explainer div {
   border-color: var(--line);
 }
 .ati-root .hero-preview {
-  background: var(--dark);
+  background: var(--ink);
 }
 .ati-root .preview-top,
 .ati-root .preview-insight {
-  border-color: #38516c;
+  border-color: #2453d6;
 }
 .ati-root .preview-top {
-  color: #b9cce3;
+  color: #cfdcff;
 }
 .ati-root .preview-lens {
-  color: #9cc5ff;
+  color: #cfdcff;
 }
 .ati-root .preview-path {
-  border-left-color: #7fa9dc;
+  border-left-color: #9db8ff;
 }
 .ati-root .preview-path span {
-  color: #a4bfdf;
+  color: #9db8ff;
 }
 .ati-root .preview-insight {
-  color: #d7e2f0;
+  color: #cfdcff;
 }
 .ati-root .preview-button {
-  background: #e9f1ff;
+  background: #eef3ff;
   color: var(--ink);
 }
 .ati-root .example-entry {
-  background: #f4f7fb;
+  background: #f4f6fa;
 }
 .ati-root .business-note {
-  border-left-color: #9ab9e6;
+  border-left-color: #9db8ff;
 }
 .ati-root .vision-context {
-  border-left-color: #9ab9e6;
+  border-left-color: #9db8ff;
 }
 .ati-root .video-guide {
   display: grid;
@@ -2154,9 +2140,9 @@
   aspect-ratio: 16/9;
   min-height: 280px;
   position: relative;
-  border: 1px solid #294667;
+  border: 1px solid #2453d6;
   border-radius: 5px;
-  background: #081828;
+  background: #101114;
   color: white;
   display: flex;
   flex-direction: column;
@@ -2167,8 +2153,8 @@
   text-align: center;
 }
 .ati-root .video-stage:hover {
-  border-color: #6b9ee9;
-  background: #0c2036;
+  border-color: #9db8ff;
+  background: #101114;
 }
 .ati-root .video-placeholder-tag {
   position: absolute;
@@ -2177,12 +2163,12 @@
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #b6cbe5;
+  color: #cfdcff;
 }
 .ati-root .video-play {
   width: 58px;
   height: 58px;
-  background: var(--green);
+  background: var(--blue);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -2197,7 +2183,7 @@
 .ati-root .video-stage-note {
   font-size: 12px;
   line-height: 1.6;
-  color: #a9c2e0;
+  color: #9db8ff;
   max-width: 290px;
 }
 .ati-root .video-guide-copy h2 {
@@ -2246,18 +2232,18 @@
 .ati-root .lens-tabs button {
   position: relative;
   min-height: 174px;
-  border-color: #b8c9e2;
+  border-color: #cfdcff;
   transition:
     background 0.12s,
     border-color 0.12s;
 }
 .ati-root .lens-tabs button:hover {
-  background: #f5f8ff;
-  border-color: var(--green);
+  background: #f4f6fa;
+  border-color: var(--blue);
 }
 .ati-root .lens-tabs button[aria-selected='true'] {
-  background: #edf4ff;
-  border: 2px solid var(--green);
+  background: #f4f6fa;
+  border: 2px solid var(--blue);
   padding: 18px 16px;
 }
 .ati-root .lens-tabs button[aria-selected='true']::after {
@@ -2265,14 +2251,14 @@
   position: absolute;
   width: 3px;
   height: 20px;
-  background: var(--green);
+  background: var(--blue);
   bottom: -21px;
   left: 50%;
   transform: translateX(-50%);
 }
 .ati-root .lens-tabs button span {
   font-weight: 650;
-  color: var(--green);
+  color: var(--blue);
   font-size: 14px;
 }
 .ati-root .lens-tabs button small {
@@ -2285,8 +2271,8 @@
   font-weight: 650;
 }
 .ati-root .lens-detail {
-  border: 1px solid #c9d9ef;
-  border-top: 3px solid var(--green);
+  border: 1px solid #cfdcff;
+  border-top: 3px solid var(--blue);
   border-radius: 0 0 4px 4px;
   padding: 23px 25px 6px;
   background: white;
@@ -2296,11 +2282,11 @@
   font-size: 22px;
   line-height: 1.25;
   letter-spacing: -0.4px;
-  color: var(--green);
+  color: var(--blue);
   margin: 0 0 9px;
 }
 .ati-root .insight-row > span {
-  color: #465a77;
+  color: #2453d6;
 }
 .ati-root .report-detail {
   padding-top: 29px;
@@ -2311,7 +2297,7 @@
   font-size: 26px;
   line-height: 1.2;
   letter-spacing: -0.7px;
-  color: var(--green);
+  color: var(--blue);
   margin: 0 0 18px;
 }
 .ati-root .report-detail .detail-grid {
@@ -2409,12 +2395,6 @@
 }
 
 .ati-root {
-  font-family:
-    var(--font-geist-sans),
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
   line-height: normal;
   min-height: 100vh;
   font-size: 16px;
@@ -2444,12 +2424,12 @@
 }
 .ati-root .ati-preview-note {
   padding: 10px 20px;
-  background: #eef4ff;
-  color: #174a99;
+  background: #f4f6fa;
+  color: #2453d6;
   text-align: center;
   font-size: 14px;
   line-height: 1.5;
-  border-bottom: 1px solid #c8d7ef;
+  border-bottom: 1px solid #cfdcff;
 }
 .ati-root .inquiry-consent {
   display: flex;

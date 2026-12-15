@@ -22,7 +22,7 @@ export default function AgencyTechnologyIndexPage() {
     <>
       <AtiExperience preview={preview} />
       <noscript>
-        <p style={{ padding: '24px', background: '#fff', color: '#101820' }}>
+        <p style={{ padding: '24px', background: '#fff', color: '#101114' }}>
           The interactive assessment needs JavaScript. You can also contact{' '}
           <a href="mailto:justin@wrkstream.com">justin@wrkstream.com</a> about
           your agency’s technology.
