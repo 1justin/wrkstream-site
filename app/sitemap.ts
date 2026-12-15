@@ -5,6 +5,7 @@ import { CASES } from './work/projects';
 const paths = [
   '/',
   '/about',
+  '/agency-technology-index',
   '/solutions',
   '/solutions/insurance',
   '/solutions/insurance/partners',
