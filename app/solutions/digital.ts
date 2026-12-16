@@ -186,10 +186,10 @@ export const ASSESSMENT_AREAS = [
  * video and local development shows a labeled placeholder.
  */
 export const DX_VIDEO: { src: string | null; poster: string | null; captions: string | null; length: string } = {
-  src: null,
-  poster: null,
-  captions: null,
-  length: 'About 90 seconds',
+  src: '/video/digital-experiences.mp4',
+  poster: '/video/digital-experiences-poster.jpg',
+  captions: '/video/digital-experiences.vtt',
+  length: 'About 85 seconds',
 };
 
 /** Intake types that the inquiry endpoint accepts. */

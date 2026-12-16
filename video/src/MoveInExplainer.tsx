@@ -33,7 +33,7 @@ const SCENES: Scene[] = [
 ];
 
 export const MoveInExplainer = ({ audioSeconds }: { audioSeconds: number }) => (
-  <Explainer audio="move-in-voiceover.mp3" audioSeconds={audioSeconds} scenes={SCENES} cover={<CoverContent />} chrome={CHROME} />
+  <Explainer audio="move-in-voiceover.mp3" audioSeconds={audioSeconds} scenes={SCENES} cover={<CoverContent />} chrome={CHROME} fit={0.9} />
 );
 
 export const MoveInCover = () => <CoverStill cover={<CoverContent />} chrome={CHROME} />;

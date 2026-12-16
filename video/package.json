@@ -8,7 +8,9 @@
     "render:move-in": "remotion render src/index.ts MoveInExplainer out/move-in.mp4 --codec h264 --crf 20",
     "poster:move-in": "remotion still src/index.ts MoveInCover out/move-in-cover.png",
     "render:environmental": "remotion render src/index.ts EnvironmentalExplainer out/environmental.mp4 --codec h264 --crf 20",
-    "poster:environmental": "remotion still src/index.ts EnvironmentalCover out/environmental-cover.png"
+    "poster:environmental": "remotion still src/index.ts EnvironmentalCover out/environmental-cover.png",
+    "render:digital": "remotion render src/index.ts DigitalExplainer out/digital-experiences.mp4 --codec h264 --crf 20",
+    "poster:digital": "remotion still src/index.ts DigitalCover out/digital-cover.png"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

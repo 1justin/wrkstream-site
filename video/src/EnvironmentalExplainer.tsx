@@ -29,7 +29,7 @@ const SCENES: Scene[] = [
 ];
 
 export const EnvironmentalExplainer = ({ audioSeconds }: { audioSeconds: number }) => (
-  <Explainer audio="environmental-voiceover.mp3" audioSeconds={audioSeconds} scenes={SCENES} cover={<CoverContent />} chrome={CHROME} />
+  <Explainer audio="environmental-voiceover.mp3" audioSeconds={audioSeconds} scenes={SCENES} cover={<CoverContent />} chrome={CHROME} fit={0.9} />
 );
 
 export const EnvironmentalCover = () => <CoverStill cover={<CoverContent />} chrome={CHROME} />;

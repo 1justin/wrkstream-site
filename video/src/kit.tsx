@@ -31,8 +31,13 @@ export const LINE = '#dfe3ea';
 export type Scene = { at: number; C: () => ReactNode };
 
 /** Cover first, then the scenes over the voiceover, with the corner labels on top. */
-export function Explainer({ audio, audioSeconds, scenes, cover, chrome }: {
-  audio: string; audioSeconds: number; scenes: Scene[]; cover: ReactNode; chrome: [string, string];
+/**
+ * `fit` shrinks every scene towards the top of the frame so nothing sits in the
+ * bottom fifth, where the website draws captions (`line:80%` in the .vtt files).
+ * Scenes laid out with that band in mind leave it at 1.
+ */
+export function Explainer({ audio, audioSeconds, scenes, cover, chrome, fit = 1 }: {
+  audio: string; audioSeconds: number; scenes: Scene[]; cover: ReactNode; chrome: [string, string]; fit?: number;
 }) {
   const frame = useCurrentFrame();
   const coverOut = interpolate(frame, [INTRO - 2, INTRO + 8], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -41,7 +46,7 @@ export function Explainer({ audio, audioSeconds, scenes, cover, chrome }: {
       <Paper />
       {coverOut > 0 && <AbsoluteFill style={{ opacity: coverOut }}>{cover}</AbsoluteFill>}
       <Sequence from={INTRO}>
-        <Scenes audio={audio} audioSeconds={audioSeconds} scenes={scenes} />
+        <Scenes audio={audio} audioSeconds={audioSeconds} scenes={scenes} fit={fit} />
       </Sequence>
       <Chrome right={chrome[0]} left={chrome[1]} />
     </AbsoluteFill>
@@ -67,7 +72,7 @@ export function PlayButton() {
   );
 }
 
-function Scenes({ audio, audioSeconds, scenes }: { audio: string; audioSeconds: number; scenes: Scene[] }) {
+function Scenes({ audio, audioSeconds, scenes, fit }: { audio: string; audioSeconds: number; scenes: Scene[]; fit: number }) {
   const end = Math.round((audioSeconds + 1.5) * FPS);
   return (
     <>
@@ -78,7 +83,7 @@ function Scenes({ audio, audioSeconds, scenes }: { audio: string; audioSeconds: 
         const len = (next ? Math.round(next.at * FPS) : end) - start;
         return (
           <Sequence key={i} from={start} durationInFrames={len}>
-            <SceneFrame len={len}><C /></SceneFrame>
+            <SceneFrame len={len} fit={fit}><C /></SceneFrame>
           </Sequence>
         );
       })}
@@ -91,7 +96,8 @@ export function Paper() {
   const drift = (frame * 0.15) % 40;
   const grid = (size: number, alpha: string, w: number) =>
     `linear-gradient(${BLUE}${alpha} ${w}px, transparent ${w}px) 0 ${drift}px / ${size}px ${size}px, linear-gradient(90deg, ${BLUE}${alpha} ${w}px, transparent ${w}px) ${drift}px 0 / ${size}px ${size}px`;
-  return <AbsoluteFill style={{ background: `${grid(200, '2e', 2)}, ${grid(40, '18', 2)}, #fbfcff` }} />;
+  // One uniform grid: every line the same weight and colour, no heavier lines every fifth square.
+  return <AbsoluteFill style={{ background: `${grid(40, '18', 2)}, #fbfcff` }} />;
 }
 
 /** Corner labels like a technical drawing. */
@@ -106,11 +112,11 @@ function Chrome({ right, left }: { right: string; left: string }) {
   );
 }
 
-function SceneFrame({ len, children }: { len: number; children: ReactNode }) {
+function SceneFrame({ len, fit, children }: { len: number; fit: number; children: ReactNode }) {
   const frame = useCurrentFrame();
   const opacity = interpolate(frame, [0, 8, len - 8, len], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const y = interpolate(frame, [0, 12], [18, 0], { extrapolateRight: 'clamp' });
-  return <AbsoluteFill style={{ opacity, transform: `translateY(${y}px)`, padding: '150px 160px 130px' }}>{children}</AbsoluteFill>;
+  return <AbsoluteFill style={{ opacity, transform: `translateY(${y}px) scale(${fit})`, transformOrigin: 'top center', padding: '150px 160px 130px' }}>{children}</AbsoluteFill>;
 }
 
 export function useIn(delay = 0) {

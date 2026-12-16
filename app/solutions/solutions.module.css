@@ -619,6 +619,17 @@
 }
 .videoFrame { position: relative; }
 .videoFrame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Captions: smaller than the browser default and in the site typeface. Their
+   height on the frame is set per cue in each .vtt file (`line:80%`), which
+   keeps them off the bottom edge and above the player controls. */
+.videoFrame video::cue {
+  font-family: inherit;
+  font-size: 68%;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #fff;
+  background: rgba(16, 17, 20, 0.86);
+}
 /* Covers the poster before the first play; the poster art carries the play icon. */
 .videoStart {
   position: absolute;

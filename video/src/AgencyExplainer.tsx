@@ -27,7 +27,7 @@ const SCENES: Scene[] = [
 ];
 
 export const AgencyExplainer = ({ audioSeconds }: { audioSeconds: number }) => (
-  <Explainer audio="voiceover.mp3" audioSeconds={audioSeconds} scenes={SCENES} cover={<CoverContent />} chrome={CHROME} />
+  <Explainer audio="voiceover.mp3" audioSeconds={audioSeconds} scenes={SCENES} cover={<CoverContent />} chrome={CHROME} fit={0.9} />
 );
 
 /** Static thumbnail: the site poster and the video's first frame. */
