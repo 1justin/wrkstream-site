@@ -15,6 +15,14 @@ import VideoEquipment from './video-equipment-small-business';
 import CarrierAppetite from './carrier-appetite-tracking';
 import Modernize from './modernize-agency-technology-without-replacing';
 import TechStack from './insurance-agency-technology-stack';
+import SwitchOrFix from './switch-ams-or-fix-current-setup';
+import WasteAssessment from './waste-company-technology-assessment';
+import RenewalTracking from './insurance-renewal-follow-up-tracking';
+import AiPolicy from './insurance-agency-ai-policy';
+import SeniorLivingSeo from './senior-living-seo';
+import PipelineSpreadsheets from './insurance-pipeline-out-of-spreadsheets';
+import HireOrAutomate from './hire-csr-or-automate-insurance-agency';
+import InquiryToQuote from './website-inquiry-to-quoted-account';
 
 // slug -> article body. To add an article: write ./<slug>.tsx, add it here and
 // add its entry (with a publish date) to ../articles.ts.
@@ -35,4 +43,12 @@ export const BODIES: Record<string, ComponentType> = {
   'carrier-appetite-tracking': CarrierAppetite,
   'modernize-agency-technology-without-replacing': Modernize,
   'insurance-agency-technology-stack': TechStack,
+  'switch-ams-or-fix-current-setup': SwitchOrFix,
+  'waste-company-technology-assessment': WasteAssessment,
+  'insurance-renewal-follow-up-tracking': RenewalTracking,
+  'insurance-agency-ai-policy': AiPolicy,
+  'senior-living-seo': SeniorLivingSeo,
+  'insurance-pipeline-out-of-spreadsheets': PipelineSpreadsheets,
+  'hire-csr-or-automate-insurance-agency': HireOrAutomate,
+  'website-inquiry-to-quoted-account': InquiryToQuote,
 };
