@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { BOOKING_URL } from '../solutions/config';
-import { articlePath, visibleArticles } from '../insights/articles';
+import { useLatestArticle, type LatestArticle } from './LatestArticle';
 import s from './site-header.module.css';
 
 // The one header for the whole site. Menus are plain lists of links that open
@@ -94,8 +94,7 @@ const MENUS: Menu[] = [
 
 // Resources appears only once at least one article is live, so the menu never
 // links to an empty library.
-function resourcesMenu(): Menu | null {
-  const latest = visibleArticles()[0];
+function resourcesMenu(latest: LatestArticle): Menu | null {
   if (!latest) return null;
   return {
     id: 'resources',
@@ -109,7 +108,7 @@ function resourcesMenu(): Menu | null {
       ] },
     ],
     all: { label: 'All resources', href: '/resources' },
-    feature: { kicker: 'Latest', title: latest.title, body: latest.dek, href: articlePath(latest), cta: 'Read the article' },
+    feature: { kicker: 'Latest', title: latest.title, body: latest.dek, href: latest.href, cta: 'Read the article' },
   };
 }
 
@@ -140,7 +139,7 @@ export default function SiteHeader({ cta, ctaLabel = 'Book an intro', href, hide
   // that hover already opened should keep it open, not snap it shut.
   const pinned = useRef<string | null>(null);
 
-  const resources = resourcesMenu();
+  const resources = resourcesMenu(useLatestArticle());
   const menus = resources ? [...MENUS.slice(0, 3), resources, MENUS[3]] : MENUS;
 
   // Hover opens after a short pause so brushing past the bar does nothing, and
