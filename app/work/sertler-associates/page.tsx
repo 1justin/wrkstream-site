@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteHeader from '../../components/SiteHeader';
 import styles from './project.module.css';
 
 export const metadata: Metadata = {
@@ -23,11 +24,7 @@ const bookProps = { href: BOOK, target: '_blank', rel: 'noopener noreferrer' };
 
 export default function SertlerProject() {
   return <main className={styles.page}>
-    <nav className={styles.nav}>
-      <a className={styles.wordmark} href="/"><span>WRK</span>STREAM</a>
-      <a className={styles.back} href="/#work">← Selected work</a>
-      <a className={styles.navCta} {...bookProps}>Book an intro call <Arrow /></a>
-    </nav>
+    <SiteHeader cta="work-sertler-associates-nav" />
 
     <header className={styles.hero}>
       <div className={styles.meta}><span>Featured agency work / Insurance / Digital presence</span><span>Case 02</span></div>

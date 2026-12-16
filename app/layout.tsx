@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import StructuredData from './structured-data';
 import Tracking from './tracking';
+import { LatestArticleProvider } from './components/LatestArticle';
+import { articlePath, visibleArticles } from './insights/articles';
 import './globals.css';
 import './sections.css';
 import './refinements.css';
@@ -15,6 +17,11 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
 });
+
+// Pages are rebuilt in the background about once an hour. That is what lets a
+// scheduled article (see app/insights/articles.ts) appear in the menu and on
+// the Resources pages on its date without anyone deploying.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.wrkstream.com'),
@@ -40,12 +47,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const newest = visibleArticles()[0];
+  const latest = newest ? { title: newest.title, dek: newest.dek, href: articlePath(newest) } : null;
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <LatestArticleProvider value={latest}>{children}</LatestArticleProvider>
         <StructuredData />
         <Tracking />
       </body>

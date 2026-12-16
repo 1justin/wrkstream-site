@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import SiteHeader from './components/SiteHeader';
 import h from './home.module.css';
 import RotatingHeadline from './RotatingHeadline';
 
@@ -51,7 +52,7 @@ export default function Home() {
     el.scrollBy({left:dir*step,behavior:'smooth'});
   };
   return <main className={h.page}>
-    <nav className="nav shell" aria-label="Primary navigation"><a className="wordmark" href="#top" aria-label="WRKSTREAM home"><span>WRK</span>STREAM</a><div className="nav-links"><a href="/solutions">Solutions</a><a href="/work">Work</a><a href="/about">About</a><a href="#building">Ventures</a></div><a className="nav-cta" {...bookProps}>Book an intro call <Arrow /></a></nav>
+    <SiteHeader cta="home-nav" tone="dark" />
 
     <section className={`hero shell ${h.hero}`} id="top">
       <div className={h.engineeringGrid} aria-hidden="true" />
