@@ -45,7 +45,7 @@ export default function Body() {
       <p>You don’t have to choose between doing all of it and none of it. The cool thing is that you can be part of the process. Prototype a feature or the look and feel yourself with an AI coding tool. That prototype tells us more than a requirements document would, because we can see what you meant.</p>
       <p>Then hand us the baton. We rebuild it on a foundation that handles logins, backups, integrations and updates, and you stay involved in how it looks and what it does next.</p>
 
-      <Cta kind="digital" placement="article-M01-mid" />
+      <Cta article="build-vs-buy-software" placement="article-M01-mid" />
 
       <h2>What to do this week</h2>
       <p>Write down the tool you’re tempted to build. Search for three existing products that do it and book a demo of each. If one covers most of what you need, buy it and spend your building energy on something that’s yours alone. If none do, sketch the first version and send it to us. Either way, <Link href="/insights/insurance-agency-technology-assessment">an inventory of what you already pay for</Link> is a good place to begin, because the thing you want to build is sometimes a feature you already own.</p>

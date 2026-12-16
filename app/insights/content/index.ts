@@ -7,6 +7,14 @@ import TechAssessment from './insurance-agency-technology-assessment';
 import WebsiteLeads from './insurance-agency-website-leads';
 import OutsideAdvisor from './outside-ai-advisor-mid-market';
 import SearchGuide from './seo-ai-search-insurance-agencies';
+import AmsMigration from './ams-migration-timeline-data';
+import Website2027 from './insurance-agency-website-2027';
+import AiDailyWork from './ai-insurance-agency-daily-work';
+import VideoTypes from './business-video-types';
+import VideoEquipment from './video-equipment-small-business';
+import CarrierAppetite from './carrier-appetite-tracking';
+import Modernize from './modernize-agency-technology-without-replacing';
+import TechStack from './insurance-agency-technology-stack';
 
 // slug -> article body. To add an article: write ./<slug>.tsx, add it here and
 // add its entry (with a publish date) to ../articles.ts.
@@ -19,4 +27,12 @@ export const BODIES: Record<string, ComponentType> = {
   'insurance-agency-website-leads': WebsiteLeads,
   'build-vs-buy-software': BuildVsBuy,
   'outside-ai-advisor-mid-market': OutsideAdvisor,
+  'ams-migration-timeline-data': AmsMigration,
+  'insurance-agency-website-2027': Website2027,
+  'ai-insurance-agency-daily-work': AiDailyWork,
+  'business-video-types': VideoTypes,
+  'video-equipment-small-business': VideoEquipment,
+  'carrier-appetite-tracking': CarrierAppetite,
+  'modernize-agency-technology-without-replacing': Modernize,
+  'insurance-agency-technology-stack': TechStack,
 };

@@ -44,7 +44,7 @@ export default function Body() {
       <h2>The cost of running two systems</h2>
       <p>Someone has to move information between them. A few CRMs sync with certain AMS products. Many, ours included, work from an export. HarborIQ runs alongside your AMS and imports clients and expiration dates from a CSV file out of Applied Epic, EZLynx, HawkSoft, NowCerts or AMS360. It doesn’t sync automatically, and the AMS stays your system of record. For a five-person agency, a monthly export is usually manageable. A forty-person agency that wants live two-way data should make integration the first question it asks each CRM vendor, and get the answer in writing.</p>
 
-      <Cta kind="harboriq" placement="article-03-mid" />
+      <Cta article="crm-vs-ams-insurance-agency" placement="article-03-mid" />
 
       <h2>What to do next</h2>
       <p>Run the three questions with your producers this week. If you come out needing a CRM, <Link href="/insights/best-crm-independent-insurance-agencies">our comparison of six options</Link> lists published prices and where each one fits. If the questions turn up a bigger mess than a missing tool, start with <Link href="/insights/insurance-agency-technology-assessment">an afternoon technology assessment</Link>.</p>

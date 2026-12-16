@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BOOKING, BOOKING_URL } from '../solutions/config';
-import { AUTHORS, IS_PREVIEW, articlePath, formatDate, previewBadge, type ArticleMeta, type CtaKind } from './articles';
+import { AUTHORS, IS_PREVIEW, articlePath, getArticle, formatDate, previewBadge, type ArticleMeta, type CtaKind } from './articles';
 import i from './insights.module.css';
 
 // Building blocks for Insights pages and article bodies. Article files in
@@ -48,13 +48,17 @@ export const CTAS: Record<CtaKind, { title: string; body: string; label: string;
   },
 };
 
-export function Cta({ kind, title, body, placement }: { kind: CtaKind; title?: string; body?: string; placement: string }) {
-  const c = CTAS[kind];
+/** The call-to-action box for one article. Copy comes from the article's entry in articles.ts,
+ *  so the box in the body and the one in the side rail always say the same thing. */
+export function Cta({ article, placement }: { article: string; placement: string }) {
+  const meta = getArticle(article);
+  if (!meta) return null;
+  const c = { ...CTAS[meta.cta], title: meta.ctaTitle, body: meta.ctaBody };
   const inner = <>{c.label} <span aria-hidden="true">{c.external ? '↗' : '→'}</span></>;
   return (
     <aside className={i.cta}>
-      <p className={i.ctaTitle}>{title ?? c.title}</p>
-      <p>{body ?? c.body}</p>
+      <p className={i.ctaTitle}>{c.title}</p>
+      <p>{c.body}</p>
       {c.external
         ? <a className={i.ctaLink} href={c.href} target="_blank" rel="noopener noreferrer" data-cta={placement}>{inner}</a>
         : <Link className={i.ctaLink} href={c.href} data-cta={placement}>{inner}</Link>}

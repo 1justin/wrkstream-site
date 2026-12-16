@@ -35,7 +35,7 @@ export default function Body() {
         <li><strong>Analytics from day one.</strong> Set it up before launch so you have a baseline.</li>
       </ul>
 
-      <Cta kind="agency" placement="article-06-mid" title="Want us to trace it with you?" body="We’ll follow a test request through your site and systems, show you where it stalls and tell you what we’d fix first." />
+      <Cta article="insurance-agency-website-leads" placement="article-06-mid" />
 
       <h2>When the website isn’t the problem</h2>
       <p>If the form works, the phone button works and a producer calls back within the hour, the site may be doing its job and just has too few visitors. That’s a search and referral problem, and a redesign won’t solve it. Check your Search Console numbers before paying for a new design. If the visits are there and the requests aren’t, look at the pages people leave from. If the requests arrive and never become quotes, the fix is in follow-up, which is a CRM question we take up in <Link href="/insights/crm-vs-ams-insurance-agency">Does your agency need a CRM if it already has an AMS?</Link></p>

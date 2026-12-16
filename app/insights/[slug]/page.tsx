@@ -70,7 +70,7 @@ export default async function ArticlePage({ params }: Props) {
           </div>
           <aside className={i.rail} aria-label="Contents and next step">
             <Contents target="article-body" />
-            <Cta kind={a.cta} placement={`article-${a.id}-rail`} />
+            <Cta article={a.slug} placement={`article-${a.id}-rail`} />
           </aside>
         </div>
       </article>
