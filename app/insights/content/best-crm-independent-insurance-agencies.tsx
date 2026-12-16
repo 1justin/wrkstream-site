@@ -82,7 +82,7 @@ export default function Body() {
       </ul>
       <Review>Justin, you said Applied lists a ton of sales roles and very few product roles. I counted its official job board today and the numbers don’t show that: 41 open roles, with 10 in sales, 6 in product and design, 10 in technology and 8 in customer experience. Vertafore had 31, with 4 in sales and 14 in engineering. So I kept the hiring test as a question the reader can ask and left Applied out of it. If you have a different count from another date, send it and I’ll add it with the date.</Review>
 
-      <Cta kind="harboriq" placement="article-02-mid" title="Start with the free one" body="Import your prospects and expiration dates into HarborIQ and run your pipeline there for a month. If you outgrow it, you can export everything." />
+      <Cta article="best-crm-independent-insurance-agencies" placement="article-02-mid" />
 
       <h2>How to choose in a week</h2>
       <ol>

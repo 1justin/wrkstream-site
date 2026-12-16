@@ -41,7 +41,7 @@ export default function Body() {
         <li><strong>Accountability.</strong> We have to prove our worth on every engagement or we aren’t invited back.</li>
       </ul>
 
-      <Cta kind="advisory" placement="article-M02-mid" />
+      <Cta article="outside-ai-advisor-mid-market" placement="article-M02-mid" />
 
       <h2>When you don’t need us</h2>
       <p>If one executive owns the AI budget, IT and operations already agree on the first project, and you know what it should return, skip the advisor and start. Call when the same proposal has gone around the leadership table three times without a decision. That’s usually a sign the disagreement is about who owns it, and that’s easier for an outsider to settle.</p>

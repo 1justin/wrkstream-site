@@ -17,7 +17,7 @@ export default function Body() {
           <tr><th>Base price</th><td>Not published</td><td>Not published. Depends on users and products.</td><td>Not published</td></tr>
           <tr><th>Comparative rater</th><td>Through partners. Ten personal-lines raters listed.</td><td>Its own rating engine: 330+ carriers, 48 states, personal auto and home</td><td>Personal lines quoting and commercial comparative rating listed as capabilities</td></tr>
           <tr><th>Sales pipeline</th><td>Through partners such as AgencyZoom, InsuredMine and Levitate</td><td>Built in, with email campaigns and texting</td><td>Marketing campaigns listed as a capability</td></tr>
-          <tr><th>Contract and data</th><td>No term commitment beyond 30 days. No early termination or data extraction fees.</td><td>Not published</td><td>Not published</td></tr>
+          <tr><th>Contract and data</th><td>Month to month, with 30 days’ notice. No long-term contract or early termination fee.</td><td>Not published</td><td>Not published</td></tr>
         </tbody>
       </Table>
       <p>HawkSoft is the only one of the three that puts its contract terms on its website. Applied’s own product page says smaller or single-line personal lines agencies are usually a better fit for EZLynx than for Epic, which tells you how the parent company sorts its two products.</p>
@@ -46,7 +46,7 @@ export default function Body() {
       </Table>
       <p>If a vendor can’t show you something, mark it unverified and hold off on the total until they do. A missing must-have rules a system out whatever it scored elsewhere.</p>
 
-      <Cta kind="agency" placement="article-01-mid" title="Want us to run the comparison and the switch?" body="Send us your shortlist and the workflows slowing your team down. We’ll organize the demos, compare the full costs and give you a written recommendation. Then we’ll move your data and get your team working in the new system while you run the agency." />
+      <Cta article="hawksoft-vs-ezlynx-vs-applied-epic" placement="article-01-mid" />
 
       <h2>Hand the switch to someone else</h2>
       <p>Choosing the system is your decision. Moving fifteen years of client records into it is a project, and most owners will do it once or twice in a career. Your time is better spent on the agency, so this is the part I’d outsource, to us or to someone like us.</p>
@@ -55,7 +55,7 @@ export default function Body() {
       <Review>Justin, three things here need your sign-off before this goes live. The $25,000 onboarding and per-user setup figures come from the Applied Epic battle card in Notion, and I’ve left the agency unnamed. Confirm you’re free to publish numbers from that quote. The “three to four months” is from what you told me, and I couldn’t find it written down. And “days of work” is a promise about our own service, so make sure it’s one you want in print.</Review>
       <p>Here’s what we take off your plate:</p>
       <ul>
-        <li><strong>Getting your data out.</strong> We pull the exports from your current system and take an inventory, including attachments, notes and activity history. Those are what you’ll need in an E&amp;O claim. HawkSoft states on its site that it charges no data extraction fees. Ask your current vendor the same question in writing.</li>
+        <li><strong>Getting your data out.</strong> We pull the exports from your current system and take an inventory, including attachments, notes and activity history. Those are what you’ll need in an E&amp;O claim. HawkSoft says customers can export their data at any time and get a final backup at no additional cost. Ask your current vendor the same question in writing.</li>
         <li><strong>A trial load.</strong> We load a copy into the new system first and reconcile it against the old one: client counts, policy counts, a sample of accounts checked by hand.</li>
         <li><strong>The cutover.</strong> We schedule the final move outside your busiest renewal month and agree a date when the old system becomes read-only.</li>
         <li><strong>Reconnecting everything else.</strong> Your website forms, CRM, rater and email all pointed at the old system.</li>
@@ -75,6 +75,8 @@ export default function Body() {
         <Source href="https://hawksoft.com/rater/">HawkSoft, rater integrations</Source>
         <Source href="https://hawksoft.com/partners/">HawkSoft, partners</Source>
         <Source href="https://hawksoft.com/why-hawksoft/conversions/">HawkSoft, conversions</Source>
+        <Source href="https://go.hawksoft.com/hubfs/Data%20Ownership%20White%20Paper.pdf">HawkSoft, data ownership white paper</Source>
+        <Source href="https://www.hawksoft.com/terms/agreement/">HawkSoft, customer agreement</Source>
         <Source href="https://hawksoft.com/news/">HawkSoft, 2026 news</Source>
         <Source href="https://www.ezlynx.com/">EZLynx, home page</Source>
         <Source href="https://ezlynx.com/pricing">EZLynx, pricing</Source>

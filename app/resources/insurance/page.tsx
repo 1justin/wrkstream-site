@@ -18,6 +18,7 @@ const TASKS: { id: string; label: string; title: string; match: (a: ArticleMeta)
   { id: 'choose', label: 'Choose a system', title: 'Choose a system', match: (a) => a.topics.some((t) => ['AMS', 'CRM', 'Software selection'].includes(t)) },
   { id: 'leads', label: 'Generate better leads', title: 'Get found and generate better leads', match: (a) => a.topics.some((t) => ['Search', 'Websites', 'Lead generation'].includes(t)) },
   { id: 'plan', label: 'See where we stand', title: 'See where your technology stands', match: (a) => a.topics.includes('Technology planning') },
+  { id: 'run', label: 'Run the agency', title: 'Run the agency day to day', match: (a) => a.topics.some((t) => ['AI', 'Carriers', 'Operations'].includes(t)) },
 ];
 
 export default function InsuranceCollection() {

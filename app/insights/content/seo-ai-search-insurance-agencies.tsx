@@ -40,7 +40,7 @@ export default function Body() {
       <p>In BrightLocal’s 2026 consumer survey of about 1,000 U.S. adults, 45% said they had used ChatGPT or another AI tool for local business recommendations, up from 6% a year earlier. J.D. Power reported in August 2026 that 29% of auto and home insurance customers use AI tools for research, service or shopping.</p>
       <p>I think the next step is assistants doing the searching for people: comparing agencies and coming back with a shortlist. If that happens, the early part of your marketing is read by software before a person sees it, and it will reward the same things as above. State plainly what you sell, where and for whom. Nobody can promise you a ranking or a mention in an AI answer, and you should be skeptical of anyone who does.</p>
 
-      <Cta kind="agency" placement="article-34-mid" title="Want this done for you?" body="Search and AI-search setup is part of our agency growth program: the pages, the structure, the listings and the analytics to see what’s working." />
+      <Cta article="seo-ai-search-insurance-agencies" placement="article-34-mid" />
 
       <h2>A one-hour check you can do today</h2>
       <ol>

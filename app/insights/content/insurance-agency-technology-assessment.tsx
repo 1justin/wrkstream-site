@@ -63,7 +63,7 @@ export default function Body() {
       <p>Catalyit, the technology guidance service several Big “I” state associations founded, publishes guides and assessments that are a good free starting point if your association includes it as a member benefit.</p>
       <Review>Justin, in your recording you said Catalyit only looks at CRMs and the AMS. I couldn’t confirm that from their site, so this paragraph recommends them without characterizing their scope. Add your own comparison here if you’re comfortable standing behind it.</Review>
 
-      <Cta kind="assessment" placement="article-08-mid" title="Want us to run the full assessment?" body="Ours covers six areas, including marketing and AI, and takes about three weeks. The fee is fixed between $3,500 and $7,500 and agreed before we start. You get a private report and a prioritized roadmap." />
+      <Cta article="insurance-agency-technology-assessment" placement="article-08-mid" />
 
       <h2>When you don’t need one</h2>
       <p>If your team is under five people, your tools are a few years old and the afternoon exercise turns up one obvious problem, fix that problem and skip the formal review. Come back to it when you’re adding a location, changing your AMS or hiring your first operations person. If the decision in front of you is the AMS itself, start with <Link href="/insights/hawksoft-vs-ezlynx-vs-applied-epic">our demo scorecard for HawkSoft, EZLynx and Applied Epic</Link>.</p>
