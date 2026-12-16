@@ -9,6 +9,7 @@ export const revalidate = 3600;
 const paths = [
   '/',
   '/about',
+  '/agency-technology-index',
   '/solutions',
   '/solutions/insurance',
   '/solutions/insurance/partners',

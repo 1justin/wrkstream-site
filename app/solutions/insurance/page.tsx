@@ -73,7 +73,7 @@ export default async function InsuranceAgencyPage({ searchParams }: { searchPara
             <p className={s.lead}>Give your producers a clearer view of who to contact, uncover opportunities in your book, and make your agency easier to find and choose.</p>
             <div className={s.ctaRow}>
               <BookLink href={BOOKING.agency} cta="agency-hero">Talk about agency growth</BookLink>
-              <a className={s.btnGhost} href="#digital-review" data-cta="agency-review-hero">Get a digital opportunity review</a>
+              <Link className={s.btnGhost} href="/agency-technology-index" data-cta="agency-ati-hero">Take the free Agency Technology Index</Link>
             </div>
             <p className={s.heroNote}>A managed service, built around the systems you already use. Allow 30 minutes for a growth conversation.</p>
           </div>
