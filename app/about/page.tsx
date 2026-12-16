@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BOOKING_URL, SITE_URL } from '../solutions/config';
 import { JsonLd, ORG_ID, breadcrumbs, pageMeta } from '../solutions/components/chrome';
+import SiteHeader from '../components/SiteHeader';
 import a from './about.module.css';
 
 const PATH = '/about';
@@ -15,11 +16,7 @@ function IntroLink({ cta, children }: { cta: string; children: React.ReactNode }
 
 export default function AboutPage() {
   return <main className={a.page}>
-    <nav className={a.nav} aria-label="Primary navigation">
-      <Link className={a.wordmark} href="/" aria-label="WRKSTREAM home"><span>WRK</span>STREAM</Link>
-      <div className={a.navLinks}><Link href="/solutions">Solutions</Link><Link href="/work">Work</Link><Link href="/about" aria-current="page">About</Link><Link href="/#building">Ventures</Link></div>
-      <IntroLink cta="about-nav">Book an intro call</IntroLink>
-    </nav>
+    <SiteHeader cta="about-nav" />
 
     <header className={a.hero}>
       <p className={a.eyebrow}>About WRKSTREAM / Chicago</p>

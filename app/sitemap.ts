@@ -1,5 +1,9 @@
 import type { MetadataRoute } from 'next';
+import { articlePath, liveArticles } from './insights/articles';
 import { CASES } from './work/projects';
+
+// Re-read hourly so an article joins the sitemap on its publish date.
+export const revalidate = 3600;
 
 // Add new public pages here. www is canonical: the apex redirects to it.
 const paths = [
@@ -23,5 +27,12 @@ const paths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: `https://www.wrkstream.com${path}` }));
+  // Only published articles. Scheduled and draft pieces stay out until live,
+  // and the Resources pages are listed only once there is something on them.
+  const articles = liveArticles();
+  const resources = articles.length ? ['/resources', '/resources/insurance', '/insights'] : [];
+  return [
+    ...[...paths, ...resources].map((path) => ({ url: `https://www.wrkstream.com${path}` })),
+    ...articles.map((a) => ({ url: `https://www.wrkstream.com${articlePath(a)}`, lastModified: new Date(a.reviewedAt ?? a.publishAt) })),
+  ];
 }

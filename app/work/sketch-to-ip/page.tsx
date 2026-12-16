@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteHeader from '../../components/SiteHeader';
 import styles from './project.module.css';
 import refinements from './refinements.module.css';
 
@@ -61,11 +62,7 @@ const patents = [
 
 export default function SketchToIPProject() {
   return <main className={styles.page}>
-    <nav className={styles.nav}>
-      <a className={styles.wordmark} href="/"><span>WRK</span>STREAM</a>
-      <a className={styles.back} href="/#work">← Selected work</a>
-      <a className={styles.navCta} {...bookProps}>Book an intro call <Arrow /></a>
-    </nav>
+    <SiteHeader cta="work-sketch-to-ip-nav" />
 
     <header className={styles.hero}>
       <div className={styles.meta}><span>Product / Hardware / Industrial design / IP</span><span>Case 05</span></div>

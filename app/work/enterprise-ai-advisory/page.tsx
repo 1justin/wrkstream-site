@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteHeader from '../../components/SiteHeader';
 import styles from './project.module.css';
 
 export const metadata: Metadata = {
@@ -44,11 +45,7 @@ const phases = [
 
 export default function EnterpriseAIAdvisoryProject() {
   return <main className={styles.page}>
-    <nav className={styles.nav}>
-      <a className={styles.wordmark} href="/"><span>WRK</span>STREAM</a>
-      <a className={styles.back} href="/#work">← Selected work</a>
-      <a className={styles.navCta} {...bookProps}>Book an intro call <Arrow /></a>
-    </nav>
+    <SiteHeader cta="work-enterprise-ai-advisory-nav" />
 
     <header className={styles.hero}>
       <div className={styles.meta}><span>Advisory / Enterprise AI / Business transformation</span><span>Case 04</span></div>

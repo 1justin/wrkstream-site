@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteHeader from '../../components/SiteHeader';
 import styles from './project.module.css';
 
 export const metadata: Metadata = {
@@ -23,11 +24,7 @@ const bookProps = { href: BOOK, target: '_blank', rel: 'noopener noreferrer' };
 
 export default function HarborIQProject() {
   return <main className={styles.page}>
-    <nav className={styles.nav}>
-      <a className={styles.wordmark} href="/"><span>WRK</span>STREAM</a>
-      <a className={styles.back} href="/#work">← Selected work</a>
-      <a className={styles.navCta} {...bookProps}>Book an intro call <Arrow /></a>
-    </nav>
+    <SiteHeader cta="work-harboriq-nav" />
 
     <header className={styles.hero}>
       <div className={styles.meta}><span>Venture / Insurance / AI</span><span>Case 01</span></div>

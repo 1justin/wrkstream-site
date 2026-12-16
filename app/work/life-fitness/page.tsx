@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteHeader from '../../components/SiteHeader';
 import styles from './project.module.css';
 
 export const metadata: Metadata = {
@@ -41,11 +42,7 @@ const portfolio = [
 
 export default function LifeFitnessProject() {
   return <main className={styles.page}>
-    <nav className={styles.nav}>
-      <a className={styles.wordmark} href="/"><span>WRK</span>STREAM</a>
-      <a className={styles.back} href="/#work">← Selected work</a>
-      <a className={styles.navCta} {...bookProps}>Book an intro call <Arrow /></a>
-    </nav>
+    <SiteHeader cta="work-life-fitness-nav" />
 
     <header className={styles.hero}>
       <div className={styles.meta}><span>Product leadership / Fitness / Hardware</span><span>Case 03</span></div>

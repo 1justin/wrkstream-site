@@ -16,6 +16,11 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+// Pages are rebuilt in the background about once an hour. That is what lets a
+// scheduled article (see app/insights/articles.ts) appear in the menu and on
+// the Resources pages on its date without anyone deploying.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.wrkstream.com'),
   title: 'WRKSTREAM — Product + Venture Studio',

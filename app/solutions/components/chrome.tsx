@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BOOKING_URL, SITE_URL } from '../config';
+import SiteHeader from '../../components/SiteHeader';
 import s from '../solutions.module.css';
 
 export const Arrow = () => <span aria-hidden="true">↗</span>;
@@ -18,21 +19,11 @@ export function BookLink({ cta, children, variant = 'primary', href = BOOKING_UR
   );
 }
 
-export function SolutionsNav({ cta, ctaLabel = 'Book an intro call', back = ['/solutions', '← All solutions'], href = BOOKING_URL, hideCta = false }: { cta: string; ctaLabel?: string; back?: [string, string]; href?: string | null; hideCta?: boolean }) {
-  return (
-    <nav className={s.nav} aria-label="Primary">
-      <Link className={s.wordmark} href="/" aria-label="WRKSTREAM home"><span>WRK</span>STREAM</Link>
-      <div className={s.navMid}>
-        <Link className={s.back} href={back[0]}>{back[1]}</Link>
-        {back[0] !== '/work' && <Link className={s.back} href="/work">Our work</Link>}
-      </div>
-      {!hideCta && (
-        <a className={s.navCta} href={href ?? BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta={cta}>
-          {ctaLabel} <Arrow />
-        </a>
-      )}
-    </nav>
-  );
+// Kept as a thin wrapper so existing pages need no changes: every page that
+// used the old three-link bar now gets the shared site header and its menus.
+// `back` is accepted for compatibility and no longer rendered.
+export function SolutionsNav({ cta, ctaLabel = 'Book an intro', href = BOOKING_URL, hideCta = false }: { cta: string; ctaLabel?: string; back?: [string, string]; href?: string | null; hideCta?: boolean }) {
+  return <SiteHeader cta={cta} ctaLabel={ctaLabel} href={href} hideCta={hideCta} />;
 }
 
 export function Label({ n, children }: { n?: string; children: ReactNode }) {
