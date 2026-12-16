@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { articlePath, liveArticles } from './insights/articles';
 import { CASES } from './work/projects';
+import { DIRECTORY_PATH, directoryIsPublic, productPath, products } from './agency-technology-index/directory/data';
 
 // Re-read hourly so an article joins the sitemap on its publish date.
 export const revalidate = 3600;
@@ -32,8 +33,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // and the Resources pages are listed only once there is something on them.
   const articles = liveArticles();
   const resources = articles.length ? ['/resources', '/resources/insurance', '/insights'] : [];
+  const directory = directoryIsPublic() ? [DIRECTORY_PATH, ...products.map(productPath)] : [];
   return [
-    ...[...paths, ...resources].map((path) => ({ url: `https://www.wrkstream.com${path}` })),
+    ...[...paths, ...resources, ...directory].map((path) => ({ url: `https://www.wrkstream.com${path}` })),
     ...articles.map((a) => ({ url: `https://www.wrkstream.com${articlePath(a)}`, lastModified: new Date(a.reviewedAt ?? a.publishAt) })),
   ];
 }
