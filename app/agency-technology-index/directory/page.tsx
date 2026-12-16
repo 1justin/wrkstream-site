@@ -41,7 +41,7 @@ export default async function DirectoryPage({ searchParams }: { searchParams: Pr
       <div className={s.productList}>
         {results.map(p => <article key={p.id} className={s.productRow}>
           <div><h3><Link href={productPath(p)}>{p.name}</Link></h3></div>
-          <div className={s.rowFocus}><span className={s.mobileLabel}>Product focus</span><p>{p.insurance ? 'Insurance-specific' : 'General-purpose'}</p>{p.owned && <small>A WRKSTREAM product</small>}</div>
+          <div className={s.rowFocus}><span className={s.mobileLabel}>Product focus</span><p>{p.insurance ? 'Insurance-specific' : 'General-purpose'}</p></div>
           <div className={s.rowDescription}><p>{p.summary}</p><Link href={productPath(p)} className={s.profileLink}>View product research<span className={s.srOnly}> for {p.name}</span></Link></div>
           <div className={s.rowPrice}><span className={s.mobileLabel}>Published cost</span><p className={p.prices.length ? s.price : s.unknownPrice}>{p.priceSummary}</p><p>{p.priceContext}</p></div>
         </article>)}

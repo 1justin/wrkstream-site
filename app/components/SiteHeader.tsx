@@ -105,6 +105,7 @@ function resourcesMenu(latest: LatestArticle): Menu | null {
       ] },
       { title: 'By industry', links: [
         { label: 'For insurance agencies', href: '/resources/insurance', note: 'A curated collection' },
+        { label: 'Agency Technology Index', href: '/agency-technology-index/directory', note: 'Software directory for independent agencies' },
       ] },
     ],
     all: { label: 'All resources', href: '/resources' },

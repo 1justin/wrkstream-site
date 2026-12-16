@@ -42,7 +42,6 @@
 .productRow h3 a:hover { color: var(--blue); text-decoration: underline; }
 .focus { font-size: .875rem; margin: 0; color: var(--muted); }
 .rowFocus p { margin: 0; font-size: .9375rem; color: var(--muted); }
-.rowFocus small { display: block; font-size: .875rem; margin-top: 8px; color: var(--muted); }
 .rowDescription p { margin: 0; font-size: 1rem; line-height: 1.55; }
 .profileLink { display: inline-block; color: var(--blue); font-size: .875rem; padding: 8px 0; margin-top: 9px; text-decoration: underline; }
 .rowPrice > p { margin: 7px 0 0; font-size: .875rem; color: var(--muted); }
