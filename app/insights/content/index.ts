@@ -23,6 +23,14 @@ import SeniorLivingSeo from './senior-living-seo';
 import PipelineSpreadsheets from './insurance-pipeline-out-of-spreadsheets';
 import HireOrAutomate from './hire-csr-or-automate-insurance-agency';
 import InquiryToQuote from './website-inquiry-to-quoted-account';
+import TechBudget from './insurance-agency-technology-budget';
+import FreeCrm from './free-crm-insurance-agency';
+import AiAssistants from './chatgpt-claude-copilot-insurance-agencies';
+import WebsiteCost from './insurance-agency-website-cost';
+import WorkflowsToAutomate from './insurance-agency-workflows-to-automate';
+import LeadsWithoutBuying from './insurance-leads-without-buying-them';
+import WeeklyReview from './insurance-agency-owner-weekly-review';
+import HowDifferent from './how-wrkstream-is-different';
 
 // slug -> article body. To add an article: write ./<slug>.tsx, add it here and
 // add its entry (with a publish date) to ../articles.ts.
@@ -51,4 +59,12 @@ export const BODIES: Record<string, ComponentType> = {
   'insurance-pipeline-out-of-spreadsheets': PipelineSpreadsheets,
   'hire-csr-or-automate-insurance-agency': HireOrAutomate,
   'website-inquiry-to-quoted-account': InquiryToQuote,
+  'insurance-agency-technology-budget': TechBudget,
+  'free-crm-insurance-agency': FreeCrm,
+  'chatgpt-claude-copilot-insurance-agencies': AiAssistants,
+  'insurance-agency-website-cost': WebsiteCost,
+  'insurance-agency-workflows-to-automate': WorkflowsToAutomate,
+  'insurance-leads-without-buying-them': LeadsWithoutBuying,
+  'insurance-agency-owner-weekly-review': WeeklyReview,
+  'how-wrkstream-is-different': HowDifferent,
 };

@@ -9,7 +9,20 @@ import { Analytics } from '@vercel/analytics/next';
 export default function Tracking() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element).closest?.('a[href*="tidycal.com"]');
+      const target = event.target as Element;
+      // Article call-to-action boxes that lead somewhere other than a booking
+      // page (the assessment, workshops, HarborIQ) get their own event, so each
+      // article's pull can be compared in Vercel Analytics.
+      const articleCta = target.closest?.('a[data-cta^="article-"]:not([href*="tidycal.com"])');
+      if (articleCta) {
+        track('Article CTA', {
+          page: window.location.pathname,
+          cta: articleCta.getAttribute('data-cta') ?? '',
+          to: (articleCta.getAttribute('href') ?? '').split('?')[0],
+        });
+        return;
+      }
+      const link = target.closest?.('a[href*="tidycal.com"]');
       if (!link) return;
       // data-cta names the placement (e.g. "agency-hero") so conversions can
       // be compared across CTAs on the same page.

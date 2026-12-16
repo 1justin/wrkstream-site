@@ -54,6 +54,8 @@ export function Cta({ article, placement }: { article: string; placement: string
   const meta = getArticle(article);
   if (!meta) return null;
   const c = { ...CTAS[meta.cta], title: meta.ctaTitle, body: meta.ctaBody };
+  // Tell HarborIQ which article sent the visitor, so a signup can be traced back to it.
+  if (meta.cta === 'harboriq') c.href += `?utm_source=wrkstream&utm_medium=article&utm_campaign=${meta.slug}`;
   const inner = <>{c.label} <span aria-hidden="true">{c.external ? '↗' : '→'}</span></>;
   return (
     <aside className={i.cta}>
