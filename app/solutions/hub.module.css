@@ -1,0 +1,169 @@
+.page .hero {
+  padding-block: clamp(30px, 5vw, 68px) clamp(22px, 4vw, 44px);
+}
+
+.page .hero h1 {
+  margin: 16px 0 12px;
+  font-size: clamp(42px, 6.8vw, 90px);
+  line-height: .99;
+}
+
+.hero p,
+.workshops p,
+.industry p,
+.footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.page .paths {
+  border-top: 0;
+  padding-block: 0 40px;
+}
+
+.pathGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--soft);
+}
+
+.page .path h2,
+.page .workshops h2 {
+  font-size: clamp(25px, 2.8vw, 36px);
+  line-height: 1.09;
+  letter-spacing: -.045em;
+}
+
+.path p {
+  margin: 12px 0 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.path .price {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.pathAction,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--blue-deep);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pathAction {
+  margin-top: auto;
+}
+
+.pathAction:hover,
+.textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page .workshops {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-block: 28px;
+}
+
+.workshops p,
+.footer p {
+  max-width: 62ch;
+  margin-top: 10px;
+}
+
+.page .industries {
+  padding-block: clamp(36px, 6vw, 72px);
+  background: var(--soft);
+}
+
+.page .industries h2,
+.page .footer h2 {
+  font-size: clamp(36px, 5vw, 66px);
+  line-height: 1.03;
+}
+
+.industryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  margin-top: 22px;
+}
+
+.industry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 18px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.industry p {
+  max-width: 56ch;
+  margin-block: 8px;
+}
+
+.industry .textLink {
+  margin-top: auto;
+}
+
+.carrier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.page .footer {
+  padding-block: clamp(40px, 6vw, 80px);
+  padding-inline: var(--gutter);
+  background: var(--ink);
+  color: #fff;
+}
+
+.footer p {
+  margin-bottom: 20px;
+  color: #c3c9d4;
+}
+
+@media (max-width: 720px) {
+  .page {
+    --gutter: 18px;
+  }
+
+  .pathGrid,
+  .industryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .path {
+    padding-bottom: 10px;
+  }
+}
