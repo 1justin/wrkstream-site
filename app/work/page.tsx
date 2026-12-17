@@ -1,6 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { BOOKING, SITE_URL } from '../solutions/config';
-import { MOMENTS } from '../solutions/digital';
 import { ClosingCta, JsonLd, Label, SolutionsNav, breadcrumbs, pageMeta } from '../solutions/components/chrome';
 import { CASES, PROJECTS, splitHeadline, type LegacyProject } from './projects';
 import s from '../solutions/solutions.module.css';
@@ -31,41 +31,41 @@ export default function WorkIndex() {
 
   return (
     <main className={s.page}>
-      <SolutionsNav href={BOOKING.digital} cta="work-nav" ctaLabel="Book a call" back={['/', '← WRKSTREAM home']} />
+      <SolutionsNav href={BOOKING.digital} cta="work-nav" ctaLabel="Book a 15-minute intro" />
 
       <header className={c.wHero}>
-        <Label>Our work</Label>
-        <h1 className={c.wTitle}>Different businesses. Different challenges.<br /><em>One belief in what’s possible.</em></h1>
-        <p className={c.wLead}>From establishing a professional presence to reimagining a hospitality business and creating entirely new interactive experiences, explore how strategy, creativity and technology come together.</p>
+        <h1 className={c.wTitle}>Selected <em>work.</em></h1>
+        <p className={c.wLead}>Websites, products and advisory projects across industries.</p>
       </header>
 
-      <div className={c.features}>
-        {CASES.map((p) => {
+      <section aria-label="Featured projects">
+        {CASES.map((p, index) => {
           const [head, accent] = splitHeadline(p);
-          const moment = MOMENTS.find((m) => m.id === p.moment)!;
           return (
             <article key={p.slug} className={c.featureRow} aria-labelledby={`w-${p.slug}`}>
               <Link className={c.fMedia} href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true">
-                <figure className={c.desktop} style={{ margin: 0 }}>
-                  <div className={c.bar}><i /><i /><i /><span>{p.liveUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></div>
-                  <img src={p.hero.src} alt="" width={p.hero.width} height={p.hero.height} loading="lazy" style={p.hero.height > p.hero.width * 0.8 ? { aspectRatio: '16 / 10', objectFit: 'cover', objectPosition: 'top left' } : undefined} />
-                </figure>
+                <Image
+                  src={p.hero.src}
+                  alt=""
+                  width={p.hero.width}
+                  height={p.hero.height}
+                  sizes="(max-width: 1000px) calc(100vw - 48px), (max-width: 1328px) 60vw, 760px"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
               </Link>
               <div className={c.fCopy}>
-                <span className={c.fTag}>{p.category} · {p.industry} · {moment.name}</span>
+                <p className={c.fName}>{p.name}</p>
                 <h2 id={`w-${p.slug}`}>{head}{accent && <em>{accent}</em>}</h2>
-                <h3>{p.name}</h3>
-                <p style={{ marginTop: 14 }}>{p.summary}</p>
-                <ul className={c.fCaps} aria-label="Capabilities">{p.capabilities.slice(0, 4).map((x) => <li key={x}>{x}</li>)}</ul>
+                <p className={c.fSummary}>{p.summary}</p>
                 <div className={c.fLinks}>
-                  <Link className={c.fRead} href={`/work/${p.slug}`}>Read the case study <span aria-hidden="true">→</span></Link>
-                  <a className={c.fLive} href={p.liveUrl} target="_blank" rel="noopener noreferrer" data-cta={`work-live-${p.slug}`}>Live site ↗<span className={s.srOnly}> (opens in a new tab)</span></a>
+                  <Link className={c.fRead} href={`/work/${p.slug}`}>Read the case study<span className={s.srOnly}> for {p.name}</span> <span aria-hidden="true">→</span></Link>
+                  <a className={c.fLive} href={p.liveUrl} target="_blank" rel="noopener noreferrer" data-cta={`work-live-${p.slug}`}>Live site <span aria-hidden="true">↗</span><span className={s.srOnly}> for {p.name} (opens in a new tab)</span></a>
                 </div>
               </div>
             </article>
           );
         })}
-      </div>
+      </section>
 
       <section className={c.more} aria-labelledby="more-title">
         <Label>More from the studio</Label>
@@ -73,7 +73,7 @@ export default function WorkIndex() {
         <div className={c.moreGrid}>
           {LEGACY.map((p) => (
             <Link key={p.slug} className={c.mCard} href={p.href}>
-              <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" />
+              <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(max-width: 520px) calc(100vw - 48px), 250px" />
               <div><small>{p.industry} · {p.category}</small><strong>{p.name}</strong><p>{p.summary}</p></div>
             </Link>
           ))}
@@ -86,7 +86,7 @@ export default function WorkIndex() {
         title={<>Whatever’s next for your business, <em>let’s bring it to life.</em></>}
         body="See what we offer, with transparent starting prices, or start a project and we’ll help you find the right starting point."
         cta="work-footer"
-        ctaLabel="Schedule an Introduction"
+        ctaLabel="Book a 15-minute intro"
         emailSubject="Start a project"
         start={{ href: '/solutions/digital-experiences', label: 'Explore Digital Experiences' }}
       />
