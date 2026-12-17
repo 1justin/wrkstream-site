@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import SiteHeader from './components/SiteHeader';
+import RotatingHeadline from './RotatingHeadline';
 import h from './home.module.css';
 
 const Arrow = ({ down = false }: { down?: boolean }) => <span aria-hidden="true">{down ? '↓' : '↗'}</span>;
@@ -12,20 +13,20 @@ const bookProps = {
 
 const offers = [
   {
-    title: 'Launch a better website',
-    summary: 'Explain what you do, show your work and make it easy for customers to get in touch. We can help with the copy and visuals, too.',
+    title: 'Launch or improve your digital presence',
+    summary: 'Give customers a clear picture of what you do and an easy way to get in touch. We bring the website, copy and visuals together.',
     href: '/solutions/digital-experiences',
-    action: 'See website packages',
+    action: 'Explore digital experiences',
   },
   {
-    title: 'Build a first version',
-    summary: 'Work out what your product needs to do, then build a version you can put in front of real users.',
+    title: 'Build a working product',
+    summary: 'We can build an MVP to test with customers or take a full product from design through launch.',
     href: '#contact',
     action: 'Talk about your product',
   },
   {
-    title: 'Improve how work gets done',
-    summary: 'Find the bottlenecks in your day-to-day work. We can connect tools you already use and automate repetitive steps.',
+    title: 'Optimize systems, workflows and AI',
+    summary: 'Connect the tools you use, cut manual steps and put AI to work where it can save your team time.',
     href: '/solutions/business-assessment',
     action: 'See the technology assessment',
   },
@@ -58,11 +59,10 @@ const work = [
   },
 ];
 
-// These groups describe industries, not identical relationships with the companies.
 const experience = [
-  { domain: 'Industrial + environmental', brands: ['Honeywell', 'System Sensor', 'Rockwell Automation', 'Oasis Water Coolers', 'Pawnee Waste'] },
-  { domain: 'Technology + software', brands: ['HP', 'PTC', 'Logitech', 'GeoCam'] },
-  { domain: 'Consumer + fitness', brands: ['Brunswick', 'Life Fitness', 'F45'] },
+  { domain: 'Industrial + environmental', brands: 'Honeywell, Pawnee Waste' },
+  { domain: 'Technology + software', brands: 'HP, Logitech' },
+  { domain: 'Consumer + fitness', brands: 'Brunswick, Life Fitness' },
 ];
 
 export default function Home() {
@@ -76,7 +76,7 @@ export default function Home() {
               <span className="eyebrow">Product + venture studio</span>
               <span className="eyebrow">Chicago / working everywhere</span>
             </div>
-            <h1 id="home-title">We build better <em>businesses.</em></h1>
+            <RotatingHeadline />
             <div className={h.heroBottom}>
               <div>
                 <p>We build websites and software, connect the systems your team relies on, and help you decide where to invest in technology.</p>
@@ -113,7 +113,7 @@ export default function Home() {
             <div className={h.paths}>
               <article className={h.path}>
                 <h3>Build or improve something</h3>
-                <p>Launch a website, build a first version of a product, or make the tools you already use work together.</p>
+                <p>Launch or improve your digital presence, build a working product, or get more out of the systems you use every day.</p>
                 <a className={h.link} href="/solutions" data-cta="home-solutions">Explore solutions <Arrow /></a>
               </article>
               <article className={h.path}>
@@ -174,27 +174,23 @@ export default function Home() {
           <div className={`shell ${h.section}`}>
             <div className={h.aboutGrid} id="partners">
               <div>
-                <h2 id="about-title" className={h.heading}>Small by design.</h2>
-                <p>Work directly with Justin Mayer, WRKSTREAM’s founder. He brings in specialists when the job calls for them and stays involved from the first conversation through launch.</p>
-                <a className={h.link} href="/about">Meet Justin and see how we work <Arrow /></a>
+                <h2 id="about-title" className={h.heading}>Work directly with the team building it</h2>
+                <p>The same team works with you from the first conversation through launch. You’ll see the work as it takes shape and have a say in the decisions that affect your business.</p>
+                <a className={h.link} href="/about#how-we-work">See how we work <Arrow /></a>
               </div>
-              <dl className={h.proof} aria-label="Studio and founder experience">
-                <div><dt>Years building products</dt><dd>20+</dd></div>
-                <div><dt>Global product portfolio Justin led</dt><dd>$420M</dd></div>
-                <div><dt>Venture exit</dt><dd>1</dd></div>
-              </dl>
+              <div className={h.experience}>
+                <h3>Experience across industries</h3>
+                <p>A few companies from our work across these industries.</p>
+                <dl>
+                  {experience.map(group => (
+                    <div key={group.domain}>
+                      <dt>{group.domain}</dt>
+                      <dd>{group.brands}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
-            <details className={h.experience}>
-              <summary>Experience across industries</summary>
-              <dl>
-                {experience.map(group => (
-                  <div key={group.domain}>
-                    <dt>{group.domain}</dt>
-                    <dd>{group.brands.join(', ')}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
             <article className={h.venture} id="building">
               <div className={h.ventureCopy}>
                 <span className="eyebrow">A WRKSTREAM venture</span>
