@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { BOOKING, SITE_URL } from '../config';
 import {
@@ -21,6 +22,7 @@ const TITLE = 'Website Design, Digital Experiences & Creative Production | WRKST
 const DESCRIPTION =
   'Launch, elevate or transform your business with professional website development, creative production, connected business systems and digital performance intelligence.';
 const BOOK = BOOKING.digital;
+const BOOKING_LABEL = 'Book a 15-minute intro';
 
 export const metadata = pageMeta(PATH, TITLE, DESCRIPTION, { url: '/og/digital-experiences.jpg', width: 1200, height: 630, alt: 'WRKSTREAM Digital Experiences: good businesses deserve great digital experiences.' });
 
@@ -117,32 +119,59 @@ export default function DigitalExperiencesPage() {
 
   return (
     <main className={`${s.page} ${d.page}`}>
-      <SolutionsNav href={BOOK} cta="dx-nav" ctaLabel="Book a call" />
+      <SolutionsNav href={BOOK} cta="dx-nav" ctaLabel={BOOKING_LABEL} />
 
       {/* ---------- hero ---------- */}
       <header className={`${s.hero} ${d.hero}`}>
-        <div className={s.meta}><span>WRKSTREAM / Digital Experiences</span><span>Strategy · Design · Technology · Creative</span></div>
+        <Label>Digital Experiences</Label>
         <div className={d.heroGrid}>
           <div className={d.heroCopy}>
-            <h1>Good businesses deserve <em>great digital experiences.</em></h1>
-            <p className={s.lead}>Whether you’re starting something new, growing an established business or reimagining what’s possible, we bring together strategy, design, technology and creative production to help you take the next step.</p>
-            <p className={d.statement}>From the first impression to everything that happens next.</p>
+            <h1>Launch or improve your <em>digital presence.</em></h1>
+            <p className={s.lead}>We build websites that help customers understand what you do and take the next step. We handle the copy, visuals and tools that support the site.</p>
+            <p className={d.heroPrice}>Projects start at {usd(OFFERINGS[0].from)}</p>
             <div className={s.ctaRow}>
-              <a className={s.btnPrimary} href="#offerings">Explore Our Offerings <span aria-hidden="true">↓</span></a>
-              <Link className={s.btnGhost} href="/work">View Our Work <span aria-hidden="true">→</span></Link>
+              <a className={s.btnPrimary} href="#offerings">Compare packages <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div className={d.collage} aria-label="Recent work: TEMPLE 22, The Paddle House at Goose Hill and Universe Companion" role="img">
-            <figure className={`${d.shot} ${d.shotA}`}><div className={d.mockBar}><i /><i /><i /><span>temple22.com</span></div><img src="/work/temple-22/home.jpg" alt="" width={1600} height={1000} fetchPriority="high" /></figure>
-            <figure className={`${d.shot} ${d.shotB}`}><div className={d.mockBar}><i /><i /><i /><span>playatgoosehill.com</span></div><img src="/work/goose-hill/home.jpg" alt="" width={1600} height={1000} fetchPriority="high" /></figure>
-            <figure className={`${d.shot} ${d.shotC}`}><div className={d.mockBar}><i /><i /><i /><span>universecompanion.com</span></div><img src="/work/universe-companion/explore.jpg" alt="" width={1600} height={1000} /></figure>
-            <span className={d.collageTag}>Recent work</span>
-          </div>
+          <figure className={d.heroExample}>
+            <Image
+              src="/work/goose-hill/showcase.jpg"
+              alt="The Paddle House at Goose Hill website shown on a laptop beside a paddle racket"
+              width={2000}
+              height={1116}
+              sizes="(max-width: 800px) calc(100vw - 48px), 50vw"
+              loading="eager"
+            />
+            <figcaption>
+              <Link href="/work/goose-hill">The Paddle House at Goose Hill <span aria-hidden="true">↗</span></Link>
+              <span className={d.heroExampleType}>Digital Transformation</span>
+            </figcaption>
+          </figure>
         </div>
-        <ul className={d.capStrip} aria-label="What we bring together">
-          {['Positioning', 'Design', 'Development', 'Creative', 'Connectivity', 'Growth'].map((c) => <li key={c}>{c}</li>)}
-        </ul>
       </header>
+
+      {/* ---------- 01 offerings ---------- */}
+      <SectionView name="dx-offerings" className={`${s.section} ${d.offerSection}`} id="offerings" aria-labelledby="offerings-title">
+        <div className={s.head}>
+          <h2 id="offerings-title">Compare website packages</h2>
+          <p className={s.body}>Pick the option that fits where your business is today. We’ll agree on scope and final price before work starts.</p>
+        </div>
+        <div className={d.offers}>
+          {OFFERINGS.map((o) => (
+            <article key={o.id} className={`${d.offer} ${o.featured ? d.offerFeatured : ''}`}>
+              <h3>{o.name}</h3>
+              <p className={d.offerPrice}><small>Starting at</small>{usd(o.from)}</p>
+              <p className={d.offerFor}>{o.forWho}</p>
+              <ul>{o.deliverables.map((x) => <li key={x}>{x}</li>)}</ul>
+              <div className={d.offerFoot}>
+                <TrackedLink className={o.featured ? s.btnPrimary : s.btnGhost} href={`${START}?offering=${o.id}`} event="DX offering selected" props={{ offering: o.id, where: 'offerings' }}>{o.cta} <span aria-hidden="true">→</span></TrackedLink>
+                {o.example && <Link className={d.offerEx} href={`/work/${o.example}`}>Example: {caseName(o.example)} →</Link>}
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className={s.fine}>{OFFERING_TERMS}</p>
+      </SectionView>
 
       {/* ---------- video ---------- */}
       {(DX_VIDEO.src || process.env.NODE_ENV !== 'production') && (
@@ -164,9 +193,9 @@ export default function DigitalExperiencesPage() {
         </SectionView>
       )}
 
-      {/* ---------- 01 transformation ---------- */}
+      {/* ---------- 02 transformation ---------- */}
       <SectionView name="dx-transformation" className={`${s.section} ${d.tfSection}`} id="transformation" aria-labelledby="tf-title">
-        <Label n="01">The gap</Label>
+        <Label n="02">The gap</Label>
         <div className={s.head}>
           <h2 id="tf-title">From functional but forgettable <em>to distinctive and connected.</em></h2>
           <p className={s.body}>Your business may already have a website, a brand, photography and the tools you need to operate. But are those pieces working together to create the experience your business deserves?</p>
@@ -175,9 +204,9 @@ export default function DigitalExperiencesPage() {
         <p className={d.closer}>We bridge the gap between what your business has today <em>and what it could become.</em></p>
       </SectionView>
 
-      {/* ---------- 02 business moments ---------- */}
+      {/* ---------- 03 business moments ---------- */}
       <section className={`${s.section} ${s.soft}`} id="moments" aria-labelledby="moments-title">
-        <Label n="02">Where you are</Label>
+        <Label n="03">Where you are</Label>
         <div className={s.head}>
           <h2 id="moments-title">What’s next for <em>your business?</em></h2>
           <p className={s.body}>We don’t sort clients by size or industry. We start with the moment your business is in, and what it needs to take the next step.</p>
@@ -201,9 +230,9 @@ export default function DigitalExperiencesPage() {
         </ol>
       </section>
 
-      {/* ---------- 03 capabilities ---------- */}
+      {/* ---------- 04 capabilities ---------- */}
       <section className={s.section} id="capabilities" aria-labelledby="cap-title">
-        <Label n="03">What we bring together</Label>
+        <Label n="04">What we bring together</Label>
         <div className={s.head}>
           <h2 id="cap-title">Everything <em>working together.</em></h2>
           <p className={s.body}>Six capabilities, planned as one system. We lead the work end to end and collaborate with specialist designers, brand strategists and creative partners when a project calls for it.</p>
@@ -223,39 +252,14 @@ export default function DigitalExperiencesPage() {
         </div>
       </section>
 
-      {/* ---------- 04 ecosystem ---------- */}
+      {/* ---------- 05 ecosystem ---------- */}
       <SectionView name="dx-ecosystem" className={`${s.section} ${s.dark}`} id="ecosystem" aria-labelledby="eco-title">
-        <Label n="04">Beyond the website</Label>
+        <Label n="05">Beyond the website</Label>
         <div className={s.head}>
           <h2 id="eco-title">One brand.<br /><em>An entire digital ecosystem.</em></h2>
           <p className={`${s.body} ${d.onDark}`}>Most website projects end when the website goes live. We help establish a connected digital presence that works across the places your customers discover, evaluate and engage with your business.</p>
         </div>
         <DigitalEcosystem />
-      </SectionView>
-
-      {/* ---------- 05 offerings ---------- */}
-      <SectionView name="dx-offerings" className={s.section} id="offerings" aria-labelledby="offerings-title">
-        <Label n="05">Project offerings</Label>
-        <div className={s.head}>
-          <h2 id="offerings-title">Find the right <em>starting point.</em></h2>
-          <p className={s.body}>Three clearly scoped ways to begin, priced for business outcomes rather than production hours. Every project starts with a conversation to confirm scope.</p>
-        </div>
-        <div className={d.offers}>
-          {OFFERINGS.map((o) => (
-            <article key={o.id} className={`${d.offer} ${o.featured ? d.offerFeatured : ''}`}>
-              <span className={d.offerTag}>{o.tagline}</span>
-              <h3>{o.name}</h3>
-              <p className={d.offerPrice}><small>Starting at</small>{usd(o.from)}</p>
-              <p className={d.offerFor}>{o.forWho}</p>
-              <ul>{o.deliverables.map((x) => <li key={x}>{x}</li>)}</ul>
-              <div className={d.offerFoot}>
-                <TrackedLink className={o.featured ? s.btnPrimary : s.btnGhost} href={`${START}?offering=${o.id}`} event="DX offering selected" props={{ offering: o.id, where: 'offerings' }}>{o.cta} <span aria-hidden="true">→</span></TrackedLink>
-                {o.example && <Link className={d.offerEx} href={`/work/${o.example}`}>Example: {caseName(o.example)} →</Link>}
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className={s.fine}>{OFFERING_TERMS}</p>
       </SectionView>
 
       {/* ---------- 06 journey ---------- */}
@@ -270,7 +274,7 @@ export default function DigitalExperiencesPage() {
         </ol>
         <div className={s.ctaRow}>
           <TrackedLink className={s.btnPrimary} href={START} event="DX intake opened" props={{ where: 'process' }}>Start a Project <span aria-hidden="true">→</span></TrackedLink>
-          <BookLink variant="ghost" href={BOOK} cta="dx-process">Schedule an Introduction</BookLink>
+          <BookLink variant="ghost" href={BOOK} cta="dx-process">{BOOKING_LABEL}</BookLink>
         </div>
       </section>
 
@@ -377,7 +381,7 @@ export default function DigitalExperiencesPage() {
         title={<>Whatever’s next for your business, <em>let’s bring it to life.</em></>}
         body="Starting something new? Growing an established business? Reimagining your brand? Turning an idea into something extraordinary? Let’s explore what your digital experience could become."
         cta="dx-footer"
-        ctaLabel="Schedule an Introduction"
+        ctaLabel={BOOKING_LABEL}
         emailSubject="Digital Experiences"
         start={{ href: START, label: 'Start a Project' }}
       />
